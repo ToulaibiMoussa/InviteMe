@@ -5,7 +5,7 @@
 // mise en page recolorée. Les invités ne peuvent rien modifier sur la page.
 // ─────────────────────────────────────────────────────────────────────────────
 import { lazy, Suspense, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { themeById } from '../config/catalog.js';
 
 // three.js (via ParticleField) est chargé à la demande : la page s'affiche
@@ -34,6 +34,25 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
 
   const photoUrl = data.photos?.main || data.photoUrl || null;
   const galerie = data.photos?.galerie || data.galerieUrls || [];
+
+  // ── Carte 3D qui s'incline sous le pointeur (souris uniquement) ──
+  // La carte réagit comme un objet tenu en main ; photo/titre sont des
+  // couches en translateZ pour la vraie profondeur. Désactivée en aperçu
+  // mini, au tactile (pas de pointeur fin) et si l'utilisateur a demandé
+  // de réduire les animations — les valeurs restent alors à 0.
+  const reduceMotion = useReducedMotion();
+  const tiltEnabled = !mini && !reduceMotion;
+  const rotateXMV = useMotionValue(0);
+  const rotateYMV = useMotionValue(0);
+  const rotateX = useSpring(rotateXMV, { stiffness: 160, damping: 20, mass: 0.6 });
+  const rotateY = useSpring(rotateYMV, { stiffness: 160, damping: 20, mass: 0.6 });
+  const onTilt = (e) => {
+    if (!tiltEnabled || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    rotateYMV.set(((e.clientX - r.left) / r.width - 0.5) * 9);
+    rotateXMV.set(-((e.clientY - r.top) / r.height - 0.5) * 7);
+  };
+  const onTiltEnd = () => { rotateXMV.set(0); rotateYMV.set(0); };
 
   const reveal = {
     initial: { opacity: 0, y: mini ? 8 : 24 },
@@ -70,7 +89,18 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
         </Suspense>
       </ErrorBoundary>
 
-      <div className={`relative mx-auto ${mini ? 'px-5 py-8' : 'px-5 py-16 sm:py-24'} ${layout === 'decale' ? 'max-w-3xl' : 'max-w-3xl'}`}>
+      <div
+        onPointerMove={onTilt}
+        onPointerLeave={onTiltEnd}
+        className={`relative mx-auto ${mini ? 'px-5 py-8' : 'px-5 py-16 sm:py-24'} ${layout === 'decale' ? 'max-w-3xl' : 'max-w-3xl'}${mini ? '' : ' [perspective:1100px]'}`}
+      >
+        {!mini && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-3 bottom-1 top-14 rounded-[26px] border-2 opacity-70 sm:inset-x-7 sm:top-16"
+            style={{ borderColor: `${p.accent}77`, background: `${p.accent}12`, transform: 'rotate(-3deg)' }}
+          />
+        )}
         <motion.div
           {...reveal}
           transition={{ duration: 0.7, ease: 'easeOut' }}
@@ -88,17 +118,26 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
             boxShadow: '0 24px 60px rgba(0,0,0,0.22)',
             border: `1px solid ${p.accent}55`,
             backdropFilter: 'blur(3px)',
+            position: 'relative',
+            zIndex: 10,
+            rotateX,
+            rotateY,
+            transformStyle: 'preserve-3d',
           }}
         >
-          <motion.p
-            {...reveal}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            className="text-[11px] font-bold uppercase tracking-[0.35em]"
-            style={{ color: p.accent }}
-          >
-            Vous êtes invité·e
-          </motion.p>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ borderRadius: mini ? 18 : 26, background: 'linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.13) 47%, transparent 62%)', transform: 'translateZ(2px)' }} />
+          <div style={{ transform: 'translateZ(22px)' }}>
+            <motion.p
+              {...reveal}
+              transition={{ delay: 0.1, duration: 0.6 }}
+              className="text-[11px] font-bold uppercase tracking-[0.35em]"
+              style={{ color: p.accent }}
+            >
+              Vous êtes invité·e
+            </motion.p>
+          </div>
 
+          <div style={{ transform: 'translateZ(55px)' }}>
           {photoUrl ? (
             <motion.img
               {...reveal}
@@ -124,21 +163,24 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
               {initials(data.honoreeName || data.eventTitle)}
             </motion.div>
           )}
+          </div>
 
-          <motion.h1
-            {...reveal}
-            transition={{ delay: 0.3, duration: 0.7 }}
-            className={`${mini ? 'mt-4 text-3xl' : 'mt-6 text-4xl sm:text-6xl'} leading-[1.05]`}
-            style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}
-          >
-            {data.eventTitle || data.honoreeName}
-          </motion.h1>
+          <div style={{ transform: 'translateZ(38px)' }}>
+            <motion.h1
+              {...reveal}
+              transition={{ delay: 0.3, duration: 0.7 }}
+              className={`${mini ? 'mt-4 text-3xl' : 'mt-6 text-[clamp(2.1rem,8.5vw,3.75rem)]'} leading-[1.05]`}
+              style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}
+            >
+              {data.eventTitle || data.honoreeName}
+            </motion.h1>
+          </div>
 
           {data.eventTitle && data.honoreeName && (
             <motion.p
               {...reveal}
               transition={{ delay: 0.38, duration: 0.6 }}
-              className="mt-2 text-lg italic"
+              className="mt-2 text-[clamp(1.05rem,3.5vw,1.35rem)] italic"
               style={{ fontFamily: theme.fonts.display, color: p.accent }}
             >
               pour {data.honoreeName}
@@ -301,7 +343,7 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
       style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}
     >
       <div className="mx-auto max-w-xl rounded-[26px] p-7 shadow-2xl sm:p-9" style={{ background: p.card, border: `1px solid ${p.accent}55` }}>
-        <h2 className="text-center text-3xl" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>
+        <h2 className="text-center text-[clamp(1.5rem,6vw,2rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>
           Serez-vous des nôtres ?
         </h2>
         <p className="mt-3 text-center leading-relaxed">
@@ -433,7 +475,7 @@ export function GuestInvitationPage({ slug, turnstileSiteKey }) {
       <main className="flex min-h-[70vh] items-center justify-center bg-papier px-5">
         <div className="max-w-md text-center">
           <p className="font-display text-5xl">✉</p>
-          <h1 className="mt-4 font-display text-3xl font-bold">Cette invitation n’est pas disponible</h1>
+          <h1 className="mt-4 font-display text-[clamp(1.6rem,6vw,2.2rem)] font-bold leading-tight">Cette invitation n’est pas disponible</h1>
           <p className="mt-3 text-encre-soft">
             Le lien est peut-être expiré, ou l’invitation n’a pas encore été publiée.
             Vérifiez le lien reçu, ou demandez à l’organisateur de vous le renvoyer.

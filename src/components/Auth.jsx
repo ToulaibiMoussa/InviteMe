@@ -31,7 +31,7 @@ export function LoginPage({ go, ownerOnly = false, onLoggedIn }) {
     <main className="texture-papier grid min-h-screen place-items-center bg-papier px-4 py-16">
       <section className="w-full max-w-md rounded-[26px] border-2 border-ligne bg-creme p-8 shadow-xl">
         <button onClick={() => go('/')} className="text-sm font-bold text-encre-soft hover:text-corail">← Accueil</button>
-        <h1 className="mt-4 font-display text-3xl font-black">
+        <h1 className="mt-4 font-display text-[clamp(1.7rem,6vw,2.2rem)] font-black leading-tight">
           {ownerOnly ? 'Administration InviteMe' : 'Se connecter'}
         </h1>
         <p className="mt-2 text-sm text-encre-soft">

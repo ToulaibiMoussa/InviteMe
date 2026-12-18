@@ -30,17 +30,57 @@
 // Fiabilité (recette réelle) : tout composant JSX est importé en tête, les
 // prix passent par formatFCFA (catalog.js) qui formate AVANT de nettoyer.
 // ─────────────────────────────────────────────────────────────────────────────
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { CATEGORIES, THEMES, PLANS, priceOf, formatFCFA, themeById } from '../config/catalog.js';
 import { api } from '../lib/api.js';
 import { InvitationHero } from './InvitationView.jsx';
-import ErrorBoundary from '../lib/ErrorBoundary.jsx';
 import { sessionSet } from '../lib/storage.js';
 
-// three.js chargé à la demande (chunk séparé) : le texte reste lisible vite,
-// même sur un téléphone d'entrée de gamme.
-const OpeningCardCanvas = lazy(() => import('../three/OpeningCard.jsx'));
+// Carte d'invitation du hero : vraie carte en 3D CSS (perspective, couches
+// en translateZ, inclinaison lente en aller-retour façon verre tenu en main).
+// Remplace l'ancien canvas three.js qui imitait une carte et rendait mal :
+// nette à toutes les tailles, texte réel, et three.js ne sert plus qu'aux
+// pages d'invitation (particules). Coupée si l'utilisateur a activé
+// « réduire les animations » (useReducedMotion + CSS global).
+function HeroInvitationCard() {
+  const reduceMotion = useReducedMotion();
+  return (
+    <div className="[perspective:1200px]">
+      {/* Carte arrière décalée : profondeur immédiate */}
+      <div className="absolute inset-0 -rotate-3 translate-y-3 rounded-[26px] border-2 border-or/70 bg-creme shadow-2xl" aria-hidden="true" />
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, rotateY: [-7, 7, -7], rotateX: [3, -2, 3] }}
+        transition={reduceMotion
+          ? { duration: 0.8 }
+          : {
+              opacity: { duration: 0.8 },
+              y: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+              rotateY: { duration: 10, repeat: Infinity, ease: 'easeInOut' },
+              rotateX: { duration: 10, repeat: Infinity, ease: 'easeInOut' },
+            }}
+        style={{ transformStyle: 'preserve-3d' }}
+        className="relative aspect-[4/5] w-full"
+      >
+        <div className="absolute inset-0 overflow-hidden rounded-[26px] shadow-[0_40px_90px_rgba(35,32,28,0.38)]">
+          <img src="/themes/anniversaire-solaire.jpg" alt="" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10" aria-hidden="true" />
+        </div>
+        <div className="pointer-events-none absolute inset-3 rounded-[20px] border border-or/80 sm:inset-4" style={{ transform: 'translateZ(28px)' }} aria-hidden="true" />
+        <div className="relative flex h-full flex-col items-center justify-center px-6 text-center text-white [transform-style:preserve-3d]">
+          <p className="text-[11px] font-black uppercase tracking-[0.32em] text-or" style={{ transform: 'translateZ(45px)' }}>Vous êtes invité·e</p>
+          <p className="mt-3 font-display text-[clamp(2rem,8vw,2.9rem)] font-black italic leading-[1.05] drop-shadow-lg" style={{ transform: 'translateZ(75px)' }}>Awa Diop</p>
+          <p className="mt-2 font-display text-lg italic text-white/90" style={{ transform: 'translateZ(55px)' }}>Awa a 30 ans !</p>
+          <div className="my-4 h-px w-16 bg-or" style={{ transform: 'translateZ(40px)' }} aria-hidden="true" />
+          <p className="text-sm font-bold" style={{ transform: 'translateZ(45px)' }}>Samedi 26 décembre · 20h00</p>
+          <p className="mt-1 text-sm text-white/85" style={{ transform: 'translateZ(45px)' }}>Dakar, Almadies — chez Awa</p>
+          <span className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-corail px-6 text-sm font-black text-white shadow-xl" style={{ transform: 'translateZ(65px)' }}>Confirmer ma présence</span>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
 
 const SAMPLES = {
   'anniversaire-solaire': { honoreeName: 'Awa Diop', eventTitle: 'Awa a 30 ans !', message: 'Trente ans de rires, de danses et de belles personnes autour de moi. Venez souffler les bougies avec moi — il y aura de la musique, des bons plats et beaucoup de confettis !', eventDate: '2026-12-26', eventTime: '20h00', place: 'Dakar, Almadies — chez Awa' },
@@ -199,34 +239,20 @@ export default function Landing({ go, loggedIn }) {
           </motion.div>
         </div>
 
-        {/* Visuel 3D centré sous le texte (comme la vitrine produit d'Apple) */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.95, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto mt-12 w-full max-w-[680px] px-4 sm:mt-16 sm:px-6"
-        >
-          <div className="rounded-[24px] bg-gradient-to-br from-or via-[#e8cf8a] to-or p-[1.5px] shadow-[0_36px_80px_rgba(35,32,28,0.30)] sm:rounded-[30px]">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[23px] bg-gradient-to-br from-[#ffe9c4] via-creme to-[#ffd9c9] sm:rounded-[29px]">
-              <ErrorBoundary fallback={<div className="grid h-full place-items-center px-6 text-center font-display text-xl italic">✉ Une invitation qui s’ouvre comme une fête</div>}>
-                <Suspense fallback={<div className="grid h-full place-items-center px-4 text-center font-display text-lg italic sm:text-xl">L’invitation se prépare…</div>}>
-                  <OpeningCardCanvas className="h-full w-full" />
-                </Suspense>
-              </ErrorBoundary>
-            </div>
-          </div>
-          {/* Badges INSIDE the frame bounds on mobile (never off-screen) */}
-          <div className="absolute right-7 -top-3.5 rotate-2 rounded-full bg-sarcelle px-3 py-1.5 text-[11px] font-black text-white shadow-lg sm:right-9 sm:-top-4 sm:px-3.5 sm:text-xs" aria-hidden="true">
+        {/* Carte d'invitation 3D CSS, centrée sous le texte */}
+        <div className="relative mx-auto mt-12 w-full max-w-[420px] px-4 sm:mt-16 sm:px-6">
+          <HeroInvitationCard />
+          <div className="absolute -top-3.5 right-6 rotate-2 rounded-full bg-sarcelle px-3 py-1.5 text-[11px] font-black text-white shadow-lg sm:-top-4 sm:right-8 sm:px-3.5 sm:text-xs" aria-hidden="true">
             Paiement confirmé ✓
           </div>
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.6 }} className="absolute -bottom-5 left-7 max-w-[82%] animate-flotte rounded-2xl border border-ligne bg-creme/95 px-3.5 py-2.5 shadow-xl backdrop-blur sm:left-10 sm:px-4 sm:py-3" aria-hidden="true">
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.6 }} className="absolute -bottom-6 left-6 max-w-[80%] animate-flotte rounded-2xl border border-ligne bg-creme/95 px-3.5 py-2.5 shadow-xl backdrop-blur sm:left-8 sm:px-4 sm:py-3" aria-hidden="true">
             <p className="text-[10px] font-black uppercase tracking-[0.16em] text-encre-soft sm:text-[11px]">Awa ouvre son invitation</p>
             <p className="mt-0.5 font-display text-sm font-bold sm:text-[15px]">« 24 invités ont déjà confirmé »</p>
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* Petite bannière défilante : deux copies identiques = boucle sans couture */}
-        <div className="relative mt-14 overflow-hidden border-y border-or/40 bg-encre py-3 text-papier sm:mt-20 sm:py-3.5" aria-hidden="true">
+        <div className="relative mt-16 overflow-hidden border-y border-or/40 bg-encre py-3 text-papier sm:mt-24 sm:py-3.5" aria-hidden="true">
           <div className="flex w-max animate-marquee whitespace-nowrap font-display text-[11px] font-bold uppercase tracking-[0.22em] sm:text-[13px] sm:tracking-[0.28em]">
             {[0, 1].map((k) => (
               <span key={k} className="flex shrink-0 items-center">
@@ -291,12 +317,12 @@ export default function Landing({ go, loggedIn }) {
                   <span className="ml-auto shrink-0 text-or" aria-hidden="true">{cat.glyph}</span>
                 </div>
               </Reveal>
-              <div className="mt-5 grid gap-4 sm:mt-6 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+              <div className="-mx-4 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sans-scrollbar sm:mx-0 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
                 {THEMES.filter((t) => t.category === cat.id).map((t, i) => (
-                  <Reveal key={t.id} delay={i * 0.1}>
+                  <Reveal key={t.id} delay={i * 0.1} className="w-[82%] shrink-0 snap-center sm:w-auto">
                     <button
                       onClick={() => setPreviewTheme(t.id)}
-                      className="group relative block aspect-[16/10] w-full overflow-hidden rounded-[20px] text-left shadow-[0_24px_50px_rgba(0,0,0,0.45)] ring-1 ring-white/15 transition focus:outline-none focus:ring-2 focus:ring-or sm:aspect-[3/4] sm:rounded-[24px] lg:aspect-[4/5]"
+                      className="group relative block aspect-[3/4] w-full overflow-hidden rounded-[20px] text-left shadow-[0_24px_50px_rgba(0,0,0,0.45)] ring-1 ring-white/15 transition focus:outline-none focus:ring-2 focus:ring-or sm:aspect-[3/4] sm:rounded-[24px] lg:aspect-[4/5]"
                       aria-label={`Voir l’aperçu du thème ${t.name}`}
                     >
                       <img src={t.image} alt={t.imageAlt} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.06]" />
@@ -334,9 +360,9 @@ export default function Landing({ go, loggedIn }) {
         </Reveal>
 
         {/* gap-8 sur mobile : la pastille « Le plus choisi » ne touche jamais la carte précédente */}
-        <div className="mt-12 grid items-stretch gap-8 sm:mt-16 sm:gap-6 lg:grid-cols-3 lg:gap-5">
+        <div className="-mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 pt-5 sans-scrollbar sm:mx-0 sm:mt-16 sm:px-0 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:pb-0 lg:pt-0">
           {PLANS.map((plan, i) => (
-            <Reveal key={plan.id} delay={i * 0.12} className="h-full">
+            <Reveal key={plan.id} delay={i * 0.12} className="h-full w-[86%] shrink-0 snap-center sm:w-[70%] lg:w-auto">
               {plan.highlight ? (
                 <article className="relative h-full rounded-[24px] bg-gradient-to-b from-or via-[#e8cf8a] to-or p-[1.5px] shadow-[0_36px_70px_rgba(35,32,28,0.30)] sm:rounded-[28px] lg:-translate-y-4">
                   <div className="flex h-full flex-col rounded-[23px] bg-encre p-6 text-papier sm:rounded-[27px] sm:p-8">
@@ -436,26 +462,21 @@ export default function Landing({ go, loggedIn }) {
             {demoMode && <p className="mt-5 inline-block rounded-full bg-or px-3 py-1 text-xs font-black text-encre">Aperçu démo — données locales</p>}
           </div>
           <div className="text-center lg:text-left">
-            <h3 className="font-display text-xl font-bold">Politique de données personnelles</h3>
-            <div className="mx-auto mt-4 max-w-xl text-left lg:mx-0">
-              <p className="text-sm leading-relaxed text-papier/65">
-                InviteMe ne collecte que ce qui sert à votre invitation. Pour l’organisateur : un e-mail et un mot de passe
-                (stockés chiffrés, jamais en clair), le contenu de l’invitation, la photo éventuelle et le numéro WhatsApp
-                indiqué pour recevoir les confirmations. Pour les invités : leur nom, le nombre de personnes et leur message
-                éventuel — <strong className="text-papier">jamais leur numéro de téléphone</strong>.
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-papier/65">
-                Une invitation vit jusqu’à la fin de l’événement, plus 7 jours au maximum. Passé ce délai, la page, les photos
-                et les noms des invités sont supprimés automatiquement ; seules des statistiques anonymes (nombres d’invitations
-                par catégorie et par tarif) sont conservées. Vous pouvez supprimer votre invitation à tout moment depuis votre
-                tableau de bord.
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-papier/65">
-                Conformément à la loi sénégalaise n° 2008-12 du 25 janvier 2008 sur la protection des données à caractère
-                personnel, vous disposez d’un droit d’accès, de rectification et de suppression de vos données.
-                La vérification juridique complète de ce texte est en cours avant le lancement public.
-              </p>
-            </div>
+            <h3 className="font-display text-xl font-bold">Vos données, en toute clarté</h3>
+            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-papier/65 lg:mx-0">
+              InviteMe ne collecte que ce qui sert à votre invitation. Nous ne vendons jamais vos données,
+              et nous ne demandons jamais le numéro de téléphone des invités. Après la fête (+ 7 jours maximum),
+              tout est supprimé automatiquement.
+            </p>
+            <nav className="mt-6 flex flex-col items-center gap-2.5 lg:items-start" aria-label="Pages légales">
+              <button onClick={() => go('/confidentialite')} className="text-sm font-bold text-or underline decoration-or/40 underline-offset-4 transition hover:text-papier">Politique de confidentialité</button>
+              <button onClick={() => go('/mentions-legales')} className="text-sm font-bold text-or underline decoration-or/40 underline-offset-4 transition hover:text-papier">Mentions légales</button>
+              <button onClick={() => go('/conditions')} className="text-sm font-bold text-or underline decoration-or/40 underline-offset-4 transition hover:text-papier">Conditions d’utilisation</button>
+            </nav>
+            <p className="mx-auto mt-5 max-w-md text-xs leading-relaxed text-papier/45 lg:mx-0">
+              Textes complets en langage simple, conformes à la loi sénégalaise n° 2008-12 sur les données
+              personnelles. Vérification juridique complète en cours avant le lancement public.
+            </p>
           </div>
         </div>
         <div className="relative border-t border-white/10 px-4 py-5 text-center text-xs leading-relaxed text-papier/45">

@@ -8,6 +8,7 @@ import Dashboard from './components/Dashboard.jsx';
 import Admin from './components/Admin.jsx';
 import { LoginPage } from './components/Auth.jsx';
 import { GuestInvitationPage } from './components/InvitationView.jsx';
+import { ConfidentialitePage, MentionsLegalesPage, ConditionsPage } from './components/Legal.jsx';
 import { api } from './lib/api.js';
 import { sessionGet } from './lib/storage.js';
 
@@ -54,9 +55,14 @@ export default function App() {
       document.head.appendChild(meta);
     }
     meta.setAttribute('content', isPrivate ? 'noindex, nofollow' : 'index, follow');
+    const legalTitle = {
+      '/confidentialite': 'Politique de confidentialité — InviteMe',
+      '/mentions-legales': 'Mentions légales — InviteMe',
+      '/conditions': 'Conditions d’utilisation — InviteMe',
+    }[path];
     document.title = isPrivate
       ? 'Invitation privée — InviteMe'
-      : 'InviteMe — Invitations en ligne pour anniversaires, mariages et Noël | inviteme.cc';
+      : legalTitle || 'InviteMe — Invitations en ligne pour anniversaires, mariages et Noël | inviteme.cc';
   }, [path]);
 
   const onLoggedIn = useCallback((u) => {
@@ -116,6 +122,11 @@ export default function App() {
     if (user?.role !== 'owner') return <LoginPage go={go} ownerOnly onLoggedIn={onLoggedIn} />;
     return <Admin onLogout={logout} />;
   }
+
+  // Pages légales publiques (confidentialité, mentions légales, conditions)
+  if (path === '/confidentialite') return <ConfidentialitePage go={go} />;
+  if (path === '/mentions-legales') return <MentionsLegalesPage go={go} />;
+  if (path === '/conditions') return <ConditionsPage go={go} />;
 
   // Accueil public (page unique défilante)
   return <Landing go={go} loggedIn={!!user} />;

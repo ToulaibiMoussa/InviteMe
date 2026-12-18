@@ -236,7 +236,7 @@ export default function Wizard({ go, presetTheme }) {
   const header = (
     <div className="mx-auto max-w-4xl px-4 pt-24 sm:px-6">
       <button onClick={() => go('/')} className="text-sm font-bold text-encre-soft hover:text-corail">← Retour à l’accueil</button>
-      <h1 className="mt-3 font-display text-4xl font-black sm:text-5xl">Créer mon invitation</h1>
+      <h1 className="mt-3 font-display text-[clamp(2rem,7vw,3rem)] font-black leading-tight">Créer mon invitation</h1>
       <ol className="mt-7 flex flex-wrap gap-2" aria-label="Étapes de création">
         {STEPS.map((label, i) => {
           const n = i + 1;
@@ -258,7 +258,7 @@ export default function Wizard({ go, presetTheme }) {
         {header}
         <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mx-auto mt-10 max-w-xl rounded-[26px] border-2 border-ligne bg-creme p-8 text-center shadow-xl">
           <p className="text-5xl" aria-hidden="true">🎉</p>
-          <h2 className="mt-4 font-display text-3xl font-black">Votre invitation est en ligne !</h2>
+          <h2 className="mt-4 font-display text-[clamp(1.6rem,6vw,2.1rem)] font-black">Votre invitation est en ligne !</h2>
           <p className="mt-3 text-encre-soft">
             Le paiement est confirmé. Voici le lien à partager avec vos invités — gardez aussi un œil sur
             votre tableau de bord pour voir leurs confirmations arriver.
@@ -290,7 +290,7 @@ export default function Wizard({ go, presetTheme }) {
           {/* ── Étape 1 : tarif ── */}
           {step === 1 && (
             <motion.section key="s1" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.3 }}>
-              <h2 className="font-display text-3xl font-bold">Étape 1 — Choisissez votre tarif</h2>
+              <h2 className="font-display text-[clamp(1.55rem,5.5vw,2rem)] font-bold">Étape 1 — Choisissez votre tarif</h2>
               <p className="mt-2 text-encre-soft">Paiement unique par invitation, sans abonnement. Vous pourrez changer de tarif à l’étape suivante si besoin — pour l’instant, choisissez ce que vous voulez débloquer.</p>
               <div className="mt-6 grid gap-4 md:grid-cols-3">
                 {PLANS.map((p) => (
@@ -305,7 +305,7 @@ export default function Wizard({ go, presetTheme }) {
                       <span aria-hidden="true" className={`grid h-6 w-6 place-items-center rounded-full border-2 ${planId === p.id ? 'border-or bg-or text-encre' : 'border-ligne text-transparent'}`}>✓</span>
                     </span>
                     <span className="mt-1 block text-sm opacity-75">{p.tagline}</span>
-                    <span className="mt-4 block font-display text-3xl font-black">{formatFCFA(priceOf(p, prices))}</span>
+                    <span className="mt-4 block font-display text-[clamp(1.6rem,6vw,2.1rem)] font-black">{formatFCFA(priceOf(p, prices))}</span>
                     <span className="mt-4 block space-y-1.5 text-sm">
                       {p.included.map((f) => <span key={f} className="flex gap-2"><span className="text-sarcelle">✓</span>{f}</span>)}
                     </span>
@@ -319,7 +319,7 @@ export default function Wizard({ go, presetTheme }) {
           {/* ── Étape 2 : catégorie + thème ── */}
           {step === 2 && (
             <motion.section key="s2" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.3 }}>
-              <h2 className="font-display text-3xl font-bold">Étape 2 — Votre fête, votre univers</h2>
+              <h2 className="font-display text-[clamp(1.55rem,5.5vw,2rem)] font-bold">Étape 2 — Votre fête, votre univers</h2>
               <p className="mt-2 text-encre-soft">Trois thèmes par catégorie au lancement. Survolez ou touchez un thème pour le prévisualiser en douceur.</p>
 
               <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Catégories de fête">
@@ -368,7 +368,7 @@ export default function Wizard({ go, presetTheme }) {
           {/* ── Étape 3 : formulaire ── */}
           {step === 3 && (
             <motion.section key="s3" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.3 }}>
-              <h2 className="font-display text-3xl font-bold">Étape 3 — Vos informations</h2>
+              <h2 className="font-display text-[clamp(1.55rem,5.5vw,2rem)] font-bold">Étape 3 — Vos informations</h2>
               <p className="mt-2 text-encre-soft">
                 Tarif choisi : <strong className="text-encre">{plan.name} ({formatFCFA(priceOf(plan, prices))})</strong>.
                 Les champs verrouillés correspondent aux options des tarifs supérieurs — vous pouvez changer de tarif à tout moment en revenant à l’étape 1.
@@ -471,7 +471,7 @@ export default function Wizard({ go, presetTheme }) {
           {/* ── Étape 4 : aperçu gratuit ── */}
           {step === 4 && (
             <motion.section key="s4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
-              <h2 className="font-display text-3xl font-bold">Étape 4 — Votre vraie invitation</h2>
+              <h2 className="font-display text-[clamp(1.55rem,5.5vw,2rem)] font-bold">Étape 4 — Votre vraie invitation</h2>
               <div className="mt-4 rounded-2xl bg-encre px-5 py-4 text-papier">
                 {previewSeconds > 0 ? (
                   <p>
@@ -503,7 +503,7 @@ export default function Wizard({ go, presetTheme }) {
           {/* ── Étape 5 : paiement ── */}
           {step === 5 && (
             <motion.section key="s5" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-              <h2 className="font-display text-3xl font-bold">Étape 5 — Paiement</h2>
+              <h2 className="font-display text-[clamp(1.55rem,5.5vw,2rem)] font-bold">Étape 5 — Paiement</h2>
               {payPolling && (
                 <p className="mt-4 rounded-2xl bg-sarcelle px-5 py-4 font-bold text-white">
                   Nous vérifions votre paiement auprès de SasPay… Ne fermez pas cette page.

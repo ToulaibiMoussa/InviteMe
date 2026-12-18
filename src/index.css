@@ -75,6 +75,15 @@ body {
   color: var(--color-encre);
 }
 
+/* Carrousels scroll-snap mobiles : défilement propre, sans barre visible */
+.sans-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.sans-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Bordures « dentelle » des cartes d'invitation */
 .bordure-festive {
   border: 2px solid var(--color-or);
