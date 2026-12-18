@@ -43,6 +43,9 @@ html {
 }
 
 body {
+  /* Aucun défilement horizontal, jamais (mobile d'abord) : clip plutôt que
+     hidden pour ne pas créer de conteneur de défilement parasite. */
+  overflow-x: clip;
   background: var(--color-papier);
   color: var(--color-encre);
   font-family: var(--font-sans);
@@ -82,6 +85,8 @@ body {
 /* Respect de la préférence système « réduire les animations » */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  /* La bannière défilante s'arrête complètement (pas de saut à -50%) */
+  .animate-marquee { animation: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

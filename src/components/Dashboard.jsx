@@ -71,14 +71,14 @@ export default function Dashboard({ go, user, onLogout }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.25em] text-corail">Espace organisateur</p>
-            <h1 className="mt-1 font-display text-4xl font-black">Mes invitations</h1>
+            <h1 className="mt-1 font-display text-[clamp(1.8rem,6vw,2.5rem)] font-black leading-tight">Mes invitations</h1>
             <p className="mt-1 text-sm text-encre-soft">{user?.email}</p>
           </div>
-          <div className="flex gap-2">
-            <button onClick={() => go('/creer')} className="rounded-full bg-corail px-6 py-3 font-bold text-white shadow-lg transition hover:bg-corail-dark">
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+            <button onClick={() => go('/creer')} className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-full bg-corail px-6 py-3 font-bold text-white shadow-lg transition hover:bg-corail-dark">
               + Nouvelle invitation
             </button>
-            <button onClick={onLogout} className="rounded-full border-2 border-encre px-5 py-3 font-bold transition hover:bg-encre hover:text-papier">Se déconnecter</button>
+            <button onClick={onLogout} className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-full border-2 border-encre px-5 py-3 font-bold transition hover:bg-encre hover:text-papier">Se déconnecter</button>
           </div>
         </div>
 

@@ -92,7 +92,7 @@ export default function Admin({ onLogout }) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.25em] text-corail">Super administrateur — accès propriétaire uniquement</p>
-            <h1 className="mt-1 font-display text-4xl font-black">Pilotage InviteMe</h1>
+            <h1 className="mt-1 font-display text-[clamp(1.7rem,5.5vw,2.25rem)] font-black leading-tight">Pilotage InviteMe</h1>
           </div>
           <button onClick={onLogout} className="rounded-full border-2 border-encre px-5 py-2.5 font-bold transition hover:bg-encre hover:text-papier">Se déconnecter</button>
         </div>
