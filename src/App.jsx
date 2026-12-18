@@ -1,0 +1,144 @@
+// Routage simple (sans bibliothèque) : l'application est un petit nombre de
+// vues, toutes servies par le même Worker. Les pages privées portent la
+// mention noindex (en-tête X-Robots-Tag côté Worker + robots.txt).
+import { useCallback, useEffect, useState } from 'react';
+import Landing from './components/Landing.jsx';
+import Wizard from './components/Wizard.jsx';
+import Dashboard from './components/Dashboard.jsx';
+import Admin from './components/Admin.jsx';
+import { LoginPage } from './components/Auth.jsx';
+import { GuestInvitationPage } from './components/InvitationView.jsx';
+import { api } from './lib/api.js';
+import { sessionGet } from './lib/storage.js';
+
+function currentPath() {
+  return window.location.pathname.replace(/\/+$/, '') || '/';
+}
+
+export default function App() {
+  const [path, setPath] = useState(currentPath);
+  const [user, setUser] = useState(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [config, setConfig] = useState({ turnstileSiteKey: '' });
+  // Lu à chaque rendu : la galerie de thèmes pose ce préréglage avant de naviguer.
+  const presetTheme = sessionGet('inviteme_preset_theme') || '';
+
+  const go = useCallback((to) => {
+    if (to.startsWith('#')) {
+      window.location.hash = to;
+      return;
+    }
+    window.history.pushState({}, '', to);
+    setPath(currentPath());
+    window.scrollTo({ top: 0 });
+  }, []);
+
+  useEffect(() => {
+    const onPop = () => setPath(currentPath());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  useEffect(() => {
+    api.me().then((r) => setUser(r.user)).catch(() => {}).finally(() => setAuthChecked(true));
+    api.getConfig().then(setConfig).catch(() => {});
+  }, [path]);
+
+  // Pages privées : jamais indexées.
+  useEffect(() => {
+    const isPrivate = /^\/(i|app|admin|connexion|creer)/.test(path);
+    let meta = document.querySelector('meta[name="robots"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'robots';
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute('content', isPrivate ? 'noindex, nofollow' : 'index, follow');
+    document.title = isPrivate
+      ? 'Invitation privée — InviteMe'
+      : 'InviteMe — Invitations en ligne pour anniversaires, mariages et Noël | inviteme.cc';
+  }, [path]);
+
+  const onLoggedIn = useCallback((u) => {
+    setUser(u);
+    go(u.role === 'owner' ? '/admin' : '/app');
+  }, [go]);
+
+  const logout = useCallback(async () => {
+    await api.logout().catch(() => {});
+    setUser(null);
+    go('/');
+  }, [go]);
+
+  // Garde d'authentification : APRÈS tous les hooks (un return anticipé entre
+  // les hooks changerait leur nombre d'un rendu à l'autre → crash React).
+  const needsAuth = /^\/(app|admin($|connexion)|connexion)/.test(path);
+  if (needsAuth && !authChecked) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-papier font-display text-xl">
+        Un instant…
+      </main>
+    );
+  }
+
+  // ── Routes ────────────────────────────────────────────────────────────────
+  if (path.startsWith('/i/')) {
+    const slug = decodeURIComponent(path.slice(3));
+    return (
+      <>
+        <SimpleHeader go={go} user={user} />
+        <GuestInvitationPage slug={slug} turnstileSiteKey={config.turnstileSiteKey} />
+      </>
+    );
+  }
+
+  if (path === '/creer') {
+    return <Wizard go={go} presetTheme={presetTheme} />;
+  }
+
+  if (path === '/connexion') {
+    if (user) { go(user.role === 'owner' ? '/admin' : '/app'); return null; }
+    return <LoginPage go={go} onLoggedIn={onLoggedIn} />;
+  }
+
+  if (path === '/admin/connexion') {
+    if (user?.role === 'owner') { go('/admin'); return null; }
+    return <LoginPage go={go} ownerOnly onLoggedIn={onLoggedIn} />;
+  }
+
+  if (path === '/app') {
+    if (!user) return <LoginPage go={go} onLoggedIn={onLoggedIn} />;
+    if (user.role === 'owner') return <Admin onLogout={logout} />;
+    return <Dashboard go={go} user={user} onLogout={logout} />;
+  }
+
+  if (path === '/admin') {
+    if (user?.role !== 'owner') return <LoginPage go={go} ownerOnly onLoggedIn={onLoggedIn} />;
+    return <Admin onLogout={logout} />;
+  }
+
+  // Accueil public (page unique défilante)
+  return <Landing go={go} loggedIn={!!user} />;
+}
+
+function SimpleHeader({ go, user }) {
+  return (
+    <header className="flex items-center justify-between bg-encre px-4 py-3 text-papier sm:px-6">
+      <button onClick={() => go('/')} className="font-display text-lg font-black">
+        Invite<span className="text-corail">Me</span>
+      </button>
+      <nav className="flex items-center gap-2 text-sm font-bold">
+        {user ? (
+          <button onClick={() => go(user.role === 'owner' ? '/admin' : '/app')} className="rounded-full bg-papier px-4 py-1.5 text-encre hover:bg-or">
+            Mon espace
+          </button>
+        ) : (
+          <>
+            <button onClick={() => go('/connexion')} className="rounded-full border-2 border-papier/40 px-4 py-1.5 hover:border-papier">Se connecter</button>
+            <button onClick={() => go('/creer')} className="rounded-full bg-corail px-4 py-1.5 text-white hover:bg-corail-dark">Créer mon invitation</button>
+          </>
+        )}
+      </nav>
+    </header>
+  );
+}

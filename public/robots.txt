@@ -1,0 +1,13 @@
+# InviteMe — robots.txt
+# Source : Google Search Central (https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt)
+# Les pages d'invitation privées des clients (/i/) et les espaces connectés
+# (/app, /admin) ne doivent jamais être indexées : elles sont en plus protégées
+# côté serveur par l'en-tête X-Robots-Tag: noindex (déjà dans le Worker).
+User-agent: *
+Allow: /
+Disallow: /i/
+Disallow: /app
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://inviteme.cc/sitemap.xml

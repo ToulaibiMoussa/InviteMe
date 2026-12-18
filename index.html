@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InviteMe — Invitations en ligne pour anniversaires, mariages et Noël | inviteme.cc</title>
+    <meta
+      name="description"
+      content="Créez une invitation en ligne personnalisée pour un anniversaire, un mariage ou Noël : choisissez un thème, voyez l’aperçu gratuit, payez une seule fois (à partir de 1 000 FCFA) et partagez le lien. Vos invités confirment leur présence en un geste."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://inviteme.cc/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="InviteMe" />
+    <meta property="og:title" content="InviteMe — Votre invitation en ligne, prête à partager" />
+    <meta
+      property="og:description"
+      content="Anniversaire, mariage, Noël : créez une page d’invitation animée avec vos textes et votre photo, payez une seule fois à partir de 1 000 FCFA, recevez les confirmations de vos invités."
+    />
+    <meta property="og:url" content="https://inviteme.cc/" />
+    <meta property="og:image" content="https://inviteme.cc/themes/anniversaire-solaire.jpg" />
+    <meta property="og:image:alt" content="Invitation d’anniversaire animée avec confettis et lumières, créée avec InviteMe" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="InviteMe — Invitations en ligne personnalisées" />
+    <meta
+      name="twitter:description"
+      content="Choisissez un thème, remplissez vos infos, voyez l’aperçu gratuit et partagez votre invitation. Paiement unique dès 1 000 FCFA, sans abonnement."
+    />
+    <meta name="twitter:image" content="https://inviteme.cc/themes/anniversaire-solaire.jpg" />
+    <meta name="theme-color" content="#23201c" />
+
+    <!--
+      Données structurées JSON-LD (Google Search Central — « Intro to How Structured
+      Data Markup Works », https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data ).
+      JSON-LD est le format recommandé par Google. Les prix ci-dessous correspondent
+      exactement aux tarifs affichés sur la page (règle Google : le balisage doit
+      décrire le contenu visible). Aucune optimisation spéciale « IA » n'existe :
+      Google indique qu'un bon SEO classique suffit — c'est ce que nous appliquons.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://inviteme.cc/#organization",
+            "name": "InviteMe",
+            "url": "https://inviteme.cc/",
+            "slogan": "Des invitations en ligne qui donnent envie de venir."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://inviteme.cc/#website",
+            "name": "InviteMe",
+            "url": "https://inviteme.cc/",
+            "publisher": { "@id": "https://inviteme.cc/#organization" },
+            "inLanguage": "fr"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://inviteme.cc/#service",
+            "name": "Création d’invitations en ligne personnalisées",
+            "serviceType": "Invitation événementielle en ligne",
+            "provider": { "@id": "https://inviteme.cc/#organization" },
+            "areaServed": "SN",
+            "description": "Création d’une page d’invitation personnalisée pour anniversaire, mariage ou Noël, avec thème animé, photo selon le tarif choisi, confirmation de présence des invités et lien à partager. Paiement unique par invitation, sans abonnement.",
+            "url": "https://inviteme.cc/",
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Tarifs InviteMe (paiement par invitation)",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "name": "InviteMe Base",
+                  "description": "Un thème au choix, votre texte personnalisé, la page d’invitation et les confirmations de présence. Sans photo de la personne fêtée.",
+                  "price": "1000",
+                  "priceCurrency": "XOF",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://inviteme.cc/#tarifs"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "InviteMe Avec photo",
+                  "description": "Tout le tarif Base, plus la photo de la personne fêtée affichée sur la page d’invitation.",
+                  "price": "2000",
+                  "priceCurrency": "XOF",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://inviteme.cc/#tarifs"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "InviteMe Complet",
+                  "description": "Tout le tarif Avec photo, plus les options premium : galerie de photos supplémentaires et décors animés renforcés.",
+                  "price": "3500",
+                  "priceCurrency": "XOF",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://inviteme.cc/#tarifs"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    </script>
+
+    <!--
+      Polices — choix typographiques assumés (guide Anthropic « Prompting for
+      frontend aesthetics », Claude Cookbook) : jamais Inter/Roboto/Arial ou les
+      polices système pour les titres. Fraunces (éditorial) + Bricolage Grotesque
+      pour le site ; une police distinctive par thème d’invitation (voir le catalogue).
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Baloo+2:wght@500;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&family=Marcellus&family=Mountains+of+Christmas:wght@400;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root">
+      <!--
+        ═══════════════════════════════════════════════════════════════════════
+        SEO / GEO — CONTENU STATIQUE DE LA PAGE PUBLIQUE
+        Ce bloc est le texte complet de la page d’accueil, présent dans le HTML
+        initial AVANT tout JavaScript (Google Search Central, « JavaScript SEO
+        basics » : le contenu doit être rendable sans attendre le rendu JS).
+        Dès que l’application React démarre, elle remplace ce bloc par la version
+        interactive (mêmes textes). Les robots et les assistants IA qui ne
+        s’exécutent pas le JS lisent donc le contenu complet ci-dessous.
+        ═══════════════════════════════════════════════════════════════════════
+        <noscript> fallback lumineux — le HTML reste lisible sans JS.
+      -->
+      <main style="font-family: Georgia, serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #23201c; background: #fbf3e4">
+        <p><strong>InviteMe</strong> — inviteme.cc</p>
+        <h1>Une invitation qui s’ouvre comme une fête</h1>
+        <p>
+          InviteMe crée des pages d’invitation en ligne pour les anniversaires, les mariages et Noël.
+          Choisissez un thème animé, écrivez votre message, voyez l’aperçu gratuit avec vos propres informations,
+          payez une seule fois, puis partagez le lien à vos invités — sur WhatsApp par exemple.
+          Vos invités ouvrent la page, découvrent votre invitation, et confirment leur présence en un geste.
+          Pas d’abonnement : vous payez par invitation, à partir de 1 000 FCFA.
+        </p>
+
+        <h2>Comment ça marche</h2>
+        <ol>
+          <li><strong>Choisissez votre fête et votre thème.</strong> Anniversaire, mariage ou Noël, avec trois univers visuels par catégorie : confettis et lumières, nuit dorée, fleurs, neige, lignes épurées…</li>
+          <li><strong>Remplissez vos informations.</strong> Le nom de la personne fêtée, votre message, la date, l’heure, le lieu, et votre photo selon le tarif choisi. L’aperçu est gratuit et immédiat, sans inscription.</li>
+          <li><strong>Payez et partagez.</strong> Le paiement se fait par Mobile Money ou carte via SasPay. Dès la confirmation, votre lien d’invitation devient actif : envoyez-le à vos invités et suivez leurs confirmations depuis votre tableau de bord.</li>
+        </ol>
+
+        <h2>Nos thèmes d’invitation</h2>
+        <h3>Anniversaire</h3>
+        <ul>
+          <li><strong>Soleil &amp; confettis</strong> — solaire et très coloré, avec confettis et lumières de fête.</li>
+          <li><strong>Nuit dorée</strong> — élégant, étoiles et reflets dorés dans la nuit.</li>
+          <li><strong>Douceur d’enfant</strong> — formes douces et petits animaux qui animent la page.</li>
+        </ul>
+        <h3>Mariage</h3>
+        <ul>
+          <li><strong>Jardin romantique</strong> — fleurs fraîches et pétales qui tombent doucement.</li>
+          <li><strong>Blanc &amp; or</strong> — classique et lumineux, soie blanche et ornements dorés.</li>
+          <li><strong>Lignes modernes</strong> — épuré, géométrique, calme et contemporain.</li>
+        </ul>
+        <h3>Noël</h3>
+        <ul>
+          <li><strong>Neige &amp; lumières</strong> — flocons qui tombent et guirlandes scintillantes.</li>
+          <li><strong>Rouge &amp; or</strong> — chaleureux, comme un repas de famille autour du sapin.</li>
+          <li><strong>Étoiles des enfants</strong> — bonhomme de neige, renne et étoiles qui dansent.</li>
+        </ul>
+
+        <h2>Tarifs — un paiement par invitation, sans abonnement</h2>
+        <ul>
+          <li><strong>Base — 1 000 FCFA.</strong> Un thème au choix, votre texte personnalisé, la page d’invitation partagée par lien et les confirmations de présence de vos invités. Pas de photo de la personne fêtée.</li>
+          <li><strong>Avec photo — 2 000 FCFA.</strong> Tout le tarif Base, plus la photo de la personne fêtée affichée sur la page.</li>
+          <li><strong>Complet — 3 500 FCFA.</strong> Tout le tarif Avec photo, plus les options premium : une galerie de photos supplémentaires et des décors animés renforcés. La musique arrivera dans une prochaine version.</li>
+        </ul>
+        <p>
+          Votre invitation reste en ligne jusqu’à la fin de votre événement, puis encore 7 jours.
+          Ensuite, toutes ses données sont automatiquement supprimées. Vous pouvez aussi la supprimer à tout moment
+          depuis votre tableau de bord.
+        </p>
+
+        <h2>Questions fréquentes</h2>
+        <p><strong>Faut-il créer un compte pour essayer ?</strong> Non. Vous choisissez votre thème, vous remplissez le formulaire et vous voyez votre vraie invitation en aperçu, gratuitement. Le compte (e-mail et mot de passe) n’est créé qu’au moment du paiement.</p>
+        <p><strong>Comment mes invités confirment-ils leur présence ?</strong> Ils ouvrent votre lien, lisent l’invitation, puis indiquent leur nom et le nombre de personnes qui viennent avec eux. Vous voyez ces confirmations dans votre tableau de bord. Aucun numéro de téléphone n’est demandé aux invités ; s’ils veulent écrire un message, ils le font depuis leur propre WhatsApp.</p>
+        <p><strong>Comment puis-je payer ?</strong> Par Mobile Money ou carte bancaire, via la page de paiement sécurisée SasPay. Votre invitation n’est publiée qu’après confirmation du paiement.</p>
+        <p><strong>Combien de temps mon invitation reste-t-elle en ligne ?</strong> Jusqu’à la date de la fête, plus 7 jours pour relire les confirmations. Passé ce délai, la page et les données associées sont supprimées automatiquement.</p>
+
+        <h2>Politique de données personnelles (résumé)</h2>
+        <p>
+          InviteMe ne collecte que les informations nécessaires à votre invitation : votre e-mail et votre mot de passe
+          (jamais stockés en clair), le contenu de votre invitation et, si vous le souhaitez, votre photo et votre numéro
+          WhatsApp d’organisateur (utilisé uniquement pour recevoir les confirmations de vos invités).
+          Pour les invités, seuls leur nom, le nombre de personnes et leur message éventuel sont conservés,
+          jusqu’à la fin de l’événement puis 7 jours au maximum — jamais leur numéro de téléphone.
+          Conformément à la loi sénégalaise n° 2008-12 du 25 janvier 2008 sur la protection des données à caractère
+          personnel, vous disposez d’un droit d’accès, de rectification et de suppression : écrivez-nous via la page
+          de contact pour l’exercer.
+        </p>
+        <p><a href="#creer">Créer mon invitation</a></p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

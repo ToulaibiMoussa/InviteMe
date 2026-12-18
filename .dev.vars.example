@@ -1,0 +1,20 @@
+# Variables locales (.dev.vars) — copier en .dev.vars pour le développement.
+# En production : `npx wrangler secret put <NOM>` pour SASPAY_API_KEY,
+# SASPAY_WEBHOOK_SECRET, TURNSTILE_SECRET, SETUP_TOKEN (voir README.md).
+# NE JAMAIS committer un .dev.vars réel (déjà dans .gitignore).
+
+# SasPay (tableau de bord marchand → section Développeur)
+# sk_test_… = sandbox (aucune transaction réelle), sk_live_… = production.
+# SASPAY_API_KEY=sk_test_xxxxxxxx
+# SASPAY_WEBHOOK_SECRET=xxxxxxxxxxxxxxxx
+
+# Cloudflare Turnstile (anti-robot des confirmations)
+# TURNSTILE_SECRET=xxxxxxxxxxxxxxxx
+# TURNSTILE_SITE_KEY=xxxxxxxxxxxxxxxx  (clé publique, aussi dans wrangler vars possible)
+
+# Création unique du compte propriétaire (à retirer après usage)
+# SETUP_TOKEN=un-grand-secret-aleatoire
+
+# Développement local uniquement : autorise un paiement simulé quand aucune
+# clé SasPay n'est configurée. Mettre "false" (ou retirer) en production.
+ALLOW_MOCK_PAYMENTS=true
