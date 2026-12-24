@@ -354,19 +354,20 @@ export default function Landing({ go, loggedIn }) {
             Trois gestes, <em className="font-light italic text-corail">une belle fête</em> annoncée.
           </h2>
         </Reveal>
-        {/* Empilées sous lg (les 3 colonnes écrasaient le texte en dessous),
-            grille de 3 à partir de lg avec vraies gouttières clamp(). */}
-        <div className="mt-[clamp(2.5rem,7vw,3.5rem)] grid gap-[clamp(1.75rem,5vw,2.5rem)] border-y border-encre/12 py-[clamp(1.75rem,5vw,2.5rem)] lg:grid-cols-3 lg:gap-[clamp(1.5rem,4vw,2.5rem)] lg:border-y-0 lg:py-0">
+        {/* Grille de 3 à partir de md. En dessous : carrousel horizontal
+            scroll-snap (une étape par position, snap-center) — hauteur
+            égale garantie par items-stretch + h-full (carte et Reveal). */}
+        <div className="-mx-[clamp(1rem,4vw,2rem)] mt-[clamp(2.5rem,7vw,3.5rem)] flex items-stretch snap-x snap-mandatory gap-[clamp(1.25rem,3vw,1.5rem)] overflow-x-auto px-[clamp(1rem,4vw,2rem)] pb-[clamp(0.75rem,2vw,1rem)] sans-scrollbar md:mx-0 md:grid md:auto-rows-fr md:grid-cols-3 md:gap-[clamp(1.5rem,4vw,2.5rem)] md:overflow-visible md:px-0 md:pb-0">
           {[
             { n: 'I', title: 'Choisissez votre fête et votre thème', text: 'Anniversaire, mariage ou Noël — puis l’un des trois univers de la catégorie. Touchez un thème pour voir un aperçu animé, exactement comme le verront vos invités.' },
             { n: 'II', title: 'Remplissez vos informations', text: 'Le nom de la personne fêtée, votre message, la date, l’heure, le lieu — et sa photo selon votre tarif. L’aperçu gratuit montre votre vraie invitation, sans créer de compte.' },
             { n: 'III', title: 'Payez et partagez', text: 'Mobile Money ou carte, via SasPay. Dès la confirmation, votre lien devient actif : envoyez-le à vos invités et suivez les présences en direct, dans votre tableau de bord.' },
           ].map((s, i) => (
-            <Reveal key={s.n} delay={i * 0.12} className="h-full">
-              <article className="group h-full px-[clamp(0.25rem,2vw,0.5rem)] py-[clamp(1rem,3vw,1.5rem)] text-center lg:px-[clamp(1.5rem,3.5vw,2rem)] lg:py-[clamp(0.5rem,2vw,1rem)] lg:text-left lg:first:pl-0 lg:last:pr-0">
+            <Reveal key={s.n} delay={i * 0.12} className="h-full min-h-0 w-[82%] shrink-0 snap-center sm:w-[62%] md:w-auto">
+              <article className="group h-full min-h-[clamp(16rem,40vh,18.5rem)] w-full px-[clamp(0.25rem,2vw,0.5rem)] py-[clamp(1rem,3vw,1.5rem)] text-center md:min-h-0 md:px-[clamp(1rem,3vw,1.5rem)] md:py-[clamp(0.5rem,2vw,1rem)] md:text-left md:first:pl-0 md:last:pr-0">
                 <p className="font-display text-[clamp(2.25rem,7vw,3rem)] font-light italic leading-none text-[#8a6d1d] transition-colors group-hover:text-corail" aria-hidden="true">{s.n}</p>
                 <h3 className="mt-[clamp(0.75rem,2.5vw,1rem)] font-display text-[clamp(1.25rem,3.5vw,1.55rem)] font-bold leading-snug">{s.title}</h3>
-                <p className="mx-auto mt-[clamp(0.625rem,2vw,0.75rem)] w-[clamp(70%,85%,90%)] text-[clamp(0.9375rem,2.75vw,1rem)] leading-relaxed text-encre-soft lg:mx-0 lg:w-auto lg:max-w-[clamp(18rem,30vw,28rem)]">{s.text}</p>
+                <p className="mx-auto mt-[clamp(0.625rem,2vw,0.75rem)] w-[clamp(70%,85%,90%)] text-[clamp(0.9375rem,2.75vw,1rem)] leading-relaxed text-encre-soft md:mx-0 md:w-auto md:max-w-[clamp(18rem,30vw,28rem)]">{s.text}</p>
               </article>
             </Reveal>
           ))}
