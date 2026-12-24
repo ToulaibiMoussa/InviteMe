@@ -186,6 +186,29 @@ function PlanCard({ plan, prices, goCreate }) {
   );
 }
 
+// Barre latérale droite de l'organisateur : accès directs permanents
+// (tableau de bord, nouvelle invitation, déconnexion) — visible dès
+// qu'une session existe, jamais pour les visiteurs anonymes.
+function OrganizerRail({ go, onLogout }) {
+  const item = 'flex min-h-[clamp(2.75rem,6vw,2.75rem)] flex-col items-center justify-center gap-1 rounded-xl border border-encre/12 bg-creme px-[clamp(0.5rem,1.5vw,0.625rem)] py-[clamp(0.5rem,1.5vw,0.625rem)] text-[clamp(0.625rem,1.75vw,0.6875rem)] font-bold text-encre shadow-lg transition hover:border-or hover:bg-or/10';
+  return (
+    <nav aria-label="Accès rapide organisateur" className="fixed right-[clamp(0.75rem,2vw,1rem)] top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-[clamp(0.5rem,1.5vw,0.75rem)] lg:flex">
+      <button onClick={() => go('/app')} className={item}>
+        <span aria-hidden="true" className="text-[clamp(1rem,2.5vw,1.125rem)] leading-none">📊</span>
+        Tableau de bord
+      </button>
+      <button onClick={() => go('/creer')} className={item}>
+        <span aria-hidden="true" className="text-[clamp(1rem,2.5vw,1.125rem)] leading-none">✨</span>
+        Nouvelle invitation
+      </button>
+      <button onClick={onLogout} className={item}>
+        <span aria-hidden="true" className="text-[clamp(1rem,2.5vw,1.125rem)] leading-none">⏻</span>
+        Déconnexion
+      </button>
+    </nav>
+  );
+}
+
 export function SiteHeader({ onLogin, onCreate, loggedIn, onDashboard }) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -237,7 +260,7 @@ export function SiteHeader({ onLogin, onCreate, loggedIn, onDashboard }) {
   );
 }
 
-export default function Landing({ go, loggedIn }) {
+export default function Landing({ go, loggedIn, onLogout }) {
   const [prices, setPrices] = useState(null);
   const [previewTheme, setPreviewTheme] = useState(null);
   const [demoMode, setDemoMode] = useState(false);
@@ -277,6 +300,8 @@ export default function Landing({ go, loggedIn }) {
         onCreate={() => goCreate()}
         onDashboard={() => go('/app')}
       />
+
+      {loggedIn && <OrganizerRail go={go} onLogout={onLogout} />}
 
       {/* ── Hero centré (composition unique, échelle fluide) ── */}
       <section id="accueil" className="relative overflow-hidden pt-[clamp(4.55rem,10.94vw,7rem)] sm:pt-[clamp(6.5rem,15.62vw,10rem)]">
@@ -540,8 +565,14 @@ export default function Landing({ go, loggedIn }) {
               <h3 className="font-display text-[clamp(1rem,3vw,1.125rem)] font-bold">Compte</h3>
               <ul className="mt-[clamp(1rem,3vw,1.25rem)] space-y-[clamp(0.625rem,2vw,0.75rem)]">
                 <li><button onClick={() => goCreate()} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] text-encre-soft transition hover:text-corail">Créer mon invitation</button></li>
-                <li><button onClick={() => go('/connexion')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] text-encre-soft transition hover:text-corail">Se connecter</button></li>
-                <li><button onClick={() => go('/app')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] text-encre-soft transition hover:text-corail">Mon espace</button></li>
+                {loggedIn ? (
+                  <>
+                    <li><button onClick={() => go('/app')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] text-encre-soft transition hover:text-corail">Mon tableau de bord</button></li>
+                    <li><button onClick={onLogout} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] text-encre-soft transition hover:text-corail">Se déconnecter</button></li>
+                  </>
+                ) : (
+                  <li><button onClick={() => go('/connexion')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] text-encre-soft transition hover:text-corail">Se connecter</button></li>
+                )}
               </ul>
             </nav>
             <div>

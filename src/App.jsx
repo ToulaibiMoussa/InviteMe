@@ -101,7 +101,7 @@ export default function App() {
     return (
       <>
         <SimpleHeader go={go} user={user} />
-        <GuestInvitationPage slug={slug} turnstileSiteKey={config.turnstileSiteKey} />
+        <GuestInvitationPage slug={slug} turnstileSiteKey={config.turnstileSiteKey} go={go} />
       </>
     );
   }
@@ -137,7 +137,7 @@ export default function App() {
   if (path === '/conditions') return <ConditionsPage go={go} />;
 
   // Accueil public (page unique défilante)
-  return <Landing go={go} loggedIn={!!user} />;
+  return <Landing go={go} loggedIn={!!user} onLogout={logout} />;
 }
 
 function SimpleHeader({ go, user }) {

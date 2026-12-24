@@ -75,6 +75,7 @@ export default function Dashboard({ go, user, onLogout }) {
             <p className="mt-1 text-[clamp(0.875rem,2.75vw,0.9375rem)] text-encre-soft">{user?.email}</p>
           </div>
           <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+            <button onClick={() => go('/')} className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-xl border-2 border-ligne px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold transition hover:border-encre">← Accueil</button>
             <button onClick={() => go('/creer')} className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-xl bg-corail px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold text-white shadow-lg transition hover:bg-corail-dark">
               + Nouvelle invitation
             </button>

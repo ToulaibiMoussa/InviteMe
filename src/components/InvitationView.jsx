@@ -704,7 +704,7 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
   );
 }
 
-export function GuestInvitationPage({ slug, turnstileSiteKey }) {
+export function GuestInvitationPage({ slug, turnstileSiteKey, go }) {
   const [state, setState] = useState({ loading: true });
   const [inv, setInv] = useState(null);
 
@@ -746,9 +746,9 @@ export function GuestInvitationPage({ slug, turnstileSiteKey }) {
           <button onClick={retry} className="mt-[clamp(0.975rem,2.34vw,1.5rem)] inline-flex min-h-[clamp(3rem,7vw,3.25rem)] items-center rounded-xl bg-corail px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold text-white hover:bg-corail-dark">
             Réessayer
           </button>
-          <a href="/" className="mt-[clamp(0.75rem,2.5vw,1rem)] ml-[clamp(0.75rem,2.5vw,1rem)] inline-block rounded-xl border-2 border-encre px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold hover:bg-encre hover:text-papier">
+          <button onClick={() => go('/')} className="mt-[clamp(0.75rem,2.5vw,1rem)] ml-[clamp(0.75rem,2.5vw,1rem)] inline-block rounded-xl border-2 border-encre px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold hover:bg-encre hover:text-papier">
             Créer ma propre invitation
-          </a>
+          </button>
         </div>
       </main>
     );
