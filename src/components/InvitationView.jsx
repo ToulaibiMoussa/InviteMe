@@ -382,7 +382,7 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
     return (
       <section className="relative overflow-hidden px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(1.3rem,3.12vw,2rem)]" style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}>
         <img src={theme.image} alt={theme.imageAlt} width="1280" height="720" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0" style={{ background: isDark ? `linear-gradient(180deg, ${p.bg}55, ${p.bg}cc 55%, ${p.bg}f2)` : `linear-gradient(180deg, ${p.bg}33, ${p.bg}b8 60%, ${p.bg}f5)` }} />
+        <div className="absolute inset-0" style={{ background: isDark ? `linear-gradient(180deg, ${p.bg}55, ${p.bg}cc 55%, ${p.bg}f2)` : `linear-gradient(180deg, ${p.bg}66, ${p.bg}d9 60%, ${p.bg}f5)` }} />
         <div className="relative text-center">
           <p className="text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Vous êtes invité·e</p>
           {photoUrl ? (
@@ -421,9 +421,9 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
   return (
     <article style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}>
       {/* ── 1 · Bannière ── */}
-      <header className="relative flex min-h-[clamp(32rem,88vh,54rem)] items-center overflow-hidden px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(3.25rem,7.81vw,5rem)] sm:py-[clamp(3.9rem,9.38vw,6rem)]">
+      <header className="relative flex min-h-[clamp(32rem,88svh,54rem)] items-center overflow-hidden px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(3.25rem,7.81vw,5rem)] sm:py-[clamp(3.9rem,9.38vw,6rem)]">
         <img ref={heroBgRef} src={theme.image} alt={theme.imageAlt} width="1280" height="720" loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ transform: 'scale(1.15)', willChange: 'transform' }} />
-        <div className="absolute inset-0" style={{ background: isDark ? `linear-gradient(180deg, ${p.bg}55, ${p.bg}cc 55%, ${p.bg}f2)` : `linear-gradient(180deg, ${p.bg}33, ${p.bg}b8 60%, ${p.bg}f5)` }} />
+        <div className="absolute inset-0" style={{ background: isDark ? `linear-gradient(180deg, ${p.bg}55, ${p.bg}cc 55%, ${p.bg}f2)` : `linear-gradient(180deg, ${p.bg}66, ${p.bg}d9 60%, ${p.bg}f5)` }} />
         <ErrorBoundary fallback={null}>
           <Suspense fallback={null}>
             <ParticleField motion={theme.motion} renforcé={renforcé} />
@@ -467,7 +467,7 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
             <CalendarButton data={data} theme={theme} />
           </motion.div>
         </div>
-        <a href="#inviteme-infos" className="absolute bottom-[clamp(0.8125rem,1.95vw,1.25rem)] left-1/2 -translate-x-1/2 text-[clamp(0.75rem,2.5vw,0.875rem)] font-bold opacity-80 transition hover:opacity-100" aria-label="Découvrir la page">
+        <a href="#inviteme-infos" className="absolute bottom-[clamp(0.8125rem,1.95vw,1.25rem)] left-1/2 inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] -translate-x-1/2 items-center rounded-lg px-[clamp(0.75rem,2.5vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-[clamp(0.75rem,2.5vw,0.875rem)] font-bold opacity-80 transition hover:opacity-100" aria-label="Découvrir la page">
           Découvrir ↓
         </a>
       </header>
@@ -490,7 +490,7 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
             <InfoCard icon="📍" title="Lieu">
               <p>{data.place}</p>
               <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.place)}`} target="_blank" rel="noreferrer"
-                className="mt-[clamp(0.75rem,2.5vw,0.8125rem)] inline-block font-bold underline underline-offset-4 transition hover:brightness-110" style={{ color: p.accent }}>
+                className="mt-[clamp(0.75rem,2.5vw,0.8125rem)] inline-flex min-h-[clamp(2.5rem,6vw,2.75rem)] items-center px-[clamp(0.25rem,1vw,0.25rem)] font-bold underline underline-offset-4 transition hover:brightness-110" style={{ color: p.accent }}>
                 Ouvrir dans Maps →
               </a>
             </InfoCard>
@@ -696,7 +696,7 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
               </label>
               <input
                 id="rsvp-guests"
-                type="number" min="1" max="30"
+                type="number" min="1" max="30" inputMode="numeric"
                 className="w-full rounded-xl border-2 px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.75rem,2.5vw,0.8125rem)] text-[clamp(0.75rem,2.5vw,1rem)]"
                 style={{ borderColor: `${p.accent}66`, background: 'transparent', color: p.ink }}
                 value={guests}
@@ -794,14 +794,14 @@ export function GuestInvitationPage({ slug, turnstileSiteKey, go }) {
 
   if (state.loading) {
     return (
-      <main className="flex min-h-[clamp(28rem,60vh,44rem)] items-center justify-center bg-papier px-[clamp(0.8125rem,1.95vw,1.25rem)] text-center">
+      <main className="flex min-h-[clamp(28rem,60svh,44rem)] items-center justify-center bg-papier px-[clamp(0.8125rem,1.95vw,1.25rem)] text-center">
         <p className="font-display text-[clamp(0.8125rem,1.95vw,1.25rem)]">Ouverture de votre invitation…</p>
       </main>
     );
   }
   if (state.error || !inv) {
     return (
-      <main className="flex min-h-[clamp(30rem,70vh,48rem)] items-center justify-center bg-papier px-[clamp(0.8125rem,1.95vw,1.25rem)]">
+      <main className="flex min-h-[clamp(30rem,70svh,48rem)] items-center justify-center bg-papier px-[clamp(0.8125rem,1.95vw,1.25rem)]">
         <div className="max-w-[clamp(18rem,92vw,28rem)] text-center">
           <p className="font-display text-[clamp(1.95rem,4.69vw,3rem)]">✉</p>
           <h1 className="mt-[clamp(0.65rem,1.56vw,1rem)] font-display text-[clamp(1.6rem,6vw,2.2rem)] font-bold leading-tight">Cette invitation n’est pas disponible</h1>
