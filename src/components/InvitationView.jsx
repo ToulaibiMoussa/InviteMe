@@ -338,7 +338,7 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
         <section className="px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(2.275rem,5.47vw,3.5rem)] sm:py-[clamp(2.6rem,6.25vw,4rem)]">
           <div className="mx-auto max-w-[clamp(18rem,92vw,42rem)] text-center">
             <p className="text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Un mot de l'organisateur</p>
-            <motion.blockquote {...(reduceMotion ? inViewStatic : inView)} className="mt-[clamp(0.8125rem,1.95vw,1.25rem)] text-[clamp(0.7313rem,1.76vw,1.125rem)] leading-relaxed sm:text-[clamp(0.8125rem,1.95vw,1.25rem)]" style={{ fontFamily: theme.fonts.display, fontStyle: 'italic' }}>
+            <motion.blockquote {...(reduceMotion ? inViewStatic : inView)} className="mt-[clamp(0.8125rem,1.95vw,1.25rem)] text-[clamp(0.75rem,2.75vw,1.125rem)] leading-relaxed sm:text-[clamp(0.8125rem,1.95vw,1.25rem)]" style={{ fontFamily: theme.fonts.display, fontStyle: 'italic' }}>
               «&nbsp;{data.message}&nbsp;»
             </motion.blockquote>
           </div>
@@ -491,7 +491,7 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
               <label htmlFor="rsvp-name" className="mb-[clamp(0.1625rem,0.39vw,0.25rem)] block text-[clamp(0.75rem,2.5vw,0.875rem)] font-bold">Votre nom complet</label>
               <input
                 id="rsvp-name"
-                className="w-full rounded-xl border-2 px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.75rem,2.5vw,0.8125rem)] text-[clamp(0.65rem,1.56vw,1rem)]"
+                className="w-full rounded-xl border-2 px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.75rem,2.5vw,0.8125rem)] text-[clamp(0.75rem,2.5vw,1rem)]"
                 style={{ borderColor: `${p.accent}66`, background: 'transparent', color: p.ink }}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -507,7 +507,7 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
               <input
                 id="rsvp-guests"
                 type="number" min="1" max="30"
-                className="w-full rounded-xl border-2 px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.75rem,2.5vw,0.8125rem)] text-[clamp(0.65rem,1.56vw,1rem)]"
+                className="w-full rounded-xl border-2 px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.75rem,2.5vw,0.8125rem)] text-[clamp(0.75rem,2.5vw,1rem)]"
                 style={{ borderColor: `${p.accent}66`, background: 'transparent', color: p.ink }}
                 value={guests}
                 onChange={(e) => setGuests(e.target.value)}
@@ -521,7 +521,7 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
                 id="rsvp-msg"
                 rows={3}
                 maxLength={500}
-                className="w-full rounded-xl border-2 px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.75rem,2.5vw,0.8125rem)] text-[clamp(0.65rem,1.56vw,1rem)]"
+                className="w-full rounded-xl border-2 px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.75rem,2.5vw,0.8125rem)] text-[clamp(0.75rem,2.5vw,1rem)]"
                 style={{ borderColor: `${p.accent}66`, background: 'transparent', color: p.ink }}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}

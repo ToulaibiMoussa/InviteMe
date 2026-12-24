@@ -50,6 +50,10 @@ body {
   background: var(--color-papier);
   color: var(--color-encre);
   font-family: var(--font-sans);
+  /* Corps de texte fluide hérité par tout le texte sans taille propre :
+     16 px sur mobile, 17 px sur grand écran — jamais sous 16 px. */
+  font-size: clamp(1rem, 2.75vw, 1.0625rem);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 

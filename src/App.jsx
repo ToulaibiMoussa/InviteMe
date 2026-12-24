@@ -89,7 +89,7 @@ export default function App() {
   const needsAuth = /^\/(app|admin($|connexion)|connexion)/.test(path);
   if (needsAuth && !authChecked) {
     return (
-      <main className="grid min-h-screen place-items-center bg-papier font-display text-xl">
+      <main className="grid min-h-screen place-items-center bg-papier font-display text-[clamp(1.25rem,4vw,1.4rem)]">
         Un instant…
       </main>
     );

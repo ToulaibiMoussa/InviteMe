@@ -33,14 +33,14 @@ function PhotoPicker({ label, hint, lockedNote, blob, previewUrl, onFile, disabl
   }
   return (
     <fieldset className="rounded-2xl border-2 border-ligne bg-creme p-[clamp(0.65rem,1.56vw,1rem)]" disabled={disabled}>
-      <legend className="px-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold">{label}</legend>
+      <legend className="px-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.75rem,2.5vw,0.875rem)] font-bold">{label}</legend>
       {hint && <p className="mb-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.75rem,2.75vw,0.8125rem)] text-encre-soft">{hint}</p>}
       <div className="flex flex-wrap items-start gap-[clamp(0.65rem,1.56vw,1rem)]">
         <div className="h-[clamp(3.9rem,9.38vw,6rem)] w-[clamp(3.9rem,9.38vw,6rem)] shrink-0 overflow-hidden rounded-2xl bg-papier ring-1 ring-ligne">
           {previewUrl ? (
             <img src={previewUrl} alt="Aperçu de la photo choisie" className="h-full w-full object-cover" />
           ) : (
-            <div className="grid h-full place-items-center px-[clamp(0.325rem,0.78vw,0.5rem)] text-center text-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold text-encre-soft">Aucune photo</div>
+            <div className="grid h-full place-items-center px-[clamp(0.325rem,0.78vw,0.5rem)] text-center text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold text-encre-soft">Aucune photo</div>
           )}
         </div>
         <div className="min-w-[clamp(15rem,55vw,22rem)] flex-1">
@@ -48,12 +48,12 @@ function PhotoPicker({ label, hint, lockedNote, blob, previewUrl, onFile, disabl
             type="file" accept="image/jpeg,image/png,image/webp,image/avif"
             disabled={disabled}
             onChange={handle}
-            className="block w-full text-sm file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-or file:px-[clamp(0.75rem,2vw,0.875rem)] file:py-[clamp(0.375rem,1.25vw,0.5rem)] file:font-bold file:text-encre hover:file:bg-sarcelle hover:file:text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="block w-full text-[clamp(0.875rem,2.75vw,0.9375rem)] file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-or file:px-[clamp(0.75rem,2vw,0.875rem)] file:py-[clamp(0.375rem,1.25vw,0.5rem)] file:font-bold file:text-encre hover:file:bg-sarcelle hover:file:text-white disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={label}
           />
-          <p className="mt-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.4875rem,1.17vw,0.75rem)] text-encre-soft">1 Mo maximum — le site compresse l’image pour garder la page légère sur téléphone.</p>
-          {error && <p role="alert" className="mt-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-corail-dark">{error}</p>}
-          {blob && <p className="mt-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-sarcelle">Photo prête ({Math.round(blob.size / 1024)} Ko après compression)</p>}
+          <p className="mt-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.75rem,2.5vw,0.8125rem)] text-encre-soft">1 Mo maximum — le site compresse l’image pour garder la page légère sur téléphone.</p>
+          {error && <p role="alert" className="mt-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.75rem,2.5vw,0.875rem)] font-bold text-corail-dark">{error}</p>}
+          {blob && <p className="mt-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.75rem,2.5vw,0.875rem)] font-bold text-sarcelle">Photo prête ({Math.round(blob.size / 1024)} Ko après compression)</p>}
         </div>
       </div>
       {disabled && lockedNote && (
@@ -251,7 +251,7 @@ export default function Wizard({ go, presetTheme }) {
           );
         })}
       </ol>
-      {demoMode && <p className="mt-[clamp(0.75rem,2.5vw,1rem)] inline-block rounded-full bg-or px-[clamp(0.75rem,2.5vw,0.75rem)] py-[clamp(0.375rem,1.5vw,0.5rem)] text-[clamp(0.6875rem,2.25vw,0.75rem)] font-black">Mode démo : le paiement est simulé localement, aucun argent ne circule.</p>}
+      {demoMode && <p className="mt-[clamp(0.75rem,2.5vw,1rem)] inline-block rounded-full bg-or px-[clamp(0.75rem,2.5vw,0.75rem)] py-[clamp(0.375rem,1.5vw,0.5rem)] text-[clamp(0.75rem,2.5vw,0.8125rem)] font-black">Mode démo : le paiement est simulé localement, aucun argent ne circule.</p>}
     </div>
   );
 
@@ -267,7 +267,7 @@ export default function Wizard({ go, presetTheme }) {
             votre tableau de bord pour voir leurs confirmations arriver.
           </p>
           <div className="mt-[clamp(0.975rem,2.34vw,1.5rem)] flex flex-col gap-[clamp(0.325rem,0.78vw,0.5rem)] sm:flex-row">
-            <input readOnly value={`${window.location.origin}/i/${paidSlug}`} className="champ flex-1 text-[clamp(0.5687rem,1.37vw,0.875rem)]" aria-label="Lien de votre invitation" />
+            <input readOnly value={`${window.location.origin}/i/${paidSlug}`} className="champ flex-1 text-[clamp(0.75rem,2.5vw,0.875rem)]" aria-label="Lien de votre invitation" />
             <button
               className="rounded-xl bg-sarcelle px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold text-white hover:brightness-110"
               onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/i/${paidSlug}`); }}
@@ -307,9 +307,9 @@ export default function Wizard({ go, presetTheme }) {
                       <span className="font-display text-[clamp(0.8125rem,1.95vw,1.25rem)] font-bold">{p.name}</span>
                       <span aria-hidden="true" className={`grid h-[clamp(0.975rem,2.34vw,1.5rem)] w-[clamp(0.975rem,2.34vw,1.5rem)] place-items-center rounded-full border-2 ${planId === p.id ? 'border-or bg-or text-encre' : 'border-ligne text-transparent'}`}>✓</span>
                     </span>
-                    <span className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] block text-[clamp(0.5687rem,1.37vw,0.875rem)] opacity-75">{p.tagline}</span>
+                    <span className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] block text-[clamp(0.75rem,2.5vw,0.875rem)] opacity-75">{p.tagline}</span>
                     <span className="mt-[clamp(0.65rem,1.56vw,1rem)] block font-display text-[clamp(1.6rem,6vw,2.1rem)] font-black">{formatFCFA(priceOf(p, prices))}</span>
-                    <span className="mt-[clamp(0.65rem,1.56vw,1rem)] block space-y-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)]">
+                    <span className="mt-[clamp(0.65rem,1.56vw,1rem)] block space-y-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.75rem,2.5vw,0.875rem)]">
                       {p.included.map((f) => <span key={f} className="flex gap-[clamp(0.325rem,0.78vw,0.5rem)]"><span className="text-sarcelle">✓</span>{f}</span>)}
                     </span>
                   </button>
@@ -347,18 +347,18 @@ export default function Wizard({ go, presetTheme }) {
                   >
                     <span className="relative block aspect-[16/10]">
                       <img src={t.image} alt={t.imageAlt} loading="lazy" className="h-full w-full object-cover" />
-                      {themeId === t.id && <span className="absolute right-[clamp(0.4875rem,1.17vw,0.75rem)] top-[clamp(0.4875rem,1.17vw,0.75rem)] rounded-full bg-or px-[clamp(0.4875rem,1.17vw,0.75rem)] py-[clamp(0.1625rem,0.39vw,0.25rem)] text-[clamp(0.4875rem,1.17vw,0.75rem)] font-black text-encre">Choisie ✓</span>}
+                      {themeId === t.id && <span className="absolute right-[clamp(0.4875rem,1.17vw,0.75rem)] top-[clamp(0.4875rem,1.17vw,0.75rem)] rounded-full bg-or px-[clamp(0.4875rem,1.17vw,0.75rem)] py-[clamp(0.1625rem,0.39vw,0.25rem)] text-[clamp(0.75rem,2.5vw,0.8125rem)] font-black text-encre">Choisie ✓</span>}
                     </span>
                     <span className="block bg-creme p-[clamp(0.65rem,1.56vw,1rem)]">
-                      <span className="block font-display text-[clamp(0.7313rem,1.76vw,1.125rem)] font-bold" style={{ fontFamily: t.fonts.display }}>{t.name}</span>
-                      <span className="mt-[clamp(0.0813rem,0.2vw,0.125rem)] block text-[clamp(0.5687rem,1.37vw,0.875rem)] text-encre-soft">{t.tagline}</span>
+                      <span className="block font-display text-[clamp(0.75rem,2.75vw,1.125rem)] font-bold" style={{ fontFamily: t.fonts.display }}>{t.name}</span>
+                      <span className="mt-[clamp(0.0813rem,0.2vw,0.125rem)] block text-[clamp(0.75rem,2.5vw,0.875rem)] text-encre-soft">{t.tagline}</span>
                     </span>
                   </button>
                 ))}
               </div>
 
               <div className="mt-[clamp(0.975rem,2.34vw,1.5rem)] overflow-hidden rounded-[22px] shadow-xl ring-1 ring-ligne">
-                <p className="bg-encre px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-papier">Aperçu animé — <span style={{ fontFamily: theme.fonts.display }}>{theme.name}</span> (avec un exemple de texte)</p>
+                <p className="bg-encre px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.75rem,2.5vw,0.875rem)] font-bold text-papier">Aperçu animé — <span style={{ fontFamily: theme.fonts.display }}>{theme.name}</span> (avec un exemple de texte)</p>
                 <InvitationHero
                   mini
                   data={{ themeId, honoreeName: 'Awa Diop', eventTitle: 'Awa a 30 ans !', message: form.message || 'Un exemple de message… le vôtre apparaîtra à l’étape 4.', eventDate: form.eventDate || '2026-12-26', eventTime: form.eventTime || '20h00', place: form.place || 'Dakar', photos: { main: features.photo >= 1 ? mainPreview : null, galerie: [] } }}
@@ -394,7 +394,7 @@ export default function Wizard({ go, presetTheme }) {
                 <div>
                   <label className="etiquette" htmlFor="f-msg">Votre message personnalisé</label>
                   <textarea id="f-msg" rows={4} maxLength={600} className="champ" value={form.message} onChange={set('message')} placeholder="Écrivez comme vous parleriez à vos invités : quelques lignes chaleureuses valent mieux qu’un long discours." />
-                  <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] text-right text-[clamp(0.4875rem,1.17vw,0.75rem)] text-encre-soft">{form.message.length}/600</p>
+                  <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] text-right text-[clamp(0.75rem,2.5vw,0.8125rem)] text-encre-soft">{form.message.length}/600</p>
                 </div>
 
                 <div className="grid gap-[clamp(0.8125rem,1.95vw,1.25rem)] sm:grid-cols-3">
@@ -434,7 +434,7 @@ export default function Wizard({ go, presetTheme }) {
                 />
 
                 <fieldset className="rounded-2xl border-2 border-ligne bg-creme p-[clamp(0.65rem,1.56vw,1rem)]" disabled={features.galerie < 1}>
-                  <legend className="px-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold">Galerie de photos supplémentaires (tarif Complet)</legend>
+                  <legend className="px-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.75rem,2.5vw,0.875rem)] font-bold">Galerie de photos supplémentaires (tarif Complet)</legend>
                   <div className="grid gap-[clamp(0.65rem,1.56vw,1rem)] sm:grid-cols-3">
                     {[0, 1, 2].map((i) => (
                       <PhotoPicker
@@ -454,15 +454,15 @@ export default function Wizard({ go, presetTheme }) {
                 </fieldset>
 
                 <fieldset className="rounded-2xl border-2 border-dashed border-ligne bg-papier p-[clamp(0.65rem,1.56vw,1rem)]" disabled>
-                  <legend className="px-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold">Musique de fond</legend>
-                  <p className="text-[clamp(0.5687rem,1.37vw,0.875rem)] text-encre-soft">
+                  <legend className="px-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.75rem,2.5vw,0.875rem)] font-bold">Musique de fond</legend>
+                  <p className="text-[clamp(0.75rem,2.5vw,0.875rem)] text-encre-soft">
                     Pas encore disponible : nous réglons les droits d’auteur. L’option est déjà prévue dans le tarif Complet —
                     elle s’activera toute seule le moment venu.
                   </p>
                   <p className="note-verrou"><span aria-hidden="true">🔒</span><span>{LOCK_NOTES.musique()}</span></p>
                 </fieldset>
 
-                <p className="text-[clamp(0.4875rem,1.17vw,0.75rem)] text-encre-soft">
+                <p className="text-[clamp(0.75rem,2.5vw,0.8125rem)] text-encre-soft">
                   Limites techniques appliquées partout : 1 Mo par image, compressées automatiquement (max {MAX_DIMENSION} px, WebP) — soit {Math.round(MAX_IMAGE_BYTES / 1024)} Ko maximum par photo stockée.
                 </p>
 
@@ -499,7 +499,7 @@ export default function Wizard({ go, presetTheme }) {
                 nextLabel={`Payer ${formatFCFA(priceOf(plan, prices))} et publier`}
                 busy={busy}
               />
-              <p className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] text-center text-[clamp(0.5687rem,1.37vw,0.875rem)] text-encre-soft">Besoin d’un ajustement ? Revenez à l’étape précédente — vos informations et vos photos sont conservées.</p>
+              <p className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] text-center text-[clamp(0.75rem,2.5vw,0.875rem)] text-encre-soft">Besoin d’un ajustement ? Revenez à l’étape précédente — vos informations et vos photos sont conservées.</p>
             </motion.section>
           )}
 
@@ -537,7 +537,7 @@ export default function Wizard({ go, presetTheme }) {
                         <input id="pay-pass" type="password" className="champ" value={payPassword} onChange={(e) => setPayPassword(e.target.value)} autoComplete="new-password" required />
                         <p className="note-verrou"><span aria-hidden="true">ℹ</span><span>Votre mot de passe est stocké chiffré (PBKDF2), jamais en clair.</span></p>
                       </div>
-                      {error && <p role="alert" className="rounded-xl bg-corail px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white">{error}</p>}
+                      {error && <p role="alert" className="rounded-xl bg-corail px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.75rem,2.5vw,0.875rem)] font-bold text-white">{error}</p>}
                       <button type="submit" disabled={busy || payPolling} className="w-full rounded-xl bg-corail px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
                         {busy ? 'Ouverture du paiement sécurisé…' : `Payer ${formatFCFA(priceOf(plan, prices))} via SasPay`}
                       </button>
@@ -545,13 +545,13 @@ export default function Wizard({ go, presetTheme }) {
                   )}
                   {me && (
                     <>
-                      {error && <p role="alert" className="mt-[clamp(0.65rem,1.56vw,1rem)] rounded-xl bg-corail px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white">{error}</p>}
+                      {error && <p role="alert" className="mt-[clamp(0.65rem,1.56vw,1rem)] rounded-xl bg-corail px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.75rem,2.5vw,0.875rem)] font-bold text-white">{error}</p>}
                       <button onClick={pay} disabled={busy || payPolling} className="mt-[clamp(0.8125rem,1.95vw,1.25rem)] w-full rounded-xl bg-corail px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
                         {busy ? 'Ouverture du paiement sécurisé…' : `Payer ${formatFCFA(priceOf(plan, prices))} via SasPay`}
                       </button>
                     </>
                   )}
-                  <p className="mt-[clamp(0.65rem,1.56vw,1rem)] text-center text-[clamp(0.4875rem,1.17vw,0.75rem)] leading-relaxed text-encre-soft">
+                  <p className="mt-[clamp(0.65rem,1.56vw,1rem)] text-center text-[clamp(0.75rem,2.5vw,0.8125rem)] leading-relaxed text-encre-soft">
                     Paiement par Mobile Money ou carte bancaire sur la page sécurisée SasPay.
                     Votre invitation n’est publiée qu’après confirmation du paiement par SasPay —
                     jamais sur la seule foi du retour du navigateur.
@@ -560,18 +560,18 @@ export default function Wizard({ go, presetTheme }) {
 
                 <aside className="space-y-[clamp(0.65rem,1.56vw,1rem)]">
                   <div className="rounded-[22px] border-2 border-ligne bg-creme p-[clamp(0.975rem,2.34vw,1.5rem)]">
-                    <h3 className="font-display text-[clamp(0.7313rem,1.76vw,1.125rem)] font-bold">Récapitulatif</h3>
-                    <dl className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] space-y-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)]">
+                    <h3 className="font-display text-[clamp(0.75rem,2.75vw,1.125rem)] font-bold">Récapitulatif</h3>
+                    <dl className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] space-y-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.75rem,2.5vw,0.875rem)]">
                       <div className="flex justify-between"><dt className="text-encre-soft">Tarif</dt><dd className="font-bold">{plan.name}</dd></div>
                       <div className="flex justify-between"><dt className="text-encre-soft">Thème</dt><dd className="font-bold">{theme.name}</dd></div>
                       <div className="flex justify-between"><dt className="text-encre-soft">Fête</dt><dd className="font-bold">{form.eventTitle || form.honoreeName}</dd></div>
                       <div className="flex justify-between"><dt className="text-encre-soft">Date</dt><dd className="font-bold">{form.eventDate} {form.eventTime}</dd></div>
-                      <div className="flex justify-between border-t border-ligne pt-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.65rem,1.56vw,1rem)]"><dt className="font-bold">Total (paiement unique)</dt><dd className="font-black">{formatFCFA(priceOf(plan, prices))}</dd></div>
+                      <div className="flex justify-between border-t border-ligne pt-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.75rem,2.5vw,1rem)]"><dt className="font-bold">Total (paiement unique)</dt><dd className="font-black">{formatFCFA(priceOf(plan, prices))}</dd></div>
                     </dl>
                   </div>
                   <div className="rounded-[22px] bg-encre p-[clamp(0.975rem,2.34vw,1.5rem)] text-papier">
-                    <h3 className="font-display text-[clamp(0.7313rem,1.76vw,1.125rem)] font-bold">Après le paiement</h3>
-                    <ul className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] list-disc space-y-[clamp(0.2438rem,0.59vw,0.375rem)] pl-[clamp(0.8125rem,1.95vw,1.25rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] text-papier/80">
+                    <h3 className="font-display text-[clamp(0.75rem,2.75vw,1.125rem)] font-bold">Après le paiement</h3>
+                    <ul className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] list-disc space-y-[clamp(0.2438rem,0.59vw,0.375rem)] pl-[clamp(0.8125rem,1.95vw,1.25rem)] text-[clamp(0.75rem,2.5vw,0.875rem)] text-papier/80">
                       <li>Votre lien d’invitation devient immédiatement actif.</li>
                       <li>Partagez-le à vos invités (WhatsApp, SMS, réseaux…).</li>
                       <li>Suivez les confirmations dans votre tableau de bord.</li>

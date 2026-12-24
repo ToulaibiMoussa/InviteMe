@@ -28,11 +28,11 @@ function H2({ id, children }) {
 }
 
 function P({ children }) {
-  return <p className="mt-3 text-[15px] leading-[1.75] text-encre/85 sm:text-base">{children}</p>;
+  return <p className="mt-3 text-[clamp(0.9375rem,2.75vw,1.0625rem)] leading-[1.75] text-encre/85 sm:text-[clamp(0.9375rem,2.75vw,1rem)]">{children}</p>;
 }
 
 function UL({ children }) {
-  return <ul className="mt-3 list-disc space-y-1.5 pl-6 text-[15px] leading-relaxed text-encre/85 marker:text-or sm:text-base">{children}</ul>;
+  return <ul className="mt-3 list-disc space-y-1.5 pl-6 text-[clamp(0.9375rem,2.75vw,1.0625rem)] leading-relaxed text-encre/85 marker:text-or sm:text-[clamp(0.9375rem,2.75vw,1rem)]">{children}</ul>;
 }
 
 function LegalShell({ go, kicker, title, intro, sommaire, children }) {
@@ -40,32 +40,32 @@ function LegalShell({ go, kicker, title, intro, sommaire, children }) {
     <div className="texture-papier min-h-screen overflow-x-clip bg-papier text-encre antialiased">
       {/* Barre supérieure simple : retour à l'accueil, sans navigation cassée */}
       <header className="mx-auto flex max-w-3xl items-center justify-between gap-[clamp(0.75rem,3vw,1rem)] px-[clamp(1rem,4vw,1.5rem)] pt-[clamp(1rem,4vw,1.25rem)]">
-        <button onClick={() => go('/')} className="flex items-center gap-2 font-display text-xl font-black" aria-label="InviteMe — retour à l'accueil">
+        <button onClick={() => go('/')} className="flex items-center gap-2 font-display text-[clamp(1.25rem,4vw,1.4rem)] font-black" aria-label="InviteMe — retour à l'accueil">
           <span className="grid h-8 w-8 place-items-center rounded-full bg-encre text-papier" aria-hidden="true">
-            <span className="font-display text-xs font-black italic text-or">i</span>
+            <span className="font-display text-[clamp(0.75rem,2.5vw,0.8125rem)] font-black italic text-or">i</span>
           </span>
           Invite<span className="-ml-1 italic text-corail">Me</span>
         </button>
-        <button onClick={() => go('/')} className="inline-flex min-h-[44px] items-center rounded-lg border border-encre/30 px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-sm font-bold transition hover:bg-encre hover:text-papier">
+        <button onClick={() => go('/')} className="inline-flex min-h-[44px] items-center rounded-lg border border-encre/30 px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold transition hover:bg-encre hover:text-papier">
           ← Accueil
         </button>
       </header>
 
       <main className="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
-          <p className="text-[11px] font-black uppercase tracking-[0.28em] text-corail">{kicker}</p>
+          <p className="text-[clamp(0.75rem,2.5vw,0.8125rem)] font-black uppercase tracking-[0.28em] text-corail">{kicker}</p>
           <h1 className="mt-3 font-display text-[clamp(2rem,8vw,3.1rem)] font-black leading-[1.08]">{title}</h1>
-          <p className="mt-3 text-sm font-semibold text-encre-soft">Dernière mise à jour : {UPDATED}</p>
-          <p className="mt-5 text-[15px] leading-[1.75] text-encre/85 sm:text-base">{intro}</p>
+          <p className="mt-3 text-[clamp(0.875rem,2.75vw,0.9375rem)] font-semibold text-encre-soft">Dernière mise à jour : {UPDATED}</p>
+          <p className="mt-5 text-[clamp(0.9375rem,2.75vw,1.0625rem)] leading-[1.75] text-encre/85 sm:text-[clamp(0.9375rem,2.75vw,1rem)]">{intro}</p>
         </motion.div>
 
         <nav className="mt-8 rounded-2xl border border-ligne bg-creme p-5 shadow-[0_12px_32px_rgba(35,32,28,0.06)]" aria-label="Sommaire">
-          <p className="text-[11px] font-black uppercase tracking-[0.24em] text-encre-soft">Sommaire</p>
+          <p className="text-[clamp(0.75rem,2.5vw,0.8125rem)] font-black uppercase tracking-[0.24em] text-encre-soft">Sommaire</p>
           <ol className="mt-3 grid gap-2 sm:grid-cols-2">
             {sommaire.map((s, i) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} className="group flex items-baseline gap-2 text-[15px] font-semibold text-encre transition hover:text-corail">
-                  <span className="font-display text-sm font-bold italic text-or">{String(i + 1).padStart(2, '0')}</span>
+                <a href={`#${s.id}`} className="group flex items-baseline gap-2 text-[clamp(0.9375rem,2.75vw,1.0625rem)] font-semibold text-encre transition hover:text-corail">
+                  <span className="font-display text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold italic text-or">{String(i + 1).padStart(2, '0')}</span>
                   <span className="underline-offset-4 group-hover:underline">{s.label}</span>
                 </a>
               </li>
@@ -75,7 +75,7 @@ function LegalShell({ go, kicker, title, intro, sommaire, children }) {
 
         {children}
 
-        <div className="mt-14 rounded-2xl border border-or/50 bg-creme p-5 text-sm leading-relaxed text-encre-soft">
+        <div className="mt-14 rounded-2xl border border-or/50 bg-creme p-5 text-[clamp(0.875rem,2.75vw,0.9375rem)] leading-relaxed text-encre-soft">
           Ces textes sont rédigés en langage simple pour être compris par toutes et tous. Ils décrivent le
           fonctionnement réel d’InviteMe. Une vérification juridique complète est en cours avant le lancement
           public ; en cas d’écart entre une version antérieure et ce texte, la version affichée ici fait foi.
@@ -85,13 +85,13 @@ function LegalShell({ go, kicker, title, intro, sommaire, children }) {
 
       <footer className="border-t border-encre/10">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-3 px-4 py-8 text-center sm:px-6">
-          <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-bold" aria-label="Pages légales">
+          <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold" aria-label="Pages légales">
             <button onClick={() => go('/confidentialite')} className="text-encre-soft transition hover:text-corail">Confidentialité</button>
             <button onClick={() => go('/mentions-legales')} className="text-encre-soft transition hover:text-corail">Mentions légales</button>
             <button onClick={() => go('/conditions')} className="text-encre-soft transition hover:text-corail">Conditions d’utilisation</button>
             <button onClick={() => go('/')} className="text-encre-soft transition hover:text-corail">Accueil</button>
           </nav>
-          <p className="text-xs text-encre-soft/80">© {new Date().getFullYear()} InviteMe — inviteme.cc · Paiement sécurisé par SasPay</p>
+          <p className="text-[clamp(0.75rem,2.5vw,0.8125rem)] text-encre-soft/80">© {new Date().getFullYear()} InviteMe — inviteme.cc · Paiement sécurisé par SasPay</p>
         </div>
       </footer>
     </div>
