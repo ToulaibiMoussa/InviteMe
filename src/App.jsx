@@ -142,11 +142,11 @@ export default function App() {
 
 function SimpleHeader({ go, user }) {
   return (
-    <header className="flex items-center justify-between bg-encre px-4 py-3 text-papier sm:px-6">
+    <header className="flex items-center justify-between bg-encre px-[clamp(1rem,4vw,2rem)] py-[clamp(0.75rem,3vw,1rem)] text-papier">
       <button onClick={() => go('/')} className="font-display text-[clamp(1.125rem,3.5vw,1.25rem)] font-black">
         Invite<span className="text-corail">Me</span>
       </button>
-      <nav className="flex items-center gap-2 text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold">
+      <nav className="flex items-center gap-[clamp(0.5rem,2vw,0.75rem)] text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold">
         {user ? (
           <button onClick={() => go(user.role === 'owner' ? '/admin' : '/app')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-lg bg-papier px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-encre hover:bg-or">
             Mon espace

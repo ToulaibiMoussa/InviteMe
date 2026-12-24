@@ -39,7 +39,7 @@ function LegalShell({ go, kicker, title, intro, sommaire, children }) {
   return (
     <div className="texture-papier min-h-screen overflow-x-clip bg-papier text-encre antialiased">
       {/* Barre supérieure simple : retour à l'accueil, sans navigation cassée */}
-      <header className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 pt-5 sm:px-6">
+      <header className="mx-auto flex max-w-3xl items-center justify-between gap-[clamp(0.75rem,3vw,1rem)] px-[clamp(1rem,4vw,1.5rem)] pt-[clamp(1rem,4vw,1.25rem)]">
         <button onClick={() => go('/')} className="flex items-center gap-2 font-display text-xl font-black" aria-label="InviteMe — retour à l'accueil">
           <span className="grid h-8 w-8 place-items-center rounded-full bg-encre text-papier" aria-hidden="true">
             <span className="font-display text-xs font-black italic text-or">i</span>

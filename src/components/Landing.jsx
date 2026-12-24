@@ -198,10 +198,10 @@ export function SiteHeader({ onLogin, onCreate, loggedIn, onDashboard }) {
   // Mobile (<sm) : bouton connexion en simple lien texte + libellés courts,
   // pour que logo + actions tiennent dès 320 px de large. Le libellé complet
   // et la bordure pill apparaissent à partir de sm.
-  const loginCls = 'inline-flex min-h-[44px] items-center whitespace-nowrap px-2 text-[13px] font-bold text-encre transition hover:text-corail sm:min-h-0 sm:rounded-full sm:border sm:border-encre/70 sm:px-4 sm:py-2 sm:text-sm sm:hover:bg-encre sm:hover:text-papier';
+  const loginCls = 'inline-flex min-h-[44px] items-center whitespace-nowrap px-[clamp(0.5rem,2vw,0.75rem)] text-[clamp(0.8125rem,2.5vw,0.875rem)] font-bold text-encre transition hover:text-corail sm:rounded-lg sm:border sm:border-encre/70 sm:px-[clamp(0.75rem,2vw,0.875rem)] sm:py-[clamp(0.375rem,1.25vw,0.5rem)] sm:text-sm sm:hover:bg-encre sm:hover:text-papier';
   return (
     <header className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${scrolled ? 'bg-papier/90 shadow-[0_1px_0_rgba(35,32,28,0.08),0_16px_40px_rgba(35,32,28,0.08)] backdrop-blur-md' : 'bg-transparent'}`}>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:h-[72px] sm:gap-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[clamp(4rem,10vw,4.5rem)] max-w-6xl items-center justify-between gap-[clamp(0.5rem,2vw,0.75rem)] px-[clamp(1rem,4vw,2rem)]">
         <a href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-lg font-black tracking-tight sm:gap-2.5 sm:text-[22px]">
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-encre text-papier shadow-md sm:h-9 sm:w-9" aria-hidden="true">
             <span className="font-display text-xs font-black italic text-or sm:text-[13px]">i</span>
@@ -214,7 +214,7 @@ export function SiteHeader({ onLogin, onCreate, loggedIn, onDashboard }) {
           <a className={link} href="#themes">Thèmes</a>
           <a className={link} href="#tarifs">Tarifs</a>
         </nav>
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-[clamp(0.375rem,1.5vw,0.5rem)]">
           {loggedIn ? (
             <button onClick={onDashboard} className={loginCls}>
               <span className="sm:hidden">Mon espace</span>
@@ -226,7 +226,7 @@ export function SiteHeader({ onLogin, onCreate, loggedIn, onDashboard }) {
               <span className="hidden sm:inline">Se connecter</span>
             </button>
           )}
-          <button onClick={onCreate} className="group inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-lg bg-encre px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-[13px] font-bold text-papier shadow-md transition hover:bg-corail sm:min-h-0 sm:text-sm">
+          <button onClick={onCreate} className="group inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-lg bg-encre px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-[clamp(0.8125rem,2.5vw,0.875rem)] font-bold text-papier shadow-md transition hover:bg-corail">
             <span className="sm:hidden">Créer</span>
             <span className="hidden sm:inline">Créer mon invitation</span>
             <span className="ml-1 inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
