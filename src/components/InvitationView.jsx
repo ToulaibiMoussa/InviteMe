@@ -10,21 +10,16 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { themeById } from '../config/catalog.js';
+import { planById, planOptions, themeById } from '../config/catalog.js';
+import { formatDateFR } from '../lib/format.js';
 
 // three.js (via ParticleField) est chargé à la demande : la page s'affiche
 // d'abord, les particules décoratives arrivent ensuite sans bloquer le texte.
 const ParticleField = lazy(() => import('../three/ParticleField.jsx'));
 import { api } from '../lib/api.js';
 import ErrorBoundary from '../lib/ErrorBoundary.jsx';
-
-export function formatDateFR(dateStr, timeStr) {
-  if (!dateStr) return '';
-  const d = new Date(dateStr + 'T12:00:00');
-  if (Number.isNaN(d.getTime())) return dateStr;
-  const label = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  return timeStr ? `${label} · ${timeStr}` : label;
-}
+import { openingFor } from '../themes/registry.js';
+import { Burst } from '../themes/OpeningShell.jsx';
 
 const initials = (name) =>
   (name || '?').split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('') || '?';
@@ -317,13 +312,16 @@ const inViewStatic = {};
 
 /** Landing page de l'invitation : bannière, infos, compte à rebours,
  *  message, galerie et partage. Le RSVP reste dans RsvpSection. */
-export function InvitationHero({ data, renforcé = false, mini = false }) {
+export function InvitationHero({ data, renforcé = false, mini = false, planId = null }) {
   const theme = themeById(data.themeId);
   const p = theme.palette;
   const isDark = ['#0d1526', '#101d33', '#2a0f12', '#123a4d'].includes(p.bg);
   const layout = theme.layout;
+  // Options du forfait : pilotent photo, parallaxe, particules et galerie.
+  const opts = planOptions(planById(planId));
   const photoUrl = data.photos?.main || data.photoUrl || null;
   const galerie = data.photos?.galerie || data.galerieUrls || [];
+  const showPhoto = !!(photoUrl && opts.has('photo'));
   const target = useMemo(() => countdownTarget(data.eventDate, data.eventTime), [data.eventDate, data.eventTime]);
   // « Réduire les animations » : les sections apparaissent sans translation.
   const reduceMotion = useReducedMotion();
@@ -335,7 +333,7 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
   // transform seul, rAF, désactivé si mini ou « réduire les animations ».
   const heroBgRef = useRef(null);
   useEffect(() => {
-    if (mini || reduceMotion) return undefined;
+    if (mini || reduceMotion || !opts.has('parallaxe')) return undefined;
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -424,23 +422,25 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
       <header className="relative flex min-h-[clamp(32rem,88svh,54rem)] items-center overflow-hidden px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(3.25rem,7.81vw,5rem)] sm:py-[clamp(3.9rem,9.38vw,6rem)]">
         <img ref={heroBgRef} src={theme.image} alt={theme.imageAlt} width="1280" height="720" loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ transform: 'scale(1.15)', willChange: 'transform' }} />
         <div className="absolute inset-0" style={{ background: isDark ? `linear-gradient(180deg, ${p.bg}55, ${p.bg}cc 55%, ${p.bg}f2)` : `linear-gradient(180deg, ${p.bg}66, ${p.bg}d9 60%, ${p.bg}f5)` }} />
-        <ErrorBoundary fallback={null}>
-          <Suspense fallback={null}>
-            <ParticleField motion={theme.motion} renforcé={renforcé} />
-          </Suspense>
-        </ErrorBoundary>
+        {opts.has('particules') && (
+          <ErrorBoundary fallback={null}>
+            <Suspense fallback={null}>
+              <ParticleField motion={theme.motion} renforcé={renforcé} />
+            </Suspense>
+          </ErrorBoundary>
+        )}
         <div className={`relative mx-auto w-full max-w-[clamp(18rem,92vw,48rem)] ${alignCls}`}>
           <motion.p {...(reduceMotion ? inViewStatic : inView)} className="text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>
             Vous êtes invité·e — {theme.name}
           </motion.p>
-          {photoUrl ? (
-            <Tilt disabled={reduceMotion} max={10} className={`${layout === 'editorial' || layout === 'decale' ? 'mt-[clamp(0.975rem,2.34vw,1.5rem)] inline-block' : 'mx-auto mt-[clamp(0.975rem,2.34vw,1.5rem)]'}`}>
+          {showPhoto ? (
+            <Tilt disabled={reduceMotion || !opts.has('parallaxe')} max={10} className={`${layout === 'editorial' || layout === 'decale' ? 'mt-[clamp(0.975rem,2.34vw,1.5rem)] inline-block' : 'mx-auto mt-[clamp(0.975rem,2.34vw,1.5rem)]'}`}>
               <motion.img {...(reduceMotion ? inViewStatic : inView)} src={photoUrl} alt={`Photo de ${data.honoreeName || 'la personne fêtée'}`}
                 className="h-[clamp(5.85rem,14.06vw,9rem)] w-[clamp(5.85rem,14.06vw,9rem)] rounded-full object-cover shadow-2xl sm:h-[clamp(7.15rem,17.19vw,11rem)] sm:w-[clamp(7.15rem,17.19vw,11rem)]"
                 style={{ border: `4px solid ${p.accent}` }} />
             </Tilt>
           ) : (
-            <Tilt disabled={reduceMotion} max={10} className={layout === 'editorial' || layout === 'decale' ? 'mt-[clamp(0.975rem,2.34vw,1.5rem)] inline-block' : 'mx-auto mt-[clamp(0.975rem,2.34vw,1.5rem)]'}>
+            <Tilt disabled={reduceMotion || !opts.has('parallaxe')} max={10} className={layout === 'editorial' || layout === 'decale' ? 'mt-[clamp(0.975rem,2.34vw,1.5rem)] inline-block' : 'mx-auto mt-[clamp(0.975rem,2.34vw,1.5rem)]'}>
               <motion.div {...(reduceMotion ? inViewStatic : inView)}>
                 {monogram('h-[clamp(5.85rem,14.06vw,9rem)] w-[clamp(5.85rem,14.06vw,9rem)] sm:h-[clamp(7.15rem,17.19vw,11rem)] sm:w-[clamp(7.15rem,17.19vw,11rem)]', 'text-[clamp(1.95rem,4.69vw,3rem)]')}
               </motion.div>
@@ -522,7 +522,7 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
       )}
 
       {/* ── 5 · Galerie (tarif Complet uniquement : la donnée n'existe pas sinon) ── */}
-      {galerie.length > 0 && <GallerySection galerie={galerie} theme={theme} />}
+      {galerie.length > 0 && opts.has('galerie') && <GallerySection galerie={galerie} theme={theme} />}
 
       {/* ── 6 · Partage ── */}
       <SectionShell theme={theme} band={layoutInfo.band === 'soft'} maxW="48rem"
@@ -549,6 +549,21 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
         </div>
       )}
     </article>
+  );
+}
+
+// Célébration finale (tarif Complet) : pluie de confettis après confirmation.
+function Celebration({ theme }) {
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const t = setTimeout(() => setVisible(false), 2600);
+    return () => clearTimeout(t);
+  }, []);
+  if (!visible) return null;
+  return (
+    <div className="pointer-events-none fixed inset-0 z-50" aria-hidden="true">
+      <Burst theme={theme} count={48} />
+    </div>
   );
 }
 
@@ -672,9 +687,12 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
         </p>
 
         {sent ? (
-          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="mt-[clamp(0.975rem,2.34vw,1.5rem)] rounded-2xl bg-sarcelle px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(0.65rem,1.56vw,1rem)] text-center font-bold text-white">
+          <>
+            {invitation.plan === 'complet' && <Celebration theme={theme} />}
+            <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="mt-[clamp(0.975rem,2.34vw,1.5rem)] rounded-2xl bg-sarcelle px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(0.65rem,1.56vw,1rem)] text-center font-bold text-white">
             Merci ! Votre présence est confirmée. L’organisateur la voit dès maintenant dans son tableau de bord.
-          </motion.div>
+            </motion.div>
+          </>
         ) : (
           <form onSubmit={handleSimple} className="mt-[clamp(0.975rem,2.34vw,1.5rem)] space-y-[clamp(0.65rem,1.56vw,1rem)]">
             <div>
@@ -773,6 +791,7 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
 export function GuestInvitationPage({ slug, turnstileSiteKey, go }) {
   const [state, setState] = useState({ loading: true });
   const [inv, setInv] = useState(null);
+  const [opened, setOpened] = useState(false);
 
   // Chargement dans useEffect (et non useMemo : effet de bord, cleanup
   // d'annulation propre, pas de double appel en StrictMode).
@@ -821,10 +840,21 @@ export function GuestInvitationPage({ slug, turnstileSiteKey, go }) {
   }
 
   const renforcé = inv.plan === 'complet';
+  const Opening = openingFor(inv.themeId);
+  const showContent = opened || !Opening;
   return (
     <main>
-      <InvitationHero data={inv} renforcé={renforcé} />
-      <RsvpSection invitation={inv} turnstileSiteKey={turnstileSiteKey} />
+      {!showContent && (
+        <Suspense fallback={null}>
+          <Opening data={inv} theme={themeById(inv.themeId)} onOpen={() => setOpened(true)} />
+        </Suspense>
+      )}
+      {showContent && (
+        <>
+          <InvitationHero data={inv} renforcé={renforcé} planId={inv.plan} />
+          <RsvpSection invitation={inv} turnstileSiteKey={turnstileSiteKey} />
+        </>
+      )}
     </main>
   );
 }

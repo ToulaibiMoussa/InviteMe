@@ -144,15 +144,20 @@ export const themeById = (id) => THEMES.find((t) => t.id === id) || THEMES[0];
 export const themesOfCategory = (catId) => THEMES.filter((t) => t.category === catId);
 
 // ── Tarifs : chaque tarif = liste d'options ──────────────────────────────────
-// features:
+// features (contrôle serveur, envoi des photos) :
 //   theme            : un thème au choix (tous les tarifs)
 //   texte            : message personnalisé (tous les tarifs)
 //   photo            : nombre de photos de la personne fêtée (0 / 1)
-//   galerie          : photos supplémentaires (0 / 3)
+//   galerie          : photos supplémentaires (0 / 5)
 //   musique          : false tant que MUSIC_ENABLED=false (droits d'auteur) ;
 //                      l'option « Complet » l'activera sans refonte
 //   decors           : 'standard' | 'renforces'
 //   confirmations    : confirmations de présence des invités (tous les tarifs)
+// options (rendu client, pilotent les effets de la landing générée) :
+//   decor-2d : décor animé 2D (tous les tarifs)
+//   parallaxe : parallaxe du héros + tilt 3D de la photo (photo et complet)
+//   particules : scène 3D (three.js) + particules (complet)
+//   celebration : animation finale après confirmation RSVP (complet)
 export const PLANS = [
   {
     id: 'base',
@@ -169,6 +174,7 @@ export const PLANS = [
       decors: 'standard',
       confirmations: true,
     },
+    options: ['decor-2d', 'confirmations'],
     included: ['Un thème au choix parmi les 9', 'Votre texte personnalisé', 'Page d’invitation avec lien à partager', 'Confirmations de présence des invités'],
     excluded: ['Photo de la personne fêtée', 'Galerie de photos', 'Musique (bientôt)'],
   },
@@ -187,6 +193,7 @@ export const PLANS = [
       decors: 'standard',
       confirmations: true,
     },
+    options: ['decor-2d', 'parallaxe', 'photo', 'confirmations'],
     included: ['Tout le tarif Base', 'La photo de la personne fêtée sur la page'],
     excluded: ['Galerie de photos supplémentaires', 'Musique (bientôt)'],
   },
@@ -200,15 +207,19 @@ export const PLANS = [
       theme: true,
       texte: true,
       photo: 1,
-      galerie: 3,
+      galerie: 5,
       musique: MUSIC_ENABLED, // ← s'activera ici plus tard, sans réécriture
       decors: 'renforces',
       confirmations: true,
     },
-    included: ['Tout le tarif Avec photo', 'Galerie : jusqu’à 3 photos supplémentaires', 'Décors animés renforcés'],
+    options: ['decor-2d', 'parallaxe', 'photo', 'galerie', 'particules', 'celebration', 'confirmations'],
+    included: ['Tout le tarif Avec photo', 'Galerie : jusqu’à 5 photos supplémentaires', 'Décors animés renforcés'],
     excluded: ['Musique : bientôt disponible (droits en cours)'],
   },
 ];
+
+// Options activées par un tarif (rendu client) ; [] si tarif inconnu.
+export const planOptions = (plan) => new Set(plan?.options || []);
 
 export const planById = (id, prices) =>
   PLANS.find((p) => p.id === id) || PLANS[0];

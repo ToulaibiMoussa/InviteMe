@@ -9,7 +9,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { planById, themeById } from '../config/catalog.js';
 import { api } from '../lib/api.js';
-import { formatDateFR } from './InvitationView.jsx';
+import { formatDateFR } from '../lib/format.js';
 
 function daysLeft(expiresAt) {
   if (!expiresAt) return null;

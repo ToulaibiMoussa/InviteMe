@@ -78,8 +78,8 @@ export default function Wizard({ go, presetTheme }) {
   });
   const [mainBlob, setMainBlob] = useState(null);
   const [mainPreview, setMainPreview] = useState(null);
-  const [galerieBlobs, setGalerieBlobs] = useState([null, null, null]);
-  const [galeriePreviews, setGaleriePreviews] = useState([null, null, null]);
+  const [galerieBlobs, setGalerieBlobs] = useState([null, null, null, null, null]);
+  const [galeriePreviews, setGaleriePreviews] = useState([null, null, null, null, null]);
   const [draft, setDraft] = useState(null); // {slug, token, ...}
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -436,7 +436,7 @@ export default function Wizard({ go, presetTheme }) {
                 <fieldset className="rounded-2xl border-2 border-ligne bg-creme p-[clamp(0.65rem,1.56vw,1rem)]" disabled={features.galerie < 1}>
                   <legend className="px-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.75rem,2.5vw,0.875rem)] font-bold">Galerie de photos supplémentaires (tarif Complet)</legend>
                   <div className="grid gap-[clamp(0.65rem,1.56vw,1rem)] sm:grid-cols-3">
-                    {[0, 1, 2].map((i) => (
+                    {[0, 1, 2, 3, 4].map((i) => (
                       <PhotoPicker
                         key={i}
                         label={`Photo ${i + 1}`}

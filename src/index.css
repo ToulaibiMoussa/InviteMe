@@ -148,3 +148,28 @@ body {
   @apply mt-1.5 flex items-start gap-1.5 leading-snug text-encre-soft;
   font-size: clamp(0.75rem, 2.5vw, 0.8125rem);
 }
+
+/* ── Ouvertures de thèmes ── */
+/* Confettis : explosion depuis le centre, puis retombée. */
+@keyframes burst-fly {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 160px)) rotate(var(--rot)) scale(0.9); opacity: 0; }
+}
+.burst-piece {
+  position: absolute;
+  border-radius: 2px;
+  animation: burst-fly 1.15s cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
+}
+/* Scintillement doux (étoiles, poussière d'or). */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+.twinkle { animation: twinkle 2.2s ease-in-out infinite; }
+/* Lévitation lente (ballons, cadeaux, personnages). */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-y { animation: float-y 3.2s ease-in-out infinite; }

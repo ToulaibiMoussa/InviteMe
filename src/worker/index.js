@@ -141,7 +141,7 @@ async function photoKinds(env, invitationId) {
 async function serialize(env, row, { withPhotoUrls = false } = {}) {
   const kinds = await photoKinds(env, row.id);
   const has = (k) => kinds.some((p) => p.kind === k);
-  const galerieKinds = ['galerie-0', 'galerie-1', 'galerie-2'].filter(has);
+  const galerieKinds = ['galerie-0', 'galerie-1', 'galerie-2', 'galerie-3', 'galerie-4'].filter(has);
   const urlBase = `/api/photos/${row.slug}`;
   return {
     id: row.id,
@@ -561,7 +561,7 @@ async function handleApi(req, env, url) {
   }
 
   // Photos (publiques si payée ; sinon jeton de brouillon ou propriétaire)
-  const photoMatch = path.match(/^\/api\/photos\/([^/]+)\/(main|galerie-[0-2])$/);
+  const photoMatch = path.match(/^\/api\/photos\/([^/]+)\/(main|galerie-[0-4])$/);
   if (photoMatch && method === 'GET') {
     const [, slug, kind] = photoMatch;
     const row = await findInvBySlug(env, slug);
@@ -723,7 +723,7 @@ async function handlePhotoUpload(env, req, draft, url) {
   // Options du tarif : photo et galerie sont refusées si le tarif ne les débloque pas.
   const features = planById(draft.plan).features;
   if (kind === 'main' && features.photo < 1) return err('La photo est disponible avec le tarif Avec photo.', 403);
-  const galIdx = /^galerie-([0-2])$/.exec(kind)?.[1];
+  const galIdx = /^galerie-([0-4])$/.exec(kind)?.[1];
   if (kind !== 'main' && galIdx === undefined) return err('Type de photo inconnu.');
   if (galIdx !== undefined && features.galerie <= Number(galIdx)) {
     return err('La galerie est disponible avec le tarif Complet.', 403);
