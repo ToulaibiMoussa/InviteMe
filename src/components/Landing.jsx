@@ -397,7 +397,7 @@ export default function Landing({ go, loggedIn }) {
           {PLANS.map((plan, i) => (
             <Reveal key={plan.id} delay={i * 0.12} className="flex h-full w-[78%] shrink-0 snap-center self-stretch sm:w-[60%] lg:w-auto">
               {plan.highlight ? (
-                <article className="relative h-full rounded-[24px] bg-gradient-to-b from-or via-[#e8cf8a] to-or p-[1.5px] shadow-[0_36px_70px_rgba(35,32,28,0.30)] sm:rounded-[28px]">
+                <article className="relative h-full min-h-[clamp(32rem,62vh,36rem)] rounded-[24px] bg-gradient-to-b from-or via-[#e8cf8a] to-or p-[1.5px] shadow-[0_36px_70px_rgba(35,32,28,0.30)] sm:rounded-[28px]">
                   <div className="flex h-full flex-col rounded-[23px] bg-encre p-[clamp(0.975rem,2.34vw,1.5rem)] text-papier sm:rounded-[27px] sm:p-[clamp(1.3rem,3.12vw,2rem)]">
                     <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-corail px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.4469rem,1.07vw,0.6875rem)] font-black uppercase tracking-[0.18em] text-white shadow-lg">Le plus choisi</span>
                     <h3 className="font-display text-[clamp(0.8125rem,1.95vw,1.25rem)] font-bold sm:text-[1.4rem]">{plan.name}</h3>
@@ -421,7 +421,7 @@ export default function Landing({ go, loggedIn }) {
                   </div>
                 </article>
               ) : (
-                <article className="flex h-full flex-col rounded-[24px] border border-encre/12 bg-creme p-[clamp(0.975rem,2.34vw,1.5rem)] transition hover:border-or/60 hover:shadow-[0_24px_50px_rgba(35,32,28,0.10)] sm:rounded-[28px] sm:p-[clamp(1.3rem,3.12vw,2rem)]">
+                <article className="flex h-full min-h-[clamp(32rem,62vh,36rem)] flex-col rounded-[24px] border border-encre/12 bg-creme p-[clamp(0.975rem,2.34vw,1.5rem)] transition hover:border-or/60 hover:shadow-[0_24px_50px_rgba(35,32,28,0.10)] sm:rounded-[28px] sm:p-[clamp(1.3rem,3.12vw,2rem)]">
                   <h3 className="font-display text-[clamp(0.8125rem,1.95vw,1.25rem)] font-bold sm:text-[1.4rem]">{plan.name}</h3>
                   <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] font-display italic text-encre-soft">{plan.tagline}</p>
                   <p className="mt-[clamp(0.975rem,2.34vw,1.5rem)] flex flex-wrap items-baseline gap-x-2 sm:mt-[clamp(1.1375rem,2.73vw,1.75rem)]">

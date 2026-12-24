@@ -301,7 +301,7 @@ export default function Wizard({ go, presetTheme }) {
                     key={p.id}
                     onClick={() => setPlanId(p.id)}
                     aria-pressed={planId === p.id}
-                    className={`rounded-[22px] p-[clamp(0.975rem,2.34vw,1.5rem)] text-left transition ${planId === p.id ? 'bg-encre text-papier shadow-xl ring-4 ring-or' : 'border-2 border-ligne bg-creme hover:border-or'}`}
+                    className={`flex h-full min-h-[clamp(19rem,48vh,22rem)] flex-col rounded-[22px] p-[clamp(0.975rem,2.34vw,1.5rem)] text-left transition ${planId === p.id ? 'bg-encre text-papier shadow-xl ring-4 ring-or' : 'border-2 border-ligne bg-creme hover:border-or'}`}
                   >
                     <span className="flex items-center justify-between">
                       <span className="font-display text-[clamp(0.8125rem,1.95vw,1.25rem)] font-bold">{p.name}</span>
