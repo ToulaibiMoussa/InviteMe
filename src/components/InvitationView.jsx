@@ -70,17 +70,17 @@ function Countdown({ target, theme }) {
   ];
   const p = theme.palette;
   return (
-    <section className="px-5 py-14 sm:py-16" style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}>
-      <div className="mx-auto max-w-3xl text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Plus que</p>
-        <h2 className="mt-2 text-[clamp(1.6rem,6vw,2.3rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>avant le grand jour</h2>
-        <div className="mt-8 grid grid-cols-4 gap-2.5 sm:gap-4">
+    <section className="px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(2.275rem,5.47vw,3.5rem)] sm:py-[clamp(2.6rem,6.25vw,4rem)]" style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}>
+      <div className="mx-auto max-w-[clamp(18rem,92vw,48rem)] text-center">
+        <p className="text-[clamp(0.625rem,2.5vw,0.6875rem)] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Plus que</p>
+        <h2 className="mt-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(1.6rem,6vw,2.3rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>avant le grand jour</h2>
+        <div className="mt-[clamp(1.3rem,3.12vw,2rem)] grid grid-cols-4 gap-[clamp(0.4062rem,0.98vw,0.625rem)] sm:gap-[clamp(0.65rem,1.56vw,1rem)]">
           {units.map((u) => (
-            <div key={u.l} className="rounded-2xl px-1 py-4 shadow-md sm:py-6" style={{ background: p.card, border: `1px solid ${p.accent}44` }}>
-              <div className="text-2xl font-bold tabular-nums sm:text-4xl" style={{ fontFamily: theme.fonts.display, color: p.accent }}>
+            <div key={u.l} className="rounded-2xl px-[clamp(0.1625rem,0.39vw,0.25rem)] py-[clamp(0.65rem,1.56vw,1rem)] shadow-md sm:py-[clamp(0.975rem,2.34vw,1.5rem)]" style={{ background: p.card, border: `1px solid ${p.accent}44` }}>
+              <div className="text-[clamp(0.975rem,2.34vw,1.5rem)] font-bold tabular-nums sm:text-[clamp(1.4625rem,3.52vw,2.25rem)]" style={{ fontFamily: theme.fonts.display, color: p.accent }}>
                 {pad2(u.v)}
               </div>
-              <div className="mt-1 text-[10px] font-bold uppercase tracking-widest opacity-80 sm:text-xs">{u.l}</div>
+              <div className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] text-[clamp(0.5rem,1vw,0.625rem)] font-bold uppercase tracking-widest opacity-80 sm:text-[clamp(0.4875rem,1.17vw,0.75rem)]">{u.l}</div>
             </div>
           ))}
         </div>
@@ -113,7 +113,7 @@ function CalendarButton({ data, theme }) {
   };
   return (
     <button type="button" onClick={download}
-      className="inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 font-bold shadow-lg transition hover:brightness-110"
+      className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center gap-[clamp(0.325rem,0.78vw,0.5rem)] rounded-full px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold shadow-lg transition hover:brightness-110"
       style={{ background: theme.palette.card, color: theme.palette.ink, border: `2px solid ${theme.palette.accent}` }}>
       📅 Ajouter au calendrier
     </button>
@@ -131,17 +131,17 @@ function ShareRow({ data, theme }) {
     setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3">
+    <div className="flex flex-wrap items-center justify-center gap-[clamp(0.4875rem,1.17vw,0.75rem)]">
       <a href={`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`} target="_blank" rel="noreferrer"
-        className="inline-flex min-h-[48px] items-center rounded-full bg-[#128c4a] px-6 py-3 font-bold text-white shadow-lg transition hover:brightness-110">
+        className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center rounded-full bg-[#128c4a] px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold text-white shadow-lg transition hover:brightness-110">
         💬 WhatsApp
       </a>
       <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noreferrer"
-        className="inline-flex min-h-[48px] items-center rounded-full bg-[#1877F2] px-6 py-3 font-bold text-white shadow-lg transition hover:brightness-110">
+        className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center rounded-full bg-[#1877F2] px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold text-white shadow-lg transition hover:brightness-110">
         👍 Facebook
       </a>
       <button type="button" onClick={copy}
-        className="inline-flex min-h-[48px] items-center rounded-full px-6 py-3 font-bold text-white shadow-lg transition hover:brightness-110"
+        className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center rounded-full px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold text-white shadow-lg transition hover:brightness-110"
         style={{ backgroundColor: theme.palette.accent }}>
         {copied ? '✅ Lien copié !' : '🔗 Copier le lien'}
       </button>
@@ -154,11 +154,11 @@ function GallerySection({ galerie, theme }) {
   const [open, setOpen] = useState(null);
   const p = theme.palette;
   return (
-    <section className="px-5 py-14 sm:py-16" style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}>
-      <div className="mx-auto max-w-4xl">
-        <p className="text-center text-[11px] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Souvenirs</p>
-        <h2 className="mt-2 text-center text-[clamp(1.6rem,6vw,2.3rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>La galerie</h2>
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+    <section className="px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(2.275rem,5.47vw,3.5rem)] sm:py-[clamp(2.6rem,6.25vw,4rem)]" style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}>
+      <div className="mx-auto max-w-[clamp(18rem,92vw,56rem)]">
+        <p className="text-center text-[clamp(0.625rem,2.5vw,0.6875rem)] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Souvenirs</p>
+        <h2 className="mt-[clamp(0.325rem,0.78vw,0.5rem)] text-center text-[clamp(1.6rem,6vw,2.3rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>La galerie</h2>
+        <div className="mt-[clamp(1.3rem,3.12vw,2rem)] grid grid-cols-2 gap-[clamp(0.4875rem,1.17vw,0.75rem)] sm:grid-cols-3 sm:gap-[clamp(0.65rem,1.56vw,1rem)]">
           {galerie.map((src, i) => (
             <button key={i} type="button" onClick={() => setOpen(i)} aria-label={`Agrandir la photo ${i + 1}`}
               className="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-md transition hover:shadow-xl">
@@ -168,12 +168,12 @@ function GallerySection({ galerie, theme }) {
         </div>
       </div>
       {open !== null && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4" onClick={() => setOpen(null)} role="dialog" aria-modal="true" aria-label="Photo agrandie">
-          <button type="button" className="absolute right-4 top-4 text-3xl font-bold text-white" onClick={() => setOpen(null)} aria-label="Fermer">✕</button>
-          <button type="button" className="absolute left-2 px-3 text-4xl text-white sm:left-4" aria-label="Photo précédente"
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-[clamp(0.65rem,1.56vw,1rem)]" onClick={() => setOpen(null)} role="dialog" aria-modal="true" aria-label="Photo agrandie">
+          <button type="button" className="absolute right-[clamp(0.65rem,1.56vw,1rem)] top-[clamp(0.65rem,1.56vw,1rem)] text-[clamp(1.2188rem,2.93vw,1.875rem)] font-bold text-white" onClick={() => setOpen(null)} aria-label="Fermer">✕</button>
+          <button type="button" className="absolute left-[clamp(0.325rem,0.78vw,0.5rem)] px-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(1.4625rem,3.52vw,2.25rem)] text-white sm:left-[clamp(0.65rem,1.56vw,1rem)]" aria-label="Photo précédente"
             onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + galerie.length) % galerie.length); }}>‹</button>
           <img src={galerie[open]} alt="Photo agrandie" className="max-h-[85vh] max-w-[90vw] rounded-xl shadow-2xl" />
-          <button type="button" className="absolute right-2 px-3 text-4xl text-white sm:right-4" aria-label="Photo suivante"
+          <button type="button" className="absolute right-[clamp(0.325rem,0.78vw,0.5rem)] px-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(1.4625rem,3.52vw,2.25rem)] text-white sm:right-[clamp(0.65rem,1.56vw,1rem)]" aria-label="Photo suivante"
             onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % galerie.length); }}>›</button>
         </div>
       )}
@@ -212,19 +212,19 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
   // sections — le rendu complet apparaît à l'étape « Aperçu gratuit ». ──
   if (mini) {
     return (
-      <section className="relative overflow-hidden px-5 py-8" style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}>
+      <section className="relative overflow-hidden px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(1.3rem,3.12vw,2rem)]" style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}>
         <img src={theme.image} alt={theme.imageAlt} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         <div className="absolute inset-0" style={{ background: isDark ? `linear-gradient(180deg, ${p.bg}55, ${p.bg}cc 55%, ${p.bg}f2)` : `linear-gradient(180deg, ${p.bg}33, ${p.bg}b8 60%, ${p.bg}f5)` }} />
         <div className="relative text-center">
-          <p className="text-[11px] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Vous êtes invité·e</p>
+          <p className="text-[clamp(0.625rem,2.5vw,0.6875rem)] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Vous êtes invité·e</p>
           {photoUrl ? (
-            <img src={photoUrl} alt={`Photo de ${data.honoreeName || 'la personne fêtée'}`} className="mx-auto mt-4 h-24 w-24 rounded-full object-cover shadow-lg" style={{ border: `4px solid ${p.accent}` }} />
-          ) : monogram('mx-auto mt-4 h-24 w-24', 'text-3xl')}
-          <h1 className="mt-4 text-3xl leading-tight" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>
+            <img src={photoUrl} alt={`Photo de ${data.honoreeName || 'la personne fêtée'}`} className="mx-auto mt-[clamp(0.65rem,1.56vw,1rem)] h-[clamp(3.9rem,9.38vw,6rem)] w-[clamp(3.9rem,9.38vw,6rem)] rounded-full object-cover shadow-lg" style={{ border: `4px solid ${p.accent}` }} />
+          ) : monogram('mx-auto mt-[clamp(0.65rem,1.56vw,1rem)] h-[clamp(3.9rem,9.38vw,6rem)] w-[clamp(3.9rem,9.38vw,6rem)]', 'text-[clamp(1.2188rem,2.93vw,1.875rem)]')}
+          <h1 className="mt-[clamp(0.65rem,1.56vw,1rem)] text-[clamp(1.2188rem,2.93vw,1.875rem)] leading-tight" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>
             {data.eventTitle || data.honoreeName}
           </h1>
-          {dateLabel && <p className="mt-3 font-bold capitalize" style={{ fontFamily: theme.fonts.display }}>{dateLabel}</p>}
-          {data.place && <p className="mt-1">📍 {data.place}</p>}
+          {dateLabel && <p className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold capitalize" style={{ fontFamily: theme.fonts.display }}>{dateLabel}</p>}
+          {data.place && <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)]">📍 {data.place}</p>}
         </div>
       </section>
     );
@@ -235,7 +235,7 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
   return (
     <article style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}>
       {/* ── 1 · Bannière ── */}
-      <header className="relative flex min-h-[88vh] items-center overflow-hidden px-5 py-20 sm:py-24">
+      <header className="relative flex min-h-[clamp(32rem,88vh,54rem)] items-center overflow-hidden px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(3.25rem,7.81vw,5rem)] sm:py-[clamp(3.9rem,9.38vw,6rem)]">
         <img src={theme.image} alt={theme.imageAlt} className="absolute inset-0 h-full w-full object-cover" loading="eager" />
         <div className="absolute inset-0" style={{ background: isDark ? `linear-gradient(180deg, ${p.bg}55, ${p.bg}cc 55%, ${p.bg}f2)` : `linear-gradient(180deg, ${p.bg}33, ${p.bg}b8 60%, ${p.bg}f5)` }} />
         <ErrorBoundary fallback={null}>
@@ -243,70 +243,70 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
             <ParticleField motion={theme.motion} renforcé={renforcé} />
           </Suspense>
         </ErrorBoundary>
-        <div className={`relative mx-auto w-full max-w-3xl ${alignCls}`}>
-          <motion.p {...inView} className="text-[11px] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>
+        <div className={`relative mx-auto w-full max-w-[clamp(18rem,92vw,48rem)] ${alignCls}`}>
+          <motion.p {...inView} className="text-[clamp(0.625rem,2.5vw,0.6875rem)] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>
             Vous êtes invité·e — {theme.name}
           </motion.p>
           {photoUrl ? (
             <motion.img {...inView} src={photoUrl} alt={`Photo de ${data.honoreeName || 'la personne fêtée'}`}
-              className={`${layout === 'editorial' || layout === 'decale' ? 'mt-6' : 'mx-auto mt-6'} h-36 w-36 rounded-full object-cover shadow-2xl sm:h-44 sm:w-44`}
+              className={`${layout === 'editorial' || layout === 'decale' ? 'mt-[clamp(0.975rem,2.34vw,1.5rem)]' : 'mx-auto mt-[clamp(0.975rem,2.34vw,1.5rem)]'} h-[clamp(5.85rem,14.06vw,9rem)] w-[clamp(5.85rem,14.06vw,9rem)] rounded-full object-cover shadow-2xl sm:h-[clamp(7.15rem,17.19vw,11rem)] sm:w-[clamp(7.15rem,17.19vw,11rem)]`}
               style={{ border: `4px solid ${p.accent}` }} />
           ) : (
-            <motion.div {...inView} className={layout === 'editorial' || layout === 'decale' ? 'mt-6' : 'mx-auto mt-6'}>
-              {monogram('h-36 w-36 sm:h-44 sm:w-44', 'text-5xl')}
+            <motion.div {...inView} className={layout === 'editorial' || layout === 'decale' ? 'mt-[clamp(0.975rem,2.34vw,1.5rem)]' : 'mx-auto mt-[clamp(0.975rem,2.34vw,1.5rem)]'}>
+              {monogram('h-[clamp(5.85rem,14.06vw,9rem)] w-[clamp(5.85rem,14.06vw,9rem)] sm:h-[clamp(7.15rem,17.19vw,11rem)] sm:w-[clamp(7.15rem,17.19vw,11rem)]', 'text-[clamp(1.95rem,4.69vw,3rem)]')}
             </motion.div>
           )}
-          <motion.h1 {...inView} className="mt-6 text-[clamp(2.2rem,8.5vw,4rem)] leading-[1.05]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>
+          <motion.h1 {...inView} className="mt-[clamp(0.975rem,2.34vw,1.5rem)] text-[clamp(2.2rem,8.5vw,4rem)] leading-[1.05]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>
             {data.eventTitle || data.honoreeName}
           </motion.h1>
           {data.eventTitle && data.honoreeName && (
-            <motion.p {...inView} className="mt-2 text-[clamp(1.05rem,3.5vw,1.35rem)] italic" style={{ fontFamily: theme.fonts.display, color: p.accent }}>
+            <motion.p {...inView} className="mt-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(1.05rem,3.5vw,1.35rem)] italic" style={{ fontFamily: theme.fonts.display, color: p.accent }}>
               pour {data.honoreeName}
             </motion.p>
           )}
           {dateLabel && (
-            <motion.p {...inView} className="mt-5 font-bold capitalize" style={{ fontFamily: theme.fonts.display, fontSize: '1.25rem' }}>
+            <motion.p {...inView} className="mt-[clamp(0.8125rem,1.95vw,1.25rem)] text-[clamp(1.125rem,4vw,1.25rem)] font-bold capitalize" style={{ fontFamily: theme.fonts.display }}>
               {dateLabel}
             </motion.p>
           )}
-          {data.place && <motion.p {...inView} className="mt-1.5 opacity-90">📍 {data.place}</motion.p>}
-          <motion.div {...inView} className={`mt-9 flex flex-wrap gap-3 ${layout === 'editorial' || layout === 'decale' ? 'justify-start' : 'justify-center'}`}>
-            <a href="#inviteme-rsvp" className="inline-flex min-h-[52px] items-center rounded-full px-8 py-3.5 font-bold text-white shadow-xl transition hover:scale-105 hover:brightness-110" style={{ backgroundColor: p.accent }}>
+          {data.place && <motion.p {...inView} className="mt-[clamp(0.2438rem,0.59vw,0.375rem)] opacity-90">📍 {data.place}</motion.p>}
+          <motion.div {...inView} className={`mt-[clamp(1.4625rem,3.52vw,2.25rem)] flex flex-wrap gap-[clamp(0.4875rem,1.17vw,0.75rem)] ${layout === 'editorial' || layout === 'decale' ? 'justify-start' : 'justify-center'}`}>
+            <a href="#inviteme-rsvp" className="inline-flex min-h-[clamp(3rem,6vw,3.25rem)] items-center rounded-full px-[clamp(1.3rem,3.12vw,2rem)] py-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white shadow-xl transition hover:scale-105 hover:brightness-110" style={{ backgroundColor: p.accent }}>
               Confirmer ma présence
             </a>
             <CalendarButton data={data} theme={theme} />
           </motion.div>
         </div>
-        <a href="#inviteme-infos" className="absolute bottom-5 left-1/2 -translate-x-1/2 text-sm font-bold opacity-80 transition hover:opacity-100" aria-label="Découvrir la page">
+        <a href="#inviteme-infos" className="absolute bottom-[clamp(0.8125rem,1.95vw,1.25rem)] left-1/2 -translate-x-1/2 text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold opacity-80 transition hover:opacity-100" aria-label="Découvrir la page">
           Découvrir ↓
         </a>
       </header>
 
       {/* ── 2 · Infos pratiques ── */}
-      <section id="inviteme-infos" className="scroll-mt-6 px-5 py-14 sm:py-16">
-        <div className="mx-auto max-w-4xl">
-          <p className="text-center text-[11px] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Tout ce qu'il faut savoir</p>
-          <h2 className="mt-2 text-center text-[clamp(1.6rem,6vw,2.3rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>Infos pratiques</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <section id="inviteme-infos" className="scroll-mt-[clamp(0.975rem,2.34vw,1.5rem)] px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(2.275rem,5.47vw,3.5rem)] sm:py-[clamp(2.6rem,6.25vw,4rem)]">
+        <div className="mx-auto max-w-[clamp(18rem,92vw,56rem)]">
+          <p className="text-center text-[clamp(0.625rem,2.5vw,0.6875rem)] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Tout ce qu'il faut savoir</p>
+          <h2 className="mt-[clamp(0.325rem,0.78vw,0.5rem)] text-center text-[clamp(1.6rem,6vw,2.3rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>Infos pratiques</h2>
+          <div className="mt-[clamp(1.3rem,3.12vw,2rem)] grid gap-[clamp(0.65rem,1.56vw,1rem)] sm:grid-cols-3">
             {data.eventDate && (
-              <motion.div {...inView} className="rounded-3xl p-6 shadow-md" style={{ background: p.card, border: `1px solid ${p.accent}44` }}>
-                <div className="text-3xl">🗓️</div>
-                <h3 className="mt-3 font-bold" style={{ fontFamily: theme.fonts.display }}>Date</h3>
-                <p className="mt-1 capitalize">{new Date(data.eventDate + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
+              <motion.div {...inView} className="rounded-3xl p-[clamp(0.975rem,2.34vw,1.5rem)] shadow-md" style={{ background: p.card, border: `1px solid ${p.accent}44` }}>
+                <div className="text-[clamp(1.2188rem,2.93vw,1.875rem)]">🗓️</div>
+                <h3 className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold" style={{ fontFamily: theme.fonts.display }}>Date</h3>
+                <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] capitalize">{new Date(data.eventDate + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
               </motion.div>
             )}
-            <motion.div {...inView} className="rounded-3xl p-6 shadow-md" style={{ background: p.card, border: `1px solid ${p.accent}44` }}>
-              <div className="text-3xl">🕐</div>
-              <h3 className="mt-3 font-bold" style={{ fontFamily: theme.fonts.display }}>Heure</h3>
-              <p className="mt-1">{data.eventTime || 'Heure à confirmer'}</p>
+            <motion.div {...inView} className="rounded-3xl p-[clamp(0.975rem,2.34vw,1.5rem)] shadow-md" style={{ background: p.card, border: `1px solid ${p.accent}44` }}>
+              <div className="text-[clamp(1.2188rem,2.93vw,1.875rem)]">🕐</div>
+              <h3 className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold" style={{ fontFamily: theme.fonts.display }}>Heure</h3>
+              <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)]">{data.eventTime || 'Heure à confirmer'}</p>
             </motion.div>
             {data.place && (
-              <motion.div {...inView} className="rounded-3xl p-6 shadow-md" style={{ background: p.card, border: `1px solid ${p.accent}44` }}>
-                <div className="text-3xl">📍</div>
-                <h3 className="mt-3 font-bold" style={{ fontFamily: theme.fonts.display }}>Lieu</h3>
-                <p className="mt-1">{data.place}</p>
+              <motion.div {...inView} className="rounded-3xl p-[clamp(0.975rem,2.34vw,1.5rem)] shadow-md" style={{ background: p.card, border: `1px solid ${p.accent}44` }}>
+                <div className="text-[clamp(1.2188rem,2.93vw,1.875rem)]">📍</div>
+                <h3 className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold" style={{ fontFamily: theme.fonts.display }}>Lieu</h3>
+                <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)]">{data.place}</p>
                 <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.place)}`} target="_blank" rel="noreferrer"
-                  className="mt-3 inline-block font-bold underline underline-offset-4 transition hover:brightness-110" style={{ color: p.accent }}>
+                  className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] inline-block font-bold underline underline-offset-4 transition hover:brightness-110" style={{ color: p.accent }}>
                   Ouvrir dans Maps →
                 </a>
               </motion.div>
@@ -320,10 +320,10 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
 
       {/* ── 4 · Message de l'organisateur ── */}
       {data.message && (
-        <section className="px-5 py-14 sm:py-16">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Un mot de l'organisateur</p>
-            <motion.blockquote {...inView} className="mt-5 text-lg leading-relaxed sm:text-xl" style={{ fontFamily: theme.fonts.display, fontStyle: 'italic' }}>
+        <section className="px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(2.275rem,5.47vw,3.5rem)] sm:py-[clamp(2.6rem,6.25vw,4rem)]">
+          <div className="mx-auto max-w-[clamp(18rem,92vw,42rem)] text-center">
+            <p className="text-[clamp(0.625rem,2.5vw,0.6875rem)] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Un mot de l'organisateur</p>
+            <motion.blockquote {...inView} className="mt-[clamp(0.8125rem,1.95vw,1.25rem)] text-[clamp(0.7313rem,1.76vw,1.125rem)] leading-relaxed sm:text-[clamp(0.8125rem,1.95vw,1.25rem)]" style={{ fontFamily: theme.fonts.display, fontStyle: 'italic' }}>
               «&nbsp;{data.message}&nbsp;»
             </motion.blockquote>
           </div>
@@ -334,11 +334,11 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
       {galerie.length > 0 && <GallerySection galerie={galerie} theme={theme} />}
 
       {/* ── 6 · Partage ── */}
-      <section className="px-5 pb-16 pt-2 sm:pb-20">
-        <div className="mx-auto max-w-3xl text-center">
+      <section className="px-[clamp(0.8125rem,1.95vw,1.25rem)] pb-[clamp(2.6rem,6.25vw,4rem)] pt-[clamp(0.325rem,0.78vw,0.5rem)] sm:pb-[clamp(3.25rem,7.81vw,5rem)]">
+        <div className="mx-auto max-w-[clamp(18rem,92vw,48rem)] text-center">
           <h2 className="text-[clamp(1.4rem,5vw,1.9rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>Partagez l'invitation</h2>
-          <p className="mt-2 opacity-80">Transmettez ce lien à vos proches en un clic.</p>
-          <div className="mt-7">
+          <p className="mt-[clamp(0.325rem,0.78vw,0.5rem)] opacity-80">Transmettez ce lien à vos proches en un clic.</p>
+          <div className="mt-[clamp(1.1375rem,2.73vw,1.75rem)]">
             <ShareRow data={data} theme={theme} />
           </div>
         </div>
@@ -453,30 +453,30 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
   return (
     <section
       id="inviteme-rsvp"
-      className="relative scroll-mt-6 px-5 pb-20 pt-4"
+      className="relative scroll-mt-[clamp(0.975rem,2.34vw,1.5rem)] px-[clamp(0.8125rem,1.95vw,1.25rem)] pb-[clamp(3.25rem,7.81vw,5rem)] pt-[clamp(0.65rem,1.56vw,1rem)]"
       style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}
     >
-      <div className="mx-auto max-w-xl rounded-[26px] p-7 shadow-2xl sm:p-9" style={{ background: p.card, border: `1px solid ${p.accent}55` }}>
+      <div className="mx-auto max-w-[clamp(18rem,92vw,36rem)] rounded-[clamp(1.25rem,4vw,1.625rem)] p-[clamp(1.1375rem,2.73vw,1.75rem)] shadow-2xl sm:p-[clamp(1.4625rem,3.52vw,2.25rem)]" style={{ background: p.card, border: `1px solid ${p.accent}55` }}>
         <h2 className="text-center text-[clamp(1.5rem,6vw,2rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>
           Serez-vous des nôtres ?
         </h2>
-        <p className="mt-3 text-center leading-relaxed">
+        <p className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] text-center leading-relaxed">
           « Bonjour ! Je serai très heureux·se de vous compter parmi nous.
           Dites-moi simplement qui vient — et si vous le souhaitez, laissez un petit message.
           Le reste se discute sur WhatsApp. À très vite ! »
         </p>
 
         {sent ? (
-          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="mt-6 rounded-2xl bg-sarcelle px-5 py-4 text-center font-bold text-white">
+          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="mt-[clamp(0.975rem,2.34vw,1.5rem)] rounded-2xl bg-sarcelle px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(0.65rem,1.56vw,1rem)] text-center font-bold text-white">
             Merci ! Votre présence est confirmée. L’organisateur la voit dès maintenant dans son tableau de bord.
           </motion.div>
         ) : (
-          <form onSubmit={handleSimple} className="mt-6 space-y-4">
+          <form onSubmit={handleSimple} className="mt-[clamp(0.975rem,2.34vw,1.5rem)] space-y-[clamp(0.65rem,1.56vw,1rem)]">
             <div>
-              <label htmlFor="rsvp-name" className="mb-1 block text-sm font-bold">Votre nom complet</label>
+              <label htmlFor="rsvp-name" className="mb-[clamp(0.1625rem,0.39vw,0.25rem)] block text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold">Votre nom complet</label>
               <input
                 id="rsvp-name"
-                className="w-full rounded-xl border-2 px-4 py-3 text-base"
+                className="w-full rounded-xl border-2 px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.65rem,1.56vw,1rem)]"
                 style={{ borderColor: `${p.accent}66`, background: 'transparent', color: p.ink }}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -486,27 +486,27 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
               />
             </div>
             <div>
-              <label htmlFor="rsvp-guests" className="mb-1 block text-sm font-bold">
+              <label htmlFor="rsvp-guests" className="mb-[clamp(0.1625rem,0.39vw,0.25rem)] block text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold">
                 Nombre de personnes (vous compris·e)
               </label>
               <input
                 id="rsvp-guests"
                 type="number" min="1" max="30"
-                className="w-full rounded-xl border-2 px-4 py-3 text-base"
+                className="w-full rounded-xl border-2 px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.65rem,1.56vw,1rem)]"
                 style={{ borderColor: `${p.accent}66`, background: 'transparent', color: p.ink }}
                 value={guests}
                 onChange={(e) => setGuests(e.target.value)}
                 required
               />
-              <p className="mt-1 text-sm opacity-80">Par exemple 2, si vous venez avec une autre personne.</p>
+              <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] opacity-80">Par exemple 2, si vous venez avec une autre personne.</p>
             </div>
             <div>
-              <label htmlFor="rsvp-msg" className="mb-1 block text-sm font-bold">Un petit message pour l’organisateur ? (facultatif)</label>
+              <label htmlFor="rsvp-msg" className="mb-[clamp(0.1625rem,0.39vw,0.25rem)] block text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold">Un petit message pour l’organisateur ? (facultatif)</label>
               <textarea
                 id="rsvp-msg"
                 rows={3}
                 maxLength={500}
-                className="w-full rounded-xl border-2 px-4 py-3 text-base"
+                className="w-full rounded-xl border-2 px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.65rem,1.56vw,1rem)]"
                 style={{ borderColor: `${p.accent}66`, background: 'transparent', color: p.ink }}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
@@ -514,12 +514,12 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
               />
             </div>
 
-            <label className="flex cursor-pointer items-start gap-3 text-sm leading-snug">
+            <label className="flex cursor-pointer items-start gap-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] leading-snug">
               <input
                 type="checkbox"
                 checked={consent}
                 onChange={(e) => setConsent(e.target.checked)}
-                className="mt-1 h-5 w-5 shrink-0 accent-[#177e70]"
+                className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] h-[clamp(0.8125rem,1.95vw,1.25rem)] w-[clamp(0.8125rem,1.95vw,1.25rem)] shrink-0 accent-[#177e70]"
                 required
               />
               <span>
@@ -528,14 +528,14 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
               </span>
             </label>
 
-            {turnstileSiteKey && <div id="turnstile-rsvp" className="min-h-[65px]" />}
-            {error && <p role="alert" className="rounded-xl bg-red-700 px-4 py-3 text-sm font-bold text-white">{error}</p>}
+            {turnstileSiteKey && <div id="turnstile-rsvp" className="min-h-[clamp(3.75rem,10vw,4.0625rem)]" />}
+            {error && <p role="alert" className="rounded-xl bg-red-700 px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white">{error}</p>}
 
-            <div className="grid gap-3 pt-1">
+            <div className="grid gap-[clamp(0.4875rem,1.17vw,0.75rem)] pt-[clamp(0.1625rem,0.39vw,0.25rem)]">
               <button
                 type="submit"
                 disabled={busy}
-                className="rounded-full px-6 py-3.5 font-bold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60"
+                className="rounded-full px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60"
                 style={{ backgroundColor: p.accent }}
               >
                 {busy ? 'Enregistrement…' : 'Confirmer ma présence'}
@@ -545,12 +545,12 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
                   type="button"
                   onClick={handleWhatsApp}
                   disabled={busy}
-                  className="rounded-full bg-[#128c4a] px-6 py-3.5 font-bold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60"
+                  className="rounded-full bg-[#128c4a] px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60"
                 >
                   Confirmer et écrire sur WhatsApp
                 </button>
               )}
-              <p className="text-center text-[13px] opacity-75">
+              <p className="text-center text-[clamp(0.75rem,3vw,0.8125rem)] opacity-75">
                 Confirmer n’est jamais obligatoire : vous pouvez simplement profiter de la page.
                 Aucun numéro de téléphone ne vous sera demandé ici.
               </p>
@@ -558,7 +558,7 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
           </form>
         )}
       </div>
-      <p className="mt-8 text-center text-sm opacity-70">
+      <p className="mt-[clamp(1.3rem,3.12vw,2rem)] text-center text-[clamp(0.5687rem,1.37vw,0.875rem)] opacity-70">
         Invitation créée avec <strong>InviteMe</strong> — inviteme.cc
       </p>
     </section>
@@ -579,22 +579,22 @@ export function GuestInvitationPage({ slug, turnstileSiteKey }) {
 
   if (state.loading) {
     return (
-      <main className="flex min-h-[60vh] items-center justify-center bg-papier px-5 text-center">
-        <p className="font-display text-xl">Ouverture de votre invitation…</p>
+      <main className="flex min-h-[clamp(28rem,60vh,44rem)] items-center justify-center bg-papier px-[clamp(0.8125rem,1.95vw,1.25rem)] text-center">
+        <p className="font-display text-[clamp(0.8125rem,1.95vw,1.25rem)]">Ouverture de votre invitation…</p>
       </main>
     );
   }
   if (state.error || !inv) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-papier px-5">
-        <div className="max-w-md text-center">
-          <p className="font-display text-5xl">✉</p>
-          <h1 className="mt-4 font-display text-[clamp(1.6rem,6vw,2.2rem)] font-bold leading-tight">Cette invitation n’est pas disponible</h1>
-          <p className="mt-3 text-encre-soft">
+      <main className="flex min-h-[clamp(30rem,70vh,48rem)] items-center justify-center bg-papier px-[clamp(0.8125rem,1.95vw,1.25rem)]">
+        <div className="max-w-[clamp(18rem,92vw,28rem)] text-center">
+          <p className="font-display text-[clamp(1.95rem,4.69vw,3rem)]">✉</p>
+          <h1 className="mt-[clamp(0.65rem,1.56vw,1rem)] font-display text-[clamp(1.6rem,6vw,2.2rem)] font-bold leading-tight">Cette invitation n’est pas disponible</h1>
+          <p className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] text-encre-soft">
             Le lien est peut-être expiré, ou l’invitation n’a pas encore été publiée.
             Vérifiez le lien reçu, ou demandez à l’organisateur de vous le renvoyer.
           </p>
-          <a href="/" className="mt-6 inline-block rounded-full bg-corail px-6 py-3 font-bold text-white hover:bg-corail-dark">
+          <a href="/" className="mt-[clamp(0.975rem,2.34vw,1.5rem)] inline-block rounded-full bg-corail px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold text-white hover:bg-corail-dark">
             Créer ma propre invitation
           </a>
         </div>

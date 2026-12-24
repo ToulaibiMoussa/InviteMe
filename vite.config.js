@@ -22,7 +22,13 @@ export default defineConfig({
       },
     },
   },
-  preview: { host: '0.0.0.0', port: 4173 },
+  preview: {
+    host: '0.0.0.0',
+    port: 4173,
+    // Même raison que pour `server` : aperçus *.e2b.app (aucun effet sur
+    // le déploiement Cloudflare, qui sert le build statique).
+    allowedHosts: true,
+  },
   build: {
     // three.js est lourd : il est importé paresseusement (React.lazy dans
     // Landing.jsx), donc Vite le place automatiquement dans un chunk séparé
