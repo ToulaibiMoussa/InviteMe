@@ -75,7 +75,7 @@ function HeroInvitationCard() {
           <div className="my-4 h-px w-16 bg-or" style={{ transform: 'translateZ(40px)' }} aria-hidden="true" />
           <p className="text-sm font-bold" style={{ transform: 'translateZ(45px)' }}>Samedi 26 décembre · 20h00</p>
           <p className="mt-1 text-sm text-white/85" style={{ transform: 'translateZ(45px)' }}>Dakar, Almadies — chez Awa</p>
-          <span className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-corail px-6 text-sm font-black text-white shadow-xl" style={{ transform: 'translateZ(65px)' }}>Confirmer ma présence</span>
+          <span className="mt-6 inline-flex min-h-[44px] items-center rounded-xl bg-corail px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] text-sm font-black text-white shadow-xl" style={{ transform: 'translateZ(65px)' }}>Confirmer ma présence</span>
         </div>
       </motion.div>
     </div>
@@ -163,7 +163,7 @@ function PlanCard({ plan, prices, goCreate }) {
           </li>
         ))}
       </ul>
-      <button onClick={goCreate} className={`mt-auto inline-flex min-h-[clamp(3rem,7vw,3.25rem)] w-full items-center justify-center rounded-full px-[clamp(1.25rem,4vw,1.5rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold transition ${dark ? 'bg-papier text-encre hover:bg-or hover:text-encre' : 'border border-encre/70 text-encre hover:bg-encre hover:text-papier'}`}>
+      <button onClick={goCreate} className={`mt-auto inline-flex min-h-[clamp(3rem,7vw,3.25rem)] w-full items-center justify-center rounded-xl px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold transition ${dark ? 'bg-papier text-encre hover:bg-or hover:text-encre' : 'border border-encre/70 text-encre hover:bg-encre hover:text-papier'}`}>
         Choisir {plan.name}{dark ? ' →' : ''}
       </button>
     </>
@@ -226,7 +226,7 @@ export function SiteHeader({ onLogin, onCreate, loggedIn, onDashboard }) {
               <span className="hidden sm:inline">Se connecter</span>
             </button>
           )}
-          <button onClick={onCreate} className="group inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full bg-encre px-3.5 py-2 text-[13px] font-bold text-papier shadow-md transition hover:bg-corail sm:min-h-0 sm:px-5 sm:text-sm">
+          <button onClick={onCreate} className="group inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-lg bg-encre px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-[13px] font-bold text-papier shadow-md transition hover:bg-corail sm:min-h-0 sm:text-sm">
             <span className="sm:hidden">Créer</span>
             <span className="hidden sm:inline">Créer mon invitation</span>
             <span className="ml-1 inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
@@ -306,10 +306,10 @@ export default function Landing({ go, loggedIn }) {
               chaque bouton grandit de façon fluide (base clamp(10rem, 42vw, 20rem)),
               le retour à la ligne n'a lieu qu'en dessous d'environ 300 px. */}
           <motion.div initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.28, ease: [0.22, 1, 0.36, 1] }} className="mx-auto mt-[clamp(2rem,6vw,2.25rem)] flex flex-row flex-wrap items-stretch justify-center gap-[clamp(0.75rem,2.5vw,1rem)]">
-            <button onClick={() => goCreate()} className="group inline-flex min-h-[clamp(3rem,7vw,3.375rem)] [flex:1_1_clamp(10rem,42vw,20rem)] items-center justify-center rounded-full bg-encre px-[clamp(1.5rem,4vw,2rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold text-papier shadow-[0_16px_36px_rgba(35,32,28,0.28)] transition hover:bg-corail">
+            <button onClick={() => goCreate()} className="group inline-flex min-h-[clamp(3rem,7vw,3.375rem)] [flex:1_1_clamp(10rem,42vw,20rem)] items-center justify-center rounded-xl bg-encre px-[clamp(1.125rem,3vw,1.5rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold text-papier shadow-[0_16px_36px_rgba(35,32,28,0.28)] transition hover:bg-corail">
               Créer mon invitation <span className="ml-[clamp(0.1625rem,0.39vw,0.25rem)] inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
             </button>
-            <a href="#themes" className="inline-flex min-h-[clamp(3rem,7vw,3.375rem)] [flex:1_1_clamp(10rem,42vw,20rem)] items-center justify-center rounded-full border border-encre/25 bg-creme/70 px-[clamp(1.5rem,4vw,2rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold backdrop-blur transition hover:border-encre hover:bg-encre hover:text-papier">
+            <a href="#themes" className="inline-flex min-h-[clamp(3rem,7vw,3.375rem)] [flex:1_1_clamp(10rem,42vw,20rem)] items-center justify-center rounded-xl border border-encre/25 bg-creme/70 px-[clamp(1.125rem,3vw,1.5rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold backdrop-blur transition hover:border-encre hover:bg-encre hover:text-papier">
               Découvrir les thèmes
             </a>
           </motion.div>
@@ -415,7 +415,7 @@ export default function Landing({ go, loggedIn }) {
                         <span className="block font-display text-xl font-bold leading-tight text-white sm:text-[1.65rem]" style={{ fontFamily: t.fonts.display }}>{t.name}</span>
                         <span className="mt-1 block max-w-[92%] text-[13px] leading-snug text-white/75 sm:text-sm">{t.tagline}</span>
                         {/* Visible au tactile ; révélée au survol seulement en pointeur fin (lg) */}
-                        <span className="mt-3 inline-flex min-h-[clamp(2.75rem,6vw,2.5rem)] items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-[clamp(0.75rem,2.5vw,0.8125rem)] font-black text-encre shadow-lg transition duration-300 lg:translate-y-1 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">
+                        <span className="mt-3 inline-flex min-h-[clamp(2.75rem,6vw,2.5rem)] items-center gap-1.5 rounded-lg bg-white/95 px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-[clamp(0.75rem,2.5vw,0.8125rem)] font-black text-encre shadow-lg transition duration-300 lg:translate-y-1 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">
                           Voir l’aperçu <span aria-hidden="true">→</span>
                         </span>
                       </span>
@@ -479,7 +479,7 @@ export default function Landing({ go, loggedIn }) {
             <p className="relative mx-auto mt-5 max-w-xl leading-relaxed text-papier/70">
               L’aperçu est gratuit et sans inscription. Vous ne payez que si le résultat vous plaît.
             </p>
-            <button onClick={() => goCreate()} className="group relative mt-9 inline-flex min-h-[54px] w-full items-center justify-center rounded-full bg-corail px-9 text-base font-black text-white shadow-[0_20px_45px_rgba(228,87,46,0.45)] transition hover:bg-corail-dark sm:w-auto">
+            <button onClick={() => goCreate()} className="group relative mt-9 inline-flex min-h-[54px] w-full items-center justify-center rounded-xl bg-corail px-[clamp(1.25rem,3.5vw,1.75rem)] text-base font-black text-white shadow-[0_20px_45px_rgba(228,87,46,0.45)] transition hover:bg-corail-dark sm:w-auto">
               Créer mon invitation <span className="ml-1 inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
             </button>
           </div>
@@ -595,14 +595,14 @@ export default function Landing({ go, loggedIn }) {
                   {themeById(previewTheme).name}
                   <span className="mt-0.5 block font-display text-sm font-normal italic text-papier/70 sm:ml-3 sm:mt-0 sm:inline">aperçu avec un exemple — le vôtre aura vos infos</span>
                 </p>
-                <button ref={closeRef} onClick={() => setPreviewTheme(null)} className="inline-flex min-h-[44px] shrink-0 items-center rounded-full bg-white px-4 text-sm font-bold text-encre hover:bg-papier" aria-label="Fermer l’aperçu">Fermer ✕</button>
+                <button ref={closeRef} onClick={() => setPreviewTheme(null)} className="inline-flex min-h-[44px] shrink-0 items-center rounded-lg bg-white px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-sm font-bold text-encre hover:bg-papier" aria-label="Fermer l’aperçu">Fermer ✕</button>
               </div>
               <div className="overflow-hidden rounded-[20px] shadow-2xl sm:rounded-[24px]">
                 <InvitationHero data={{ themeId: previewTheme, ...(SAMPLES[previewTheme] || {}), photos: {} }} mini={false} />
               </div>
               <div className="mt-4 flex flex-col gap-3 text-papier sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-center font-display italic text-papier/70 sm:text-left">{themeById(previewTheme).tagline}</p>
-                <button onClick={() => { setPreviewTheme(null); goCreate(previewTheme); }} className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-corail px-6 font-bold text-white hover:bg-corail-dark sm:w-auto">
+                <button onClick={() => { setPreviewTheme(null); goCreate(previewTheme); }} className="inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-corail px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold text-white hover:bg-corail-dark sm:w-auto">
                   Utiliser ce thème →
                 </button>
               </div>

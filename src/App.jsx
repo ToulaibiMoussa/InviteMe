@@ -148,13 +148,13 @@ function SimpleHeader({ go, user }) {
       </button>
       <nav className="flex items-center gap-2 text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold">
         {user ? (
-          <button onClick={() => go(user.role === 'owner' ? '/admin' : '/app')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-full bg-papier px-4 py-1.5 text-encre hover:bg-or">
+          <button onClick={() => go(user.role === 'owner' ? '/admin' : '/app')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-lg bg-papier px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-encre hover:bg-or">
             Mon espace
           </button>
         ) : (
           <>
-            <button onClick={() => go('/connexion')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-full border-2 border-papier/40 px-4 py-1.5 hover:border-papier">Se connecter</button>
-            <button onClick={() => go('/creer')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-full bg-corail px-4 py-1.5 text-white hover:bg-corail-dark">Créer mon invitation</button>
+            <button onClick={() => go('/connexion')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-lg border-2 border-papier/40 px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] hover:border-papier">Se connecter</button>
+            <button onClick={() => go('/creer')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-lg bg-corail px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-white hover:bg-corail-dark">Créer mon invitation</button>
           </>
         )}
       </nav>

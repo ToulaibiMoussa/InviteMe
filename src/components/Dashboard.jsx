@@ -75,10 +75,10 @@ export default function Dashboard({ go, user, onLogout }) {
             <p className="mt-1 text-sm text-encre-soft">{user?.email}</p>
           </div>
           <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-            <button onClick={() => go('/creer')} className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-full bg-corail px-6 py-3 font-bold text-white shadow-lg transition hover:bg-corail-dark">
+            <button onClick={() => go('/creer')} className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-xl bg-corail px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold text-white shadow-lg transition hover:bg-corail-dark">
               + Nouvelle invitation
             </button>
-            <button onClick={onLogout} className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-full border-2 border-encre px-5 py-3 font-bold transition hover:bg-encre hover:text-papier">Se déconnecter</button>
+            <button onClick={onLogout} className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-xl border-2 border-encre px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold transition hover:bg-encre hover:text-papier">Se déconnecter</button>
           </div>
         </div>
 
@@ -90,7 +90,7 @@ export default function Dashboard({ go, user, onLogout }) {
             <p className="text-5xl" aria-hidden="true">✉</p>
             <h2 className="mt-4 font-display text-2xl font-bold">Aucune invitation pour le moment</h2>
             <p className="mx-auto mt-2 max-w-md text-encre-soft">Créez votre première invitation : anniversaire, mariage ou Noël. L’aperçu est gratuit.</p>
-            <button onClick={() => go('/creer')} className="mt-6 rounded-full bg-corail px-7 py-3.5 font-bold text-white hover:bg-corail-dark">Créer mon invitation</button>
+            <button onClick={() => go('/creer')} className="mt-6 rounded-xl bg-corail px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold text-white hover:bg-corail-dark">Créer mon invitation</button>
           </div>
         )}
 
@@ -144,27 +144,27 @@ export default function Dashboard({ go, user, onLogout }) {
                 <div className="flex flex-wrap gap-2 border-t border-ligne bg-papier/60 px-5 py-3.5 sm:px-6">
                   {inv.paymentStatus === 'paid' && (
                     <>
-                      <button onClick={() => copyLink(slug)} className="rounded-full bg-encre inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-4 py-2 text-sm font-bold text-papier transition hover:bg-corail">
+                      <button onClick={() => copyLink(slug)} className="rounded-lg bg-encre inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-sm font-bold text-papier transition hover:bg-corail">
                         {copied === slug ? 'Lien copié ✓' : 'Copier le lien'}
                       </button>
-                      <a href={`/i/${slug}`} target="_blank" rel="noreferrer" className="rounded-full border-2 border-encre inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-4 py-2 text-sm font-bold transition hover:bg-encre hover:text-papier">Voir la page</a>
+                      <a href={`/i/${slug}`} target="_blank" rel="noreferrer" className="rounded-lg border-2 border-encre inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-sm font-bold transition hover:bg-encre hover:text-papier">Voir la page</a>
                     </>
                   )}
-                  <button onClick={() => toggleRsvps(inv)} className="rounded-full border-2 border-or bg-creme inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-4 py-2 text-sm font-bold transition hover:bg-or">
+                  <button onClick={() => toggleRsvps(inv)} className="rounded-lg border-2 border-or bg-creme inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-sm font-bold transition hover:bg-or">
                     Invités confirmés ({inv.rsvpCount ?? 0})
                   </button>
-                  <button onClick={() => setEditId(editId === inv.id ? null : inv.id)} className="rounded-full border-2 border-ligne bg-creme inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-4 py-2 text-sm font-bold transition hover:border-encre">
+                  <button onClick={() => setEditId(editId === inv.id ? null : inv.id)} className="rounded-lg border-2 border-ligne bg-creme inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-sm font-bold transition hover:border-encre">
                     Modifier
                   </button>
                   <span className="flex-1" />
                   {confirmDeleteId === inv.id ? (
                     <span className="flex flex-wrap items-center gap-2 text-sm font-bold">
                       Supprimer définitivement ?
-                      <button onClick={() => del(inv.id)} className="rounded-full bg-red-700 inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-4 py-2 text-white">Oui, supprimer</button>
-                      <button onClick={() => setConfirmDeleteId(null)} className="rounded-full border-2 border-ligne inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-4 py-2">Non</button>
+                      <button onClick={() => del(inv.id)} className="rounded-lg bg-red-700 inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-white">Oui, supprimer</button>
+                      <button onClick={() => setConfirmDeleteId(null)} className="rounded-lg border-2 border-ligne inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)]">Non</button>
                     </span>
                   ) : (
-                    <button onClick={() => setConfirmDeleteId(inv.id)} className="rounded-full inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-4 py-2 text-sm font-bold text-red-700 transition hover:bg-red-50">Supprimer</button>
+                    <button onClick={() => setConfirmDeleteId(inv.id)} className="rounded-lg inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-sm font-bold text-red-700 transition hover:bg-red-50">Supprimer</button>
                   )}
                 </div>
 
@@ -261,7 +261,7 @@ function EditForm({ invitation, onSaved }) {
         <input id="e-wa" type="tel" className="champ" value={form.whatsapp} onChange={set('whatsapp')} />
         <p className="note-verrou"><span aria-hidden="true">ℹ</span><span>Utilisé uniquement pour le lien wa.me des confirmations de vos invités.</span></p>
       </div>
-      <button disabled={busy} className="rounded-full bg-corail px-6 py-3 font-bold text-white hover:bg-corail-dark disabled:opacity-60">
+      <button disabled={busy} className="rounded-xl bg-corail px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold text-white hover:bg-corail-dark disabled:opacity-60">
         {busy ? 'Enregistrement…' : 'Enregistrer les modifications'}
       </button>
     </form>

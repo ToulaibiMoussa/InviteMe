@@ -113,7 +113,7 @@ function CalendarButton({ data, theme }) {
   };
   return (
     <button type="button" onClick={download}
-      className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center gap-[clamp(0.325rem,0.78vw,0.5rem)] rounded-full px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold shadow-lg transition hover:brightness-110"
+      className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center gap-[clamp(0.325rem,0.78vw,0.5rem)] rounded-lg px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold shadow-lg transition hover:brightness-110"
       style={{ background: theme.palette.card, color: theme.palette.ink, border: `2px solid ${theme.palette.accent}` }}>
       📅 Ajouter au calendrier
     </button>
@@ -133,15 +133,15 @@ function ShareRow({ data, theme }) {
   return (
     <div className="flex flex-wrap items-center justify-center gap-[clamp(0.75rem,2.5vw,0.8125rem)]">
       <a href={`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`} target="_blank" rel="noreferrer"
-        className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center rounded-full bg-[#128c4a] px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold text-white shadow-lg transition hover:brightness-110">
+        className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center rounded-lg bg-[#128c4a] px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold text-white shadow-lg transition hover:brightness-110">
         💬 WhatsApp
       </a>
       <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noreferrer"
-        className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center rounded-full bg-[#1877F2] px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold text-white shadow-lg transition hover:brightness-110">
+        className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center rounded-lg bg-[#1877F2] px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold text-white shadow-lg transition hover:brightness-110">
         👍 Facebook
       </a>
       <button type="button" onClick={copy}
-        className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center rounded-full px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold text-white shadow-lg transition hover:brightness-110"
+        className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center rounded-lg px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold text-white shadow-lg transition hover:brightness-110"
         style={{ backgroundColor: theme.palette.accent }}>
         {copied ? '✅ Lien copié !' : '🔗 Copier le lien'}
       </button>
@@ -180,11 +180,11 @@ function GallerySection({ galerie, theme }) {
       </div>
       {open !== null && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-[clamp(0.65rem,1.56vw,1rem)]" onClick={() => setOpen(null)} role="dialog" aria-modal="true" aria-label="Photo agrandie">
-          <button type="button" className="absolute right-[clamp(0.65rem,1.56vw,1rem)] top-[clamp(0.65rem,1.56vw,1rem)] text-[clamp(1.2188rem,2.93vw,1.875rem)] font-bold text-white" onClick={() => setOpen(null)} aria-label="Fermer">✕</button>
-          <button type="button" className="absolute left-[clamp(0.325rem,0.78vw,0.5rem)] px-[clamp(0.75rem,2.5vw,0.8125rem)] text-[clamp(1.4625rem,3.52vw,2.25rem)] text-white sm:left-[clamp(0.65rem,1.56vw,1rem)]" aria-label="Photo précédente"
+          <button type="button" className="absolute right-[clamp(0.65rem,1.56vw,1rem)] top-[clamp(0.65rem,1.56vw,1rem)] rounded-lg bg-white/10 px-[clamp(0.75rem,2.5vw,0.8125rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-[clamp(1.2188rem,2.93vw,1.875rem)] font-bold text-white hover:bg-white/20" onClick={() => setOpen(null)} aria-label="Fermer">✕</button>
+          <button type="button" className="absolute left-[clamp(0.325rem,0.78vw,0.5rem)] rounded-lg bg-white/10 px-[clamp(0.75rem,2.5vw,0.8125rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] hover:bg-white/20 text-[clamp(1.4625rem,3.52vw,2.25rem)] text-white sm:left-[clamp(0.65rem,1.56vw,1rem)]" aria-label="Photo précédente"
             onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + galerie.length) % galerie.length); }}>‹</button>
           <img src={galerie[open]} alt="Photo agrandie" className="max-h-[85vh] max-w-[90vw] rounded-xl shadow-2xl" />
-          <button type="button" className="absolute right-[clamp(0.325rem,0.78vw,0.5rem)] px-[clamp(0.75rem,2.5vw,0.8125rem)] text-[clamp(1.4625rem,3.52vw,2.25rem)] text-white sm:right-[clamp(0.65rem,1.56vw,1rem)]" aria-label="Photo suivante"
+          <button type="button" className="absolute right-[clamp(0.325rem,0.78vw,0.5rem)] rounded-lg bg-white/10 px-[clamp(0.75rem,2.5vw,0.8125rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] hover:bg-white/20 text-[clamp(1.4625rem,3.52vw,2.25rem)] text-white sm:right-[clamp(0.65rem,1.56vw,1rem)]" aria-label="Photo suivante"
             onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % galerie.length); }}>›</button>
         </div>
       )}
@@ -286,7 +286,7 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
           )}
           {data.place && <motion.p {...(reduceMotion ? inViewStatic : inView)} className="mt-[clamp(0.2438rem,0.59vw,0.375rem)] opacity-90">📍 {data.place}</motion.p>}
           <motion.div {...(reduceMotion ? inViewStatic : inView)} className={`mt-[clamp(1.4625rem,3.52vw,2.25rem)] flex flex-wrap gap-[clamp(0.75rem,2.5vw,0.8125rem)] ${layout === 'editorial' || layout === 'decale' ? 'justify-start' : 'justify-center'}`}>
-            <a href="#inviteme-rsvp" className="inline-flex min-h-[clamp(3rem,6vw,3.25rem)] items-center rounded-full px-[clamp(1.3rem,3.12vw,2rem)] py-[clamp(0.75rem,2.5vw,0.875rem)] font-bold text-white shadow-xl transition hover:scale-105 hover:brightness-110" style={{ backgroundColor: p.accent }}>
+            <a href="#inviteme-rsvp" className="inline-flex min-h-[clamp(3rem,6vw,3.25rem)] items-center rounded-xl px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold text-white shadow-xl transition hover:scale-105 hover:brightness-110" style={{ backgroundColor: p.accent }}>
               Confirmer ma présence
             </a>
             <CalendarButton data={data} theme={theme} />
@@ -550,7 +550,7 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
               <button
                 type="submit"
                 disabled={busy}
-                className="rounded-full px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.75rem,2.5vw,0.875rem)] font-bold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60"
+                className="rounded-xl px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60"
                 style={{ backgroundColor: p.accent }}
               >
                 {busy ? 'Enregistrement…' : 'Confirmer ma présence'}
@@ -560,7 +560,7 @@ export function RsvpSection({ invitation, turnstileSiteKey, onDone }) {
                   type="button"
                   onClick={handleWhatsApp}
                   disabled={busy}
-                  className="rounded-full bg-[#128c4a] px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.75rem,2.5vw,0.875rem)] font-bold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60"
+                  className="rounded-xl bg-[#128c4a] px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60"
                 >
                   Confirmer et écrire sur WhatsApp
                 </button>
@@ -619,10 +619,10 @@ export function GuestInvitationPage({ slug, turnstileSiteKey }) {
             Le lien est peut-être expiré, ou l’invitation n’a pas encore été publiée.
             Vérifiez le lien reçu, ou demandez à l’organisateur de vous le renvoyer.
           </p>
-          <button onClick={retry} className="mt-[clamp(0.975rem,2.34vw,1.5rem)] inline-flex min-h-[clamp(3rem,7vw,3.25rem)] items-center rounded-full bg-corail px-[clamp(1.25rem,4vw,1.5rem)] py-[clamp(0.75rem,2.5vw,0.875rem)] font-bold text-white hover:bg-corail-dark">
+          <button onClick={retry} className="mt-[clamp(0.975rem,2.34vw,1.5rem)] inline-flex min-h-[clamp(3rem,7vw,3.25rem)] items-center rounded-xl bg-corail px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold text-white hover:bg-corail-dark">
             Réessayer
           </button>
-          <a href="/" className="mt-[clamp(0.75rem,2.5vw,1rem)] ml-[clamp(0.75rem,2.5vw,1rem)] inline-block rounded-full border-2 border-encre px-[clamp(1.25rem,4vw,1.5rem)] py-[clamp(0.75rem,2.5vw,0.875rem)] font-bold hover:bg-encre hover:text-papier">
+          <a href="/" className="mt-[clamp(0.75rem,2.5vw,1rem)] ml-[clamp(0.75rem,2.5vw,1rem)] inline-block rounded-xl border-2 border-encre px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold hover:bg-encre hover:text-papier">
             Créer ma propre invitation
           </a>
         </div>

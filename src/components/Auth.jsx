@@ -49,7 +49,7 @@ export function LoginPage({ go, ownerOnly = false, onLoggedIn }) {
             <input id="login-pass" type="password" className="champ" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
           </div>
           {error && <p role="alert" className="rounded-xl bg-corail px-4 py-3 text-sm font-bold text-white">{error}</p>}
-          <button disabled={busy} className="w-full rounded-full bg-corail px-6 py-3.5 font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
+          <button disabled={busy} className="w-full rounded-xl bg-corail px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
             {busy ? 'Connexion…' : ownerOnly ? 'Entrer dans l’administration' : 'Se connecter'}
           </button>
         </form>

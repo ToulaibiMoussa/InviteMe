@@ -46,7 +46,7 @@ function LegalShell({ go, kicker, title, intro, sommaire, children }) {
           </span>
           Invite<span className="-ml-1 italic text-corail">Me</span>
         </button>
-        <button onClick={() => go('/')} className="inline-flex min-h-[44px] items-center rounded-full border border-encre/30 px-4 text-sm font-bold transition hover:bg-encre hover:text-papier">
+        <button onClick={() => go('/')} className="inline-flex min-h-[44px] items-center rounded-lg border border-encre/30 px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-sm font-bold transition hover:bg-encre hover:text-papier">
           ← Accueil
         </button>
       </header>

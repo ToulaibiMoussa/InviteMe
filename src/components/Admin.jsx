@@ -94,7 +94,7 @@ export default function Admin({ onLogout }) {
             <p className="text-xs font-black uppercase tracking-[0.25em] text-corail">Super administrateur — accès propriétaire uniquement</p>
             <h1 className="mt-1 font-display text-[clamp(1.7rem,5.5vw,2.25rem)] font-black leading-tight">Pilotage InviteMe</h1>
           </div>
-          <button onClick={onLogout} className="rounded-full border-2 border-encre px-5 py-2.5 font-bold transition hover:bg-encre hover:text-papier">Se déconnecter</button>
+          <button onClick={onLogout} className="rounded-lg border-2 border-encre px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold transition hover:bg-encre hover:text-papier">Se déconnecter</button>
         </div>
 
         {msg && <p className="mt-4 rounded-xl bg-sarcelle px-4 py-3 font-bold text-white">{msg}</p>}
@@ -172,11 +172,11 @@ export default function Admin({ onLogout }) {
                       <td className="py-2.5">
                         <div className="flex flex-wrap gap-1.5">
                           {inv.suspended ? (
-                            <button onClick={() => act(inv.id, 'unsuspend')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-full border-2 border-sarcelle px-4 py-2 text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold text-sarcelle hover:bg-sarcelle hover:text-white">Réactiver</button>
+                            <button onClick={() => act(inv.id, 'unsuspend')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-lg border-2 border-sarcelle px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold text-sarcelle hover:bg-sarcelle hover:text-white">Réactiver</button>
                           ) : (
-                            <button onClick={() => act(inv.id, 'suspend')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-full border-2 border-or px-4 py-2 text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold hover:bg-or">Suspendre</button>
+                            <button onClick={() => act(inv.id, 'suspend')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-lg border-2 border-or px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold hover:bg-or">Suspendre</button>
                           )}
-                          <button onClick={() => act(inv.id, 'delete')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-full border-2 border-red-700 px-4 py-2 text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold text-red-700 hover:bg-red-700 hover:text-white">Supprimer</button>
+                          <button onClick={() => act(inv.id, 'delete')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-lg border-2 border-red-700 px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold text-red-700 hover:bg-red-700 hover:text-white">Supprimer</button>
                         </div>
                       </td>
                     </tr>
@@ -202,7 +202,7 @@ export default function Admin({ onLogout }) {
                     />
                   </div>
                 ))}
-                <button className="w-full rounded-full bg-encre px-5 py-3 font-bold text-papier transition hover:bg-corail">Enregistrer les prix</button>
+                <button className="w-full rounded-xl bg-encre px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold text-papier transition hover:bg-corail">Enregistrer les prix</button>
                 <p className="text-xs text-encre-soft">Les prix sont lus par le formulaire et par le paiement : aucun code à déployer pour les changer.</p>
               </form>
             </section>
@@ -221,7 +221,7 @@ export default function Admin({ onLogout }) {
                     <button
                       onClick={() => toggleTheme(t, !(themesEnabled[t.id] !== false))}
                       aria-pressed={themesEnabled[t.id] !== false}
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-black ${themesEnabled[t.id] !== false ? 'bg-sarcelle text-white' : 'border-2 border-ligne text-encre-soft'}`}
+                      className={`rounded-lg px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-xs font-black ${themesEnabled[t.id] !== false ? 'bg-sarcelle text-white' : 'border-2 border-ligne text-encre-soft'}`}
                     >
                       {themesEnabled[t.id] !== false ? 'Visible' : 'Masqué'}
                     </button>

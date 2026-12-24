@@ -48,7 +48,7 @@ function PhotoPicker({ label, hint, lockedNote, blob, previewUrl, onFile, disabl
             type="file" accept="image/jpeg,image/png,image/webp,image/avif"
             disabled={disabled}
             onChange={handle}
-            className="block w-full text-sm file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-or file:px-4 file:py-2 file:font-bold file:text-encre hover:file:bg-sarcelle hover:file:text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="block w-full text-sm file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-or file:px-[clamp(0.75rem,2vw,0.875rem)] file:py-[clamp(0.375rem,1.25vw,0.5rem)] file:font-bold file:text-encre hover:file:bg-sarcelle hover:file:text-white disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={label}
           />
           <p className="mt-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.4875rem,1.17vw,0.75rem)] text-encre-soft">1 Mo maximum — le site compresse l’image pour garder la page légère sur téléphone.</p>
@@ -269,15 +269,15 @@ export default function Wizard({ go, presetTheme }) {
           <div className="mt-[clamp(0.975rem,2.34vw,1.5rem)] flex flex-col gap-[clamp(0.325rem,0.78vw,0.5rem)] sm:flex-row">
             <input readOnly value={`${window.location.origin}/i/${paidSlug}`} className="champ flex-1 text-[clamp(0.5687rem,1.37vw,0.875rem)]" aria-label="Lien de votre invitation" />
             <button
-              className="rounded-xl bg-sarcelle px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold text-white hover:brightness-110"
+              className="rounded-xl bg-sarcelle px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold text-white hover:brightness-110"
               onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/i/${paidSlug}`); }}
             >
               Copier le lien
             </button>
           </div>
           <div className="mt-[clamp(0.8125rem,1.95vw,1.25rem)] flex flex-wrap justify-center gap-[clamp(0.4875rem,1.17vw,0.75rem)]">
-            <a href={`/i/${paidSlug}`} className="rounded-full border-2 border-encre px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold hover:bg-encre hover:text-papier">Voir la page invitée</a>
-            <button onClick={() => go('/app')} className="rounded-full bg-corail px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold text-white hover:bg-corail-dark">Aller au tableau de bord</button>
+            <a href={`/i/${paidSlug}`} className="rounded-xl border-2 border-encre px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold hover:bg-encre hover:text-papier">Voir la page invitée</a>
+            <button onClick={() => go('/app')} className="rounded-xl bg-corail px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold text-white hover:bg-corail-dark">Aller au tableau de bord</button>
           </div>
         </motion.section>
       </main>
@@ -330,7 +330,7 @@ export default function Wizard({ go, presetTheme }) {
                   <button
                     key={c.id} role="tab" aria-selected={categoryId === c.id}
                     onClick={() => { setCategoryId(c.id); const first = themesOfCategory(c.id)[0]; if (first) setThemeId(first.id); }}
-                    className={`rounded-full px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(0.4062rem,0.98vw,0.625rem)] font-bold transition ${categoryId === c.id ? 'bg-corail text-white shadow' : 'border-2 border-ligne bg-creme hover:border-or'}`}
+                    className={`rounded-lg px-[clamp(0.75rem,2vw,0.875rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] font-bold transition ${categoryId === c.id ? 'bg-corail text-white shadow' : 'border-2 border-ligne bg-creme hover:border-or'}`}
                   >
                     <span aria-hidden="true" className="mr-[clamp(0.2438rem,0.59vw,0.375rem)]">{c.glyph}</span>{c.name}
                   </button>
@@ -538,7 +538,7 @@ export default function Wizard({ go, presetTheme }) {
                         <p className="note-verrou"><span aria-hidden="true">ℹ</span><span>Votre mot de passe est stocké chiffré (PBKDF2), jamais en clair.</span></p>
                       </div>
                       {error && <p role="alert" className="rounded-xl bg-corail px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white">{error}</p>}
-                      <button type="submit" disabled={busy || payPolling} className="w-full rounded-full bg-corail px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
+                      <button type="submit" disabled={busy || payPolling} className="w-full rounded-xl bg-corail px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
                         {busy ? 'Ouverture du paiement sécurisé…' : `Payer ${formatFCFA(priceOf(plan, prices))} via SasPay`}
                       </button>
                     </form>
@@ -546,7 +546,7 @@ export default function Wizard({ go, presetTheme }) {
                   {me && (
                     <>
                       {error && <p role="alert" className="mt-[clamp(0.65rem,1.56vw,1rem)] rounded-xl bg-corail px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white">{error}</p>}
-                      <button onClick={pay} disabled={busy || payPolling} className="mt-[clamp(0.8125rem,1.95vw,1.25rem)] w-full rounded-full bg-corail px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
+                      <button onClick={pay} disabled={busy || payPolling} className="mt-[clamp(0.8125rem,1.95vw,1.25rem)] w-full rounded-xl bg-corail px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
                         {busy ? 'Ouverture du paiement sécurisé…' : `Payer ${formatFCFA(priceOf(plan, prices))} via SasPay`}
                       </button>
                     </>
@@ -593,10 +593,10 @@ function NavButtons({ onBack, onNext, nextLabel, busy = false, hideNext = false 
   return (
     <div className="mt-[clamp(1.3rem,3.12vw,2rem)] flex flex-wrap items-center justify-between gap-[clamp(0.4875rem,1.17vw,0.75rem)]">
       {onBack ? (
-        <button onClick={onBack} className="rounded-full border-2 border-encre px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold transition hover:bg-encre hover:text-papier">← Retour</button>
+        <button onClick={onBack} className="rounded-xl border-2 border-encre px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold transition hover:bg-encre hover:text-papier">← Retour</button>
       ) : <span />}
       {!hideNext && (
-        <button onClick={onNext} disabled={busy} className="rounded-full bg-corail px-[clamp(1.1375rem,2.73vw,1.75rem)] py-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
+        <button onClick={onNext} disabled={busy} className="rounded-xl bg-corail px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
           {busy ? 'Un instant…' : nextLabel}
         </button>
       )}
