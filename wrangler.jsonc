@@ -1,0 +1,51 @@
+{
+  // InviteMe — Worker Cloudflare (source officielle : documentation Wrangler,
+  // https://developers.cloudflare.com/workers/wrangler/configuration/ )
+  // Le même dépôt connecté à Cloudflare (Workers Builds) redéploie à chaque push.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "inviteme",
+  "main": "src/worker/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Assets statiques = build Vite (dist/). Le Worker sert l'API et les pages.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+
+  // Tâche planifiée nocturne (03:00 UTC) : suppression des invitations expirées.
+  // Source : https://developers.cloudflare.com/workers/configuration/cron-triggers/
+  // L'heure est en UTC — 03:00 UTC = 03:00 à Dakar (UTC+0), pensez à convertir si vous changez.
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "inviteme-db",
+      // ⚠️ À REMPLACER après `npx wrangler d1 create inviteme-db`
+      // (une seule fois, voir README.md « Déploiement »). Laissez le placeholder
+      // tant que la base n'existe pas encore dans votre compte Cloudflare.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Domaine personnalisé inviteme.cc (le domaine doit être dans le même compte Cloudflare).
+  // Source : https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
+  "routes": [
+    { "pattern": "inviteme.cc", "custom_domain": true },
+    { "pattern": "www.inviteme.cc", "custom_domain": true }
+  ],
+
+  "vars": {
+    // Clés publiques uniquement ici. Les secrets (clés privées) se posent avec
+    // `npx wrangler secret put ...` — jamais dans ce fichier (voir README.md).
+    "SASPAY_ENV": "live",
+    "ALLOW_MOCK_PAYMENTS": "false"
+  },
+
+  "observability": { "enabled": true }
+}
