@@ -1,7 +1,7 @@
 // Routage simple (sans bibliothèque) : l'application est un petit nombre de
 // vues, toutes servies par le même Worker. Les pages privées portent la
 // mention noindex (en-tête X-Robots-Tag côté Worker + robots.txt).
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import Landing from './components/Landing.jsx';
 import Wizard from './components/Wizard.jsx';
 import Dashboard from './components/Dashboard.jsx';
@@ -10,6 +10,9 @@ import { LoginPage } from './components/Auth.jsx';
 import { GuestInvitationPage } from './components/InvitationView.jsx';
 import { ConfidentialitePage, MentionsLegalesPage, ConditionsPage } from './components/Legal.jsx';
 import { api } from './lib/api.js';
+
+// Vitrine isolée (/demo) : chargée à la demande, hors du bundle principal.
+const ShowcasePage = lazy(() => import('./showcase/ShowcasePage.jsx'));
 import { sessionGet } from './lib/storage.js';
 
 function currentPath() {
@@ -135,6 +138,15 @@ export default function App() {
   if (path === '/confidentialite') return <ConfidentialitePage go={go} />;
   if (path === '/mentions-legales') return <MentionsLegalesPage go={go} />;
   if (path === '/conditions') return <ConditionsPage go={go} />;
+
+  // Vitrine 3D isolée (démonstration, aucune donnée envoyée)
+  if (path === '/demo') {
+    return (
+      <Suspense fallback={null}>
+        <ShowcasePage go={go} />
+      </Suspense>
+    );
+  }
 
   // Accueil public (page unique défilante)
   return <Landing go={go} loggedIn={!!user} onLogout={logout} />;
