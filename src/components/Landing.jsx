@@ -202,62 +202,66 @@ export default function Landing({ go, loggedIn }) {
       />
 
       {/* ── Hero centré (composition unique, échelle fluide) ── */}
-      <section id="accueil" className="relative overflow-hidden pt-28 sm:pt-40">
+      <section id="accueil" className="relative overflow-hidden pt-[clamp(4.55rem,10.94vw,7rem)] sm:pt-[clamp(6.5rem,15.62vw,10rem)]">
         {/* Halos chauds centrés + mot « Fête » en filigrane derrière le titre */}
         <div className="pointer-events-none absolute left-1/2 top-[-10rem] h-[26rem] w-[min(92vw,36rem)] -translate-x-1/2 rounded-full opacity-70" style={{ background: 'radial-gradient(circle, rgba(201,162,39,0.30) 0%, rgba(201,162,39,0) 65%)' }} aria-hidden="true" />
-        <div className="pointer-events-none absolute -left-24 top-72 h-80 w-80 rounded-full opacity-60" style={{ background: 'radial-gradient(circle, rgba(228,87,46,0.16) 0%, rgba(228,87,46,0) 65%)' }} aria-hidden="true" />
-        <div className="texte-contour pointer-events-none absolute inset-x-0 top-16 select-none whitespace-nowrap text-center font-display text-[clamp(6.5rem,24vw,19rem)] font-black leading-none text-transparent sm:top-24" aria-hidden="true">Fête</div>
+        <div className="pointer-events-none absolute -left-24 top-[clamp(11.7rem,28.12vw,18rem)] h-[clamp(13rem,31.25vw,20rem)] w-[clamp(13rem,31.25vw,20rem)] rounded-full opacity-60" style={{ background: 'radial-gradient(circle, rgba(228,87,46,0.16) 0%, rgba(228,87,46,0) 65%)' }} aria-hidden="true" />
+        <div className="texte-contour pointer-events-none absolute inset-x-0 top-[clamp(2.6rem,6.25vw,4rem)] select-none whitespace-nowrap text-center font-display text-[clamp(6.5rem,24vw,19rem)] font-black leading-none text-transparent sm:top-[clamp(3.9rem,9.38vw,6rem)]" aria-hidden="true">Fête</div>
 
-        <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-or/60 bg-creme/80 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-encre-soft sm:text-[11px] sm:tracking-[0.24em]">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sarcelle animate-clignote" aria-hidden="true" />
+        {/* Contenu du hero : toujours entre 70 % et 90 % du conteneur parent */}
+        <div className="relative mx-auto w-[clamp(70%,85%,90%)] px-[clamp(0.8125rem,3vw,1.5rem)] text-center">
+          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="inline-flex max-w-full items-center gap-[clamp(0.4062rem,0.98vw,0.625rem)] rounded-full border border-or/60 bg-creme/80 px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.4062rem,0.98vw,0.625rem)] font-black uppercase tracking-[0.2em] text-encre-soft sm:text-[clamp(0.4469rem,1.07vw,0.6875rem)] sm:tracking-[0.24em]">
+            <span className="h-[clamp(0.2438rem,0.59vw,0.375rem)] w-[clamp(0.2438rem,0.59vw,0.375rem)] shrink-0 rounded-full bg-sarcelle animate-clignote" aria-hidden="true" />
             <span className="whitespace-nowrap">Anniversaire · Mariage · Noël</span>
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-5 font-display text-[clamp(2.5rem,10.5vw,4.75rem)] font-black leading-[1.04] tracking-tight sm:mt-6"
+            className="mx-auto mt-[clamp(0.8125rem,1.95vw,1.25rem)] font-display text-[clamp(2.5rem,10.5vw,4.75rem)] font-black leading-[1.04] tracking-tight sm:mt-[clamp(0.975rem,2.34vw,1.5rem)]"
           >
             Une invitation qui <em className="font-light italic text-corail">s’ouvre</em> comme une fête.
           </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.18, ease: [0.22, 1, 0.36, 1] }} className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-encre-soft sm:mt-6 sm:text-lg">
+          <motion.p initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.18, ease: [0.22, 1, 0.36, 1] }} className="mx-auto mt-[clamp(0.8125rem,1.95vw,1.25rem)] max-w-[clamp(18rem,92vw,36rem)] text-[clamp(0.65rem,1.56vw,1rem)] leading-relaxed text-encre-soft sm:mt-[clamp(0.975rem,2.34vw,1.5rem)] sm:text-[clamp(0.7313rem,1.76vw,1.125rem)]">
             Choisissez un thème animé, écrivez votre message, voyez l’aperçu gratuit avec vos propres
             informations, payez une seule fois — puis partagez le lien. Vos invités confirment leur
             présence en un geste. <span className="font-bold text-encre">Sans abonnement, dès 1 000 FCFA.</span>
           </motion.p>
-          <motion.div initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.28, ease: [0.22, 1, 0.36, 1] }} className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:mt-9 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
-            <button onClick={() => goCreate()} className="group inline-flex min-h-[54px] w-full items-center justify-center rounded-full bg-encre px-8 text-base font-bold text-papier shadow-[0_16px_36px_rgba(35,32,28,0.28)] transition hover:bg-corail sm:w-auto">
-              Créer mon invitation <span className="ml-1 inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+          {/* Les deux boutons restent sur la même ligne à toutes les largeurs :
+              chaque bouton grandit de façon fluide (base clamp(10rem, 42vw, 20rem)),
+              le retour à la ligne n'a lieu qu'en dessous d'environ 300 px. */}
+          <motion.div initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.28, ease: [0.22, 1, 0.36, 1] }} className="mx-auto mt-[clamp(2rem,6vw,2.25rem)] flex flex-row flex-wrap items-stretch justify-center gap-[clamp(0.75rem,2.5vw,1rem)]">
+            <button onClick={() => goCreate()} className="group inline-flex min-h-[clamp(3rem,7vw,3.375rem)] flex-[1_1_clamp(10rem,42vw,20rem)] items-center justify-center rounded-full bg-encre px-[clamp(1.5rem,4vw,2rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold text-papier shadow-[0_16px_36px_rgba(35,32,28,0.28)] transition hover:bg-corail">
+              Créer mon invitation <span className="ml-[clamp(0.1625rem,0.39vw,0.25rem)] inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
             </button>
-            <a href="#themes" className="inline-flex min-h-[54px] w-full items-center justify-center rounded-full border border-encre/25 bg-creme/70 px-8 text-base font-bold backdrop-blur transition hover:border-encre hover:bg-encre hover:text-papier sm:w-auto">
+            <a href="#themes" className="inline-flex min-h-[clamp(3rem,7vw,3.375rem)] flex-[1_1_clamp(10rem,42vw,20rem)] items-center justify-center rounded-full border border-encre/25 bg-creme/70 px-[clamp(1.5rem,4vw,2rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold backdrop-blur transition hover:border-encre hover:bg-encre hover:text-papier">
               Découvrir les thèmes
             </a>
           </motion.div>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.7 }} className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[13px] font-semibold text-encre-soft sm:mt-7">
-            <span className="flex items-center gap-1.5"><span className="text-or" aria-hidden="true">✦</span> Aperçu gratuit, sans inscription</span>
-            <span className="flex items-center gap-1.5"><span className="text-or" aria-hidden="true">✦</span> Mobile Money ou carte via SasPay</span>
-            <span className="flex items-center gap-1.5"><span className="text-or" aria-hidden="true">✦</span> Confirmations en temps réel</span>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.7 }} className="mt-[clamp(0.975rem,2.34vw,1.5rem)] flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[clamp(0.5281rem,1.27vw,0.8125rem)] font-semibold text-encre-soft sm:mt-[clamp(1.1375rem,2.73vw,1.75rem)]">
+            <span className="flex items-center gap-[clamp(0.2438rem,0.59vw,0.375rem)]"><span className="text-or" aria-hidden="true">✦</span> Aperçu gratuit, sans inscription</span>
+            <span className="flex items-center gap-[clamp(0.2438rem,0.59vw,0.375rem)]"><span className="text-or" aria-hidden="true">✦</span> Mobile Money ou carte via SasPay</span>
+            <span className="flex items-center gap-[clamp(0.2438rem,0.59vw,0.375rem)]"><span className="text-or" aria-hidden="true">✦</span> Confirmations en temps réel</span>
           </motion.div>
         </div>
 
         {/* Carte d'invitation 3D CSS, centrée sous le texte */}
-        <div className="relative mx-auto mt-12 w-full max-w-[420px] px-4 sm:mt-16 sm:px-6">
+        <div className="relative mx-auto mt-[clamp(1.95rem,4.69vw,3rem)] w-full max-w-[420px] px-[clamp(0.65rem,1.56vw,1rem)] sm:mt-[clamp(2.6rem,6.25vw,4rem)] sm:px-[clamp(0.975rem,2.34vw,1.5rem)]">
           <HeroInvitationCard />
-          <div className="absolute -top-3.5 right-6 rotate-2 rounded-full bg-sarcelle px-3 py-1.5 text-[11px] font-black text-white shadow-lg sm:-top-4 sm:right-8 sm:px-3.5 sm:text-xs" aria-hidden="true">
+          <div className="absolute -top-3.5 right-[clamp(0.975rem,2.34vw,1.5rem)] rotate-2 rounded-full bg-sarcelle px-[clamp(0.4875rem,1.17vw,0.75rem)] py-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.4469rem,1.07vw,0.6875rem)] font-black text-white shadow-lg sm:-top-4 sm:right-[clamp(1.3rem,3.12vw,2rem)] sm:px-[clamp(0.5687rem,1.37vw,0.875rem)] sm:text-[clamp(0.4875rem,1.17vw,0.75rem)]" aria-hidden="true">
             Paiement confirmé ✓
           </div>
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.6 }} className="absolute -bottom-6 left-6 max-w-[80%] animate-flotte rounded-2xl border border-ligne bg-creme/95 px-3.5 py-2.5 shadow-xl backdrop-blur sm:left-8 sm:px-4 sm:py-3" aria-hidden="true">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-encre-soft sm:text-[11px]">Awa ouvre son invitation</p>
-            <p className="mt-0.5 font-display text-sm font-bold sm:text-[15px]">« 24 invités ont déjà confirmé »</p>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.6 }} className="absolute -bottom-6 left-[clamp(0.975rem,2.34vw,1.5rem)] max-w-[80%] animate-flotte rounded-2xl border border-ligne bg-creme/95 px-[clamp(0.5687rem,1.37vw,0.875rem)] py-[clamp(0.4062rem,0.98vw,0.625rem)] shadow-xl backdrop-blur sm:left-[clamp(1.3rem,3.12vw,2rem)] sm:px-[clamp(0.65rem,1.56vw,1rem)] sm:py-[clamp(0.4875rem,1.17vw,0.75rem)]" aria-hidden="true">
+            <p className="text-[clamp(0.4062rem,0.98vw,0.625rem)] font-black uppercase tracking-[0.16em] text-encre-soft sm:text-[clamp(0.4469rem,1.07vw,0.6875rem)]">Awa ouvre son invitation</p>
+            <p className="mt-[clamp(0.0813rem,0.2vw,0.125rem)] font-display text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold sm:text-[clamp(0.6094rem,1.46vw,0.9375rem)]">« 24 invités ont déjà confirmé »</p>
           </motion.div>
         </div>
 
         {/* Petite bannière défilante : deux copies identiques = boucle sans couture */}
-        <div className="relative mt-16 overflow-hidden border-y border-or/40 bg-encre py-3 text-papier sm:mt-24 sm:py-3.5" aria-hidden="true">
-          <div className="flex w-max animate-marquee whitespace-nowrap font-display text-[11px] font-bold uppercase tracking-[0.22em] sm:text-[13px] sm:tracking-[0.28em]">
+        <div className="relative mt-[clamp(2.6rem,6.25vw,4rem)] overflow-hidden border-y border-or/40 bg-encre py-[clamp(0.4875rem,1.17vw,0.75rem)] text-papier sm:mt-[clamp(3.9rem,9.38vw,6rem)] sm:py-[clamp(0.5687rem,1.37vw,0.875rem)]" aria-hidden="true">
+          <div className="flex w-max animate-marquee whitespace-nowrap font-display text-[clamp(0.4469rem,1.07vw,0.6875rem)] font-bold uppercase tracking-[0.22em] sm:text-[clamp(0.5281rem,1.27vw,0.8125rem)] sm:tracking-[0.28em]">
             {[0, 1].map((k) => (
               <span key={k} className="flex shrink-0 items-center">
                 {MARQUEE_ITEMS.map((t) => (
-                  <span key={t} className="flex items-center">{t}<span className="mx-6 text-or sm:mx-8">✦</span></span>
+                  <span key={t} className="flex items-center">{t}<span className="mx-[clamp(0.975rem,2.34vw,1.5rem)] text-or sm:mx-[clamp(1.3rem,3.12vw,2rem)]">✦</span></span>
                 ))}
               </span>
             ))}
@@ -345,66 +349,71 @@ export default function Landing({ go, loggedIn }) {
       </section>
 
       {/* ── Tarifs : épuré, une seule carte mise en avant ── */}
-      <section id="tarifs" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:scroll-mt-24 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      {/* Conteneur tarifs resserré : 88 vw borné à 64 rem (80 % d'un écran
+          1280 px) — les cartes sont donc plus étroites que sur max-w-6xl. */}
+      <section id="tarifs" className="mx-auto w-[clamp(70%,88vw,64rem)] scroll-mt-[clamp(5rem,10vw,6rem)] px-[clamp(1rem,4vw,2rem)] py-[clamp(4rem,10vw,6rem)]">
         <SectionLabel index="03" title="Tarifs" />
         <Reveal delay={0.05}>
-          <div className="mt-5 text-center sm:mt-6">
-            <h2 className="mx-auto max-w-2xl font-display text-[clamp(2rem,7.5vw,3.4rem)] font-black leading-[1.08]">
+          <div className="mt-[clamp(0.8125rem,1.95vw,1.25rem)] text-center sm:mt-[clamp(0.975rem,2.34vw,1.5rem)]">
+            <h2 className="mx-auto max-w-[clamp(18rem,92vw,42rem)] font-display text-[clamp(2rem,7.5vw,3.4rem)] font-black leading-[1.08]">
               Un paiement par invitation, <em className="font-light italic text-corail">pas d’abonnement</em>.
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-encre-soft">
+            <p className="mx-auto mt-[clamp(0.65rem,1.56vw,1rem)] max-w-[clamp(18rem,92vw,36rem)] text-[clamp(0.6094rem,1.46vw,0.9375rem)] leading-relaxed text-encre-soft">
               Votre invitation reste en ligne jusqu’à la fin de la fête, encore 7 jours, puis tout est
               supprimé automatiquement. Aucun frais caché, aucune reconduction.
             </p>
           </div>
         </Reveal>
 
-        {/* gap-8 sur mobile : la pastille « Le plus choisi » ne touche jamais la carte précédente */}
-        <div className="-mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 pt-5 sans-scrollbar sm:mx-0 sm:mt-16 sm:px-0 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:pb-0 lg:pt-0">
+        {/* gap-[clamp(1.3rem,3.12vw,2rem)] sur mobile : la pastille « Le plus choisi » ne touche jamais la carte précédente */}
+        {/* items-stretch (carrousel mobile ET grille lg) : toutes les cartes
+            ont exactement la même hauteur, quel que soit le contenu. Le
+            bouton, en mt-auto, reste collé au bas de chaque carte. */}
+        <div className="-mx-[clamp(1rem,4vw,2rem)] mt-[clamp(3rem,8vw,4rem)] flex items-stretch snap-x snap-mandatory gap-[clamp(1.25rem,3vw,1.25rem)] overflow-x-auto px-[clamp(1rem,4vw,2rem)] pb-[clamp(1rem,3vw,1.25rem)] pt-[clamp(1.25rem,3vw,1.25rem)] sans-scrollbar sm:mx-0 sm:mt-[clamp(3.5rem,8vw,4rem)] sm:px-0 lg:grid lg:grid-cols-3 lg:items-stretch lg:gap-[clamp(1.25rem,3vw,1.25rem)] lg:overflow-visible lg:pb-0 lg:pt-0">
           {PLANS.map((plan, i) => (
-            <Reveal key={plan.id} delay={i * 0.12} className="h-full w-[86%] shrink-0 snap-center sm:w-[70%] lg:w-auto">
+            <Reveal key={plan.id} delay={i * 0.12} className="flex h-full w-[78%] shrink-0 snap-center self-stretch sm:w-[60%] lg:w-auto">
               {plan.highlight ? (
                 <article className="relative h-full rounded-[24px] bg-gradient-to-b from-or via-[#e8cf8a] to-or p-[1.5px] shadow-[0_36px_70px_rgba(35,32,28,0.30)] sm:rounded-[28px] lg:-translate-y-4">
-                  <div className="flex h-full flex-col rounded-[23px] bg-encre p-6 text-papier sm:rounded-[27px] sm:p-8">
-                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-corail px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.18em] text-white shadow-lg">Le plus choisi</span>
-                    <h3 className="font-display text-xl font-bold sm:text-[1.4rem]">{plan.name}</h3>
-                    <p className="mt-1 font-display italic text-papier/60">{plan.tagline}</p>
-                    <p className="mt-6 flex flex-wrap items-baseline gap-x-2 sm:mt-7">
+                  <div className="flex h-full flex-col rounded-[23px] bg-encre p-[clamp(0.975rem,2.34vw,1.5rem)] text-papier sm:rounded-[27px] sm:p-[clamp(1.3rem,3.12vw,2rem)]">
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-corail px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.4469rem,1.07vw,0.6875rem)] font-black uppercase tracking-[0.18em] text-white shadow-lg">Le plus choisi</span>
+                    <h3 className="font-display text-[clamp(0.8125rem,1.95vw,1.25rem)] font-bold sm:text-[1.4rem]">{plan.name}</h3>
+                    <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] font-display italic text-papier/60">{plan.tagline}</p>
+                    <p className="mt-[clamp(0.975rem,2.34vw,1.5rem)] flex flex-wrap items-baseline gap-x-2 sm:mt-[clamp(1.1375rem,2.73vw,1.75rem)]">
                       <span className="font-display text-[clamp(2.3rem,9vw,3rem)] font-black leading-none tracking-tight">{formatFCFA(priceOf(plan, prices))}</span>
-                      <span className="text-sm font-bold text-or">/ invitation</span>
+                      <span className="text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-or">/ invitation</span>
                     </p>
-                    <div className="my-6 h-px bg-gradient-to-r from-transparent via-or/70 to-transparent sm:my-7" aria-hidden="true" />
-                    <ul className="flex-1 space-y-3 text-[15px]">
+                    <div className="my-[clamp(0.975rem,2.34vw,1.5rem)] h-px bg-gradient-to-r from-transparent via-or/70 to-transparent sm:my-[clamp(1.1375rem,2.73vw,1.75rem)]" aria-hidden="true" />
+                    <ul className="flex-1 space-y-[clamp(0.75rem,2.5vw,0.875rem)] pb-[clamp(1.25rem,3.5vw,1.75rem)] text-[clamp(0.875rem,2.75vw,0.9375rem)]">
                       {plan.included.map((f) => (
-                        <li key={f} className="flex gap-3"><span className="grid h-5 w-5 shrink-0 translate-y-0.5 place-items-center rounded-full bg-or text-[11px] font-black text-encre" aria-hidden="true">✓</span><span>{f}</span></li>
+                        <li key={f} className="flex gap-[clamp(0.75rem,2.5vw,0.875rem)]"><span className="grid h-[clamp(1.125rem,3.5vw,1.25rem)] w-[clamp(1.125rem,3.5vw,1.25rem)] shrink-0 translate-y-[clamp(0.125rem,0.5vw,0.25rem)] place-items-center rounded-full bg-or text-[clamp(0.625rem,2vw,0.6875rem)] font-black text-encre" aria-hidden="true">✓</span><span>{f}</span></li>
                       ))}
                       {plan.excluded.map((f) => (
-                        <li key={f} className="flex gap-3 text-papier/45"><span className="translate-y-0.5 px-1" aria-hidden="true">—</span><span>{f}</span></li>
+                        <li key={f} className="flex gap-[clamp(0.75rem,2.5vw,0.875rem)] text-papier/45"><span className="translate-y-[clamp(0.125rem,0.5vw,0.25rem)] px-[clamp(0.25rem,1vw,0.25rem)]" aria-hidden="true">—</span><span>{f}</span></li>
                       ))}
                     </ul>
-                    <button onClick={() => goCreate()} className="mt-8 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-papier px-6 font-bold text-encre transition hover:bg-or hover:text-encre">
+                    <button onClick={() => goCreate()} className="mt-auto inline-flex min-h-[clamp(3rem,7vw,3.25rem)] w-full items-center justify-center rounded-full bg-papier px-[clamp(1.25rem,4vw,1.5rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold text-encre transition hover:bg-or hover:text-encre">
                       Choisir {plan.name} →
                     </button>
                   </div>
                 </article>
               ) : (
-                <article className="flex h-full flex-col rounded-[24px] border border-encre/12 bg-creme p-6 transition hover:border-or/60 hover:shadow-[0_24px_50px_rgba(35,32,28,0.10)] sm:rounded-[28px] sm:p-8">
-                  <h3 className="font-display text-xl font-bold sm:text-[1.4rem]">{plan.name}</h3>
-                  <p className="mt-1 font-display italic text-encre-soft">{plan.tagline}</p>
-                  <p className="mt-6 flex flex-wrap items-baseline gap-x-2 sm:mt-7">
+                <article className="flex h-full flex-col rounded-[24px] border border-encre/12 bg-creme p-[clamp(0.975rem,2.34vw,1.5rem)] transition hover:border-or/60 hover:shadow-[0_24px_50px_rgba(35,32,28,0.10)] sm:rounded-[28px] sm:p-[clamp(1.3rem,3.12vw,2rem)]">
+                  <h3 className="font-display text-[clamp(0.8125rem,1.95vw,1.25rem)] font-bold sm:text-[1.4rem]">{plan.name}</h3>
+                  <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] font-display italic text-encre-soft">{plan.tagline}</p>
+                  <p className="mt-[clamp(0.975rem,2.34vw,1.5rem)] flex flex-wrap items-baseline gap-x-2 sm:mt-[clamp(1.1375rem,2.73vw,1.75rem)]">
                     <span className="font-display text-[clamp(2.3rem,9vw,3rem)] font-black leading-none tracking-tight text-encre">{formatFCFA(priceOf(plan, prices))}</span>
-                    <span className="text-sm font-bold text-encre-soft">/ invitation</span>
+                    <span className="text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-encre-soft">/ invitation</span>
                   </p>
-                  <div className="my-6 h-px bg-encre/10 sm:my-7" aria-hidden="true" />
-                  <ul className="flex-1 space-y-3 text-[15px] text-encre/85">
+                  <div className="my-[clamp(0.975rem,2.34vw,1.5rem)] h-px bg-encre/10 sm:my-[clamp(1.1375rem,2.73vw,1.75rem)]" aria-hidden="true" />
+                  <ul className="flex-1 space-y-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.6094rem,1.46vw,0.9375rem)] text-encre/85">
                     {plan.included.map((f) => (
-                      <li key={f} className="flex gap-3"><span className="grid h-5 w-5 shrink-0 translate-y-0.5 place-items-center rounded-full bg-sarcelle/15 text-[11px] font-black text-sarcelle" aria-hidden="true">✓</span><span>{f}</span></li>
+                      <li key={f} className="flex gap-[clamp(0.4875rem,1.17vw,0.75rem)]"><span className="grid h-[clamp(0.8125rem,1.95vw,1.25rem)] w-[clamp(0.8125rem,1.95vw,1.25rem)] shrink-0 translate-y-0.5 place-items-center rounded-full bg-sarcelle/15 text-[clamp(0.4469rem,1.07vw,0.6875rem)] font-black text-sarcelle" aria-hidden="true">✓</span><span>{f}</span></li>
                     ))}
                     {plan.excluded.map((f) => (
-                      <li key={f} className="flex gap-3 text-encre-soft/70"><span className="translate-y-0.5 px-1" aria-hidden="true">—</span><span>{f}</span></li>
+                      <li key={f} className="flex gap-[clamp(0.4875rem,1.17vw,0.75rem)] text-encre-soft/70"><span className="translate-y-0.5 px-[clamp(0.1625rem,0.39vw,0.25rem)]" aria-hidden="true">—</span><span>{f}</span></li>
                     ))}
                   </ul>
-                  <button onClick={() => goCreate()} className="mt-8 inline-flex min-h-[52px] w-full items-center justify-center rounded-full border border-encre/70 px-6 font-bold transition hover:bg-encre hover:text-papier">
+                  <button onClick={() => goCreate()} className="mt-[clamp(1.3rem,3.12vw,2rem)] inline-flex min-h-[clamp(3rem,7vw,3.25rem)] w-full items-center justify-center rounded-full border border-encre/70 px-[clamp(0.975rem,2.34vw,1.5rem)] font-bold transition hover:bg-encre hover:text-papier">
                     Choisir {plan.name}
                   </button>
                 </article>
@@ -413,8 +422,8 @@ export default function Landing({ go, loggedIn }) {
           ))}
         </div>
 
-        <Reveal className="mt-10">
-          <div className="flex flex-col items-center gap-2 text-center text-sm leading-relaxed text-encre-soft sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-8">
+        <Reveal className="mt-[clamp(1.625rem,3.91vw,2.5rem)]">
+          <div className="flex flex-col items-center gap-[clamp(0.325rem,0.78vw,0.5rem)] text-center text-[clamp(0.5687rem,1.37vw,0.875rem)] leading-relaxed text-encre-soft sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-8">
             <span>Paiement par <strong className="text-encre">Mobile Money</strong> ou <strong className="text-encre">carte bancaire</strong>, via SasPay</span>
             <span aria-hidden="true" className="hidden text-or sm:inline">✦</span>
             <span>La musique arrive bientôt dans le tarif Complet — nous réglons les droits d’auteur.</span>
@@ -442,45 +451,97 @@ export default function Landing({ go, loggedIn }) {
         </Reveal>
       </section>
 
-      {/* ── Pied de page ── */}
-      <footer id="confidentialite" className="relative scroll-mt-20 overflow-hidden border-t border-or/30 bg-encre text-papier sm:scroll-mt-24">
-        <div className="texte-contour-inverse pointer-events-none absolute inset-x-0 -bottom-4 select-none whitespace-nowrap text-center font-display text-[clamp(4rem,16vw,13rem)] font-black leading-none text-transparent sm:-bottom-8" aria-hidden="true">InviteMe</div>
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:px-8">
-          <div className="text-center lg:text-left">
-            <p className="font-display text-3xl font-black">Invite<span className="italic text-corail">Me</span></p>
-            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-papier/65 lg:mx-0">
-              Des invitations en ligne pour anniversaires, mariages et Noël, payées par invitation.
-              Lancé au Sénégal, ouvert au monde entier.
-            </p>
-            <nav className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2.5 text-[13px] font-bold uppercase tracking-[0.12em] lg:justify-start" aria-label="Pied de page">
-              <a href="#accueil" className="text-papier/70 transition hover:text-or">Accueil</a>
-              <a href="#comment-ca-marche" className="text-papier/70 transition hover:text-or">Comment ça marche</a>
-              <a href="#themes" className="text-papier/70 transition hover:text-or">Thèmes</a>
-              <a href="#tarifs" className="text-papier/70 transition hover:text-or">Tarifs</a>
-              <button onClick={() => go('/connexion')} className="text-papier/70 transition hover:text-or">Se connecter</button>
+      {/* ── Pied de page (style Upwork) : fond clair, grille de colonnes
+          de liens, réseaux sociaux, puis barre inférieure de copyright. ── */}
+      <footer id="confidentialite" className="relative scroll-mt-[clamp(5rem,10vw,6rem)] border-t border-ligne bg-creme text-encre">
+        <div className="mx-auto w-[clamp(70%,92vw,72rem)] px-[clamp(1rem,4vw,2rem)] py-[clamp(3rem,8vw,4.5rem)]">
+          <div className="grid gap-[clamp(2.5rem,6vw,4rem)] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.15fr]">
+            {/* Colonne marque */}
+            <div>
+              <p className="font-display text-[clamp(1.5rem,4vw,1.75rem)] font-black leading-none">
+                Invite<span className="italic text-corail">Me</span>
+              </p>
+              <p className="mt-[clamp(1rem,3vw,1.25rem)] max-w-[clamp(16rem,80vw,22rem)] text-[clamp(0.875rem,2.75vw,0.9375rem)] leading-relaxed text-encre-soft">
+                Des invitations en ligne pour anniversaires, mariages et Noël,
+                payées par invitation. Lancé au Sénégal, ouvert au monde entier.
+              </p>
+              <div className="mt-[clamp(1.25rem,4vw,1.75rem)] flex items-center gap-[clamp(0.625rem,2vw,0.75rem)]">
+                {[
+                  { label: 'InviteMe sur X', href: 'https://x.com/', glyph: '𝕏' },
+                  { label: 'InviteMe sur Facebook', href: 'https://www.facebook.com/', glyph: 'f' },
+                  { label: 'InviteMe sur LinkedIn', href: 'https://www.linkedin.com/', glyph: 'in' },
+                  { label: 'InviteMe sur Instagram', href: 'https://www.instagram.com/', glyph: '◎' },
+                ].map((s) => (
+                  <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}
+                    className="inline-grid h-[clamp(2.25rem,5vw,2.5rem)] w-[clamp(2.25rem,5vw,2.5rem)] place-items-center rounded-full border border-encre/20 bg-white text-[clamp(0.875rem,2.5vw,1rem)] font-black text-encre transition hover:border-encre hover:bg-encre hover:text-papier">
+                    {s.glyph}
+                  </a>
+                ))}
+              </div>
+              {demoMode && (
+                <p className="mt-[clamp(1rem,3vw,1.25rem)] inline-block rounded-full bg-or px-[clamp(0.75rem,2.5vw,0.75rem)] py-[clamp(0.375rem,1.5vw,0.5rem)] text-[clamp(0.6875rem,2.25vw,0.75rem)] font-black text-encre">
+                  Aperçu démo — données locales
+                </p>
+              )}
+            </div>
+
+            {/* Colonnes de liens */}
+            <nav aria-label="Explorer">
+              <h3 className="font-display text-[clamp(1rem,3vw,1.125rem)] font-bold">Explorer</h3>
+              <ul className="mt-[clamp(1rem,3vw,1.25rem)] space-y-[clamp(0.625rem,2vw,0.75rem)]">
+                {[
+                  ['#accueil', 'Accueil'],
+                  ['#comment-ca-marche', 'Comment ça marche'],
+                  ['#themes', 'Thèmes'],
+                  ['#tarifs', 'Tarifs'],
+                ].map(([href, label]) => (
+                  <li key={href}>
+                    <a href={href} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] text-encre-soft transition hover:text-corail">{label}</a>
+                  </li>
+                ))}
+              </ul>
             </nav>
-            {demoMode && <p className="mt-5 inline-block rounded-full bg-or px-3 py-1 text-xs font-black text-encre">Aperçu démo — données locales</p>}
-          </div>
-          <div className="text-center lg:text-left">
-            <h3 className="font-display text-xl font-bold">Vos données, en toute clarté</h3>
-            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-papier/65 lg:mx-0">
-              InviteMe ne collecte que ce qui sert à votre invitation. Nous ne vendons jamais vos données,
-              et nous ne demandons jamais le numéro de téléphone des invités. Après la fête (+ 7 jours maximum),
-              tout est supprimé automatiquement.
-            </p>
-            <nav className="mt-6 flex flex-col items-center gap-2.5 lg:items-start" aria-label="Pages légales">
-              <button onClick={() => go('/confidentialite')} className="text-sm font-bold text-or underline decoration-or/40 underline-offset-4 transition hover:text-papier">Politique de confidentialité</button>
-              <button onClick={() => go('/mentions-legales')} className="text-sm font-bold text-or underline decoration-or/40 underline-offset-4 transition hover:text-papier">Mentions légales</button>
-              <button onClick={() => go('/conditions')} className="text-sm font-bold text-or underline decoration-or/40 underline-offset-4 transition hover:text-papier">Conditions d’utilisation</button>
+            <nav aria-label="Compte">
+              <h3 className="font-display text-[clamp(1rem,3vw,1.125rem)] font-bold">Compte</h3>
+              <ul className="mt-[clamp(1rem,3vw,1.25rem)] space-y-[clamp(0.625rem,2vw,0.75rem)]">
+                <li><button onClick={() => goCreate()} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] text-encre-soft transition hover:text-corail">Créer mon invitation</button></li>
+                <li><button onClick={() => go('/connexion')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] text-encre-soft transition hover:text-corail">Se connecter</button></li>
+                <li><button onClick={() => go('/app')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] text-encre-soft transition hover:text-corail">Mon espace</button></li>
+              </ul>
             </nav>
-            <p className="mx-auto mt-5 max-w-md text-xs leading-relaxed text-papier/45 lg:mx-0">
-              Textes complets en langage simple, conformes à la loi sénégalaise n° 2008-12 sur les données
-              personnelles. Vérification juridique complète en cours avant le lancement public.
-            </p>
+            <div>
+              <h3 className="font-display text-[clamp(1rem,3vw,1.125rem)] font-bold">Vos données, en toute clarté</h3>
+              <p className="mt-[clamp(1rem,3vw,1.25rem)] max-w-[clamp(16rem,80vw,22rem)] text-[clamp(0.875rem,2.75vw,0.9375rem)] leading-relaxed text-encre-soft">
+                InviteMe ne collecte que ce qui sert à votre invitation. Nous ne vendons
+                jamais vos données, et nous ne demandons jamais le numéro de téléphone
+                des invités. Après la fête (+ 7 jours maximum), tout est supprimé
+                automatiquement.
+              </p>
+              <nav className="mt-[clamp(1.25rem,4vw,1.75rem)] flex flex-col items-start gap-[clamp(0.625rem,2vw,0.75rem)]" aria-label="Pages légales">
+                <button onClick={() => go('/confidentialite')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold text-or underline decoration-or/40 underline-offset-4 transition hover:text-corail">Politique de confidentialité</button>
+                <button onClick={() => go('/mentions-legales')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold text-or underline decoration-or/40 underline-offset-4 transition hover:text-corail">Mentions légales</button>
+                <button onClick={() => go('/conditions')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold text-or underline decoration-or/40 underline-offset-4 transition hover:text-corail">Conditions d’utilisation</button>
+              </nav>
+              <p className="mt-[clamp(1.25rem,4vw,1.75rem)] max-w-[clamp(16rem,80vw,22rem)] text-[clamp(0.75rem,2.5vw,0.8125rem)] leading-relaxed text-encre-soft/80">
+                Textes complets en langage simple, conformes à la loi sénégalaise
+                n° 2008-12 sur les données personnelles. Vérification juridique
+                complète en cours avant le lancement public.
+              </p>
+            </div>
           </div>
         </div>
-        <div className="relative border-t border-white/10 px-4 py-5 text-center text-xs leading-relaxed text-papier/45">
-          © {new Date().getFullYear()} InviteMe — inviteme.cc · Paiement sécurisé par SasPay
+        {/* Barre inférieure façon Upwork : copyright à gauche, liens légaux à droite */}
+        <div className="border-t border-encre/10">
+          <div className="mx-auto flex w-[clamp(70%,92vw,72rem)] flex-col items-center gap-[clamp(0.5rem,2vw,0.75rem)] px-[clamp(1rem,4vw,2rem)] py-[clamp(1rem,3vw,1.25rem)] text-center sm:flex-row sm:justify-between sm:text-left">
+            <p className="text-[clamp(0.75rem,2.5vw,0.8125rem)] leading-relaxed text-encre-soft">
+              © {new Date().getFullYear()} InviteMe — inviteme.cc · Paiement sécurisé par SasPay
+            </p>
+            <nav className="flex flex-wrap items-center justify-center gap-x-[clamp(1rem,3vw,1.5rem)] gap-y-1 text-[clamp(0.75rem,2.5vw,0.8125rem)]" aria-label="Liens légaux du pied de page">
+              <button onClick={() => go('/confidentialite')} className="text-encre-soft transition hover:text-corail">Confidentialité</button>
+              <button onClick={() => go('/mentions-legales')} className="text-encre-soft transition hover:text-corail">Mentions légales</button>
+              <button onClick={() => go('/conditions')} className="text-encre-soft transition hover:text-corail">Conditions</button>
+            </nav>
+          </div>
         </div>
       </footer>
 
