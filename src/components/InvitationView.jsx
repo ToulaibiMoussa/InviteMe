@@ -53,6 +53,53 @@ function countdownTarget(dateStr, timeStr) {
 const pad2 = (n) => String(n).padStart(2, '0');
 const icsStamp = (d) => `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}T${pad2(d.getHours())}${pad2(d.getMinutes())}00`;
 
+// ── Système de mise en page des thèmes ─────────────────────────────────────
+// Chaque thème déclare un `layout` (festif / editorial / centre / decale) :
+// il pilote non seulement l'alignement du héros mais aussi la présentation
+// des sections (bandes de fond, cartes, message). Ajouter un layout = une
+// entrée ici + la gestion dans les sections concernées.
+const LAYOUTS = {
+  festif:    { align: 'text-center',       band: 'soft',  cards: 'playful'  },
+  editorial: { align: 'text-left',         band: 'none',  cards: 'flat'     },
+  centre:    { align: 'text-center',       band: 'soft',  cards: 'framed'   },
+  decale:    { align: 'text-left',         band: 'soft',  cards: 'offset'   },
+};
+const layoutOf = (theme) => LAYOUTS[theme.layout] || LAYOUTS.centre;
+
+// Ajoute une opacité hexadécimale (ex. 'cc' = 80 %) à une couleur #rrggbb.
+const withAlpha = (hex, alpha) => (/^#[0-9a-fA-F]{6}$/.test(hex || '') ? hex + alpha : hex);
+// Bande de fond douce d'une section : teinte `soft` du thème, assombrie à 80 %.
+const bandBg = (p) => withAlpha(p.soft, 'cc');
+
+// Coquille commune des sections : fond (plein ou bande), couleur, police,
+// paddings fluides et largeur max. Les sections suivantes s'empilent sur
+// elle — c'est le point d'extension : une nouvelle section = un composant
+// rendu dans InvitationHero, sans toucher aux autres.
+function SectionShell({ theme, band = false, maxW = '56rem', id, className = '', children }) {
+  const p = theme.palette;
+  return (
+    <section
+      id={id}
+      className={`px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(2.275rem,5.47vw,3.5rem)] sm:py-[clamp(2.6rem,6.25vw,4rem)] ${className}`}
+      style={{ backgroundColor: band ? bandBg(p) : p.bg, color: p.ink, fontFamily: theme.fonts.body }}
+    >
+      <div className={`mx-auto max-w-[clamp(18rem,92vw,${maxW})]`}>{children}</div>
+    </section>
+  );
+}
+
+// Canaux de partage, data-driven : ajouter un canal (SMS, Telegram, e-mail,
+// réseau social…) = une entrée ici, aucune modification de ShareRow.
+// `href` reçoit { url, text } et retourne l'URL à ouvrir ; `action: 'copy'`
+// signale le bouton « copier le lien » géré en local.
+const SHARE_CHANNELS = [
+  { id: 'whatsapp', label: 'WhatsApp', icon: '💬', color: '#128c4a', href: ({ url, text }) => `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}` },
+  { id: 'facebook', label: 'Facebook', icon: '👍', color: '#1877F2', href: ({ url, text }) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
+  { id: 'telegram', label: 'Telegram', icon: '✈️', color: '#229ED9', href: ({ url, text }) => `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}` },
+  { id: 'sms', label: 'SMS', icon: '📱', color: null, href: ({ url, text }) => `sms:?&body=${encodeURIComponent(text + ' ' + url)}` },
+  { id: 'copy', label: 'Copier le lien', icon: '🔗', color: null, action: 'copy' },
+];
+
 // ── Compte à rebours ─────────────────────────────────────────────────────────
 function Countdown({ target, theme }) {
   const [now, setNow] = useState(() => new Date());
@@ -62,21 +109,29 @@ function Countdown({ target, theme }) {
   }, []);
   const diff = target.getTime() - now.getTime();
   if (diff <= 0) return null;
+  const days = Math.floor(diff / 86400000);
+  const heading = days === 0 ? "C'est aujourd'hui !" : days === 1 ? "C'est demain !" : 'avant le grand jour';
   const units = [
-    { v: Math.floor(diff / 86400000), l: 'Jours' },
+    { v: days, l: 'Jours' },
     { v: Math.floor((diff % 86400000) / 3600000), l: 'Heures' },
     { v: Math.floor((diff % 3600000) / 60000), l: 'Minutes' },
     { v: Math.floor((diff % 60000) / 1000), l: 'Secondes' },
   ];
   const p = theme.palette;
+  const layout = layoutOf(theme);
+  const cellStyle = layout.cards === 'flat'
+    ? { borderTop: `2px solid ${p.accent}` }
+    : layout.cards === 'framed'
+      ? { background: p.card, border: `1px solid ${p.accent}44`, boxShadow: `0 0 0 4px ${withAlpha(p.accent, '14')}` }
+      : { background: p.card, border: `1px solid ${p.accent}44` };
   return (
-    <section className="px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(2.275rem,5.47vw,3.5rem)] sm:py-[clamp(2.6rem,6.25vw,4rem)]" style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}>
-      <div className="mx-auto max-w-[clamp(18rem,92vw,48rem)] text-center">
+    <SectionShell theme={theme} maxW="48rem">
+      <div className={`${layout.align === 'text-left' ? 'text-left' : 'text-center'}`}>
         <p className="text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Plus que</p>
-        <h2 className="mt-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(1.6rem,6vw,2.3rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>avant le grand jour</h2>
+        <h2 className="mt-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(1.6rem,6vw,2.3rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>{heading}</h2>
         <div className="mt-[clamp(1.3rem,3.12vw,2rem)] grid grid-cols-4 gap-[clamp(0.4062rem,0.98vw,0.625rem)] sm:gap-[clamp(0.65rem,1.56vw,1rem)]">
           {units.map((u) => (
-            <div key={u.l} className="rounded-2xl px-[clamp(0.1625rem,0.39vw,0.25rem)] py-[clamp(0.65rem,1.56vw,1rem)] shadow-md sm:py-[clamp(0.975rem,2.34vw,1.5rem)]" style={{ background: p.card, border: `1px solid ${p.accent}44` }}>
+            <div key={u.l} className={`rounded-2xl px-[clamp(0.1625rem,0.39vw,0.25rem)] py-[clamp(0.65rem,1.56vw,1rem)] shadow-md sm:py-[clamp(0.975rem,2.34vw,1.5rem)] ${layout.cards === 'flat' ? 'shadow-none' : ''}`} style={cellStyle}>
               <div className="text-[clamp(0.975rem,2.34vw,1.5rem)] font-bold tabular-nums sm:text-[clamp(1.4625rem,3.52vw,2.25rem)]" style={{ fontFamily: theme.fonts.display, color: p.accent }}>
                 {pad2(u.v)}
               </div>
@@ -85,7 +140,24 @@ function Countdown({ target, theme }) {
           ))}
         </div>
       </div>
-    </section>
+    </SectionShell>
+  );
+}
+
+// ── Événement déjà passé : la page ne devient pas vide ──────────────────────
+function PastEventBanner({ data, theme }) {
+  const p = theme.palette;
+  return (
+    <SectionShell theme={theme} band maxW="42rem">
+      <div className="text-center">
+        <p className="text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>C'était</p>
+        <h2 className="mt-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(1.6rem,6vw,2.3rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>
+          {data.eventTitle || data.honoreeName}
+        </h2>
+        {data.eventDate && <p className="mt-[clamp(0.325rem,0.78vw,0.5rem)] font-bold capitalize" style={{ fontFamily: theme.fonts.display }}>{formatDateFR(data.eventDate, data.eventTime)}</p>}
+        <p className="mt-[clamp(0.8125rem,1.95vw,1.25rem)] opacity-90">Merci d'avoir fait partie de cette belle journée. Si vous n'avez pas encore confirmé, vous pouvez encore le faire ci-dessous.</p>
+      </div>
+    </SectionShell>
   );
 }
 
@@ -120,7 +192,7 @@ function CalendarButton({ data, theme }) {
   );
 }
 
-// ── Partage (lien + WhatsApp + Facebook) ──────────────────────────────────────
+// ── Partage : canaux data-driven (SHARE_CHANNELS) ───────────────────────────
 function ShareRow({ data, theme }) {
   const [copied, setCopied] = useState(false);
   const url = typeof window !== 'undefined' ? window.location.href : '';
@@ -130,21 +202,25 @@ function ShareRow({ data, theme }) {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+  const btn = 'inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center rounded-lg px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold text-white shadow-lg transition hover:brightness-110';
   return (
     <div className="flex flex-wrap items-center justify-center gap-[clamp(0.75rem,2.5vw,0.8125rem)]">
-      <a href={`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`} target="_blank" rel="noreferrer"
-        className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center rounded-lg bg-[#128c4a] px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold text-white shadow-lg transition hover:brightness-110">
-        💬 WhatsApp
-      </a>
-      <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noreferrer"
-        className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center rounded-lg bg-[#1877F2] px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold text-white shadow-lg transition hover:brightness-110">
-        👍 Facebook
-      </a>
-      <button type="button" onClick={copy}
-        className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center rounded-lg px-[clamp(0.875rem,2.5vw,1.125rem)] py-[clamp(0.5rem,1.75vw,0.625rem)] font-bold text-white shadow-lg transition hover:brightness-110"
-        style={{ backgroundColor: theme.palette.accent }}>
-        {copied ? '✅ Lien copié !' : '🔗 Copier le lien'}
-      </button>
+      {SHARE_CHANNELS.map((ch) => {
+        if (ch.action === 'copy') {
+          return (
+            <button key={ch.id} type="button" onClick={copy} className={btn}
+              style={{ backgroundColor: theme.palette.accent }}>
+              {copied ? '✅ Lien copié !' : `${ch.icon} ${ch.label}`}
+            </button>
+          );
+        }
+        return (
+          <a key={ch.id} href={ch.href({ url, text })} target="_blank" rel="noreferrer"
+            className={btn} style={ch.color ? { backgroundColor: ch.color } : { backgroundColor: theme.palette.accent }}>
+            {ch.icon} {ch.label}
+          </a>
+        );
+      })}
     </div>
   );
 }
@@ -165,8 +241,7 @@ function GallerySection({ galerie, theme }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, galerie.length]);
   return (
-    <section className="px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(2.275rem,5.47vw,3.5rem)] sm:py-[clamp(2.6rem,6.25vw,4rem)]" style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}>
-      <div className="mx-auto max-w-[clamp(18rem,92vw,56rem)]">
+    <SectionShell theme={theme} maxW="56rem">
         <p className="text-center text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Souvenirs</p>
         <h2 className="mt-[clamp(0.325rem,0.78vw,0.5rem)] text-center text-[clamp(1.6rem,6vw,2.3rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>La galerie</h2>
         <div className="mt-[clamp(1.3rem,3.12vw,2rem)] grid grid-cols-2 gap-[clamp(0.75rem,2.5vw,0.8125rem)] sm:grid-cols-3 sm:gap-[clamp(0.65rem,1.56vw,1rem)]">
@@ -177,7 +252,6 @@ function GallerySection({ galerie, theme }) {
             </button>
           ))}
         </div>
-      </div>
       {open !== null && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-[clamp(0.65rem,1.56vw,1rem)]" onClick={() => setOpen(null)} role="dialog" aria-modal="true" aria-label="Photo agrandie">
           <button type="button" className="absolute right-[clamp(0.65rem,1.56vw,1rem)] top-[clamp(0.65rem,1.56vw,1rem)] rounded-lg bg-white/10 px-[clamp(0.75rem,2.5vw,0.8125rem)] py-[clamp(0.375rem,1.25vw,0.5rem)] text-[clamp(1.2188rem,2.93vw,1.875rem)] font-bold text-white hover:bg-white/20" onClick={() => setOpen(null)} aria-label="Fermer">✕</button>
@@ -188,7 +262,7 @@ function GallerySection({ galerie, theme }) {
             onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % galerie.length); }}>›</button>
         </div>
       )}
-    </section>
+    </SectionShell>
   );
 }
 
@@ -214,6 +288,25 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
   // « Réduire les animations » : les sections apparaissent sans translation.
   const reduceMotion = useReducedMotion();
   const dateLabel = formatDateFR(data.eventDate, data.eventTime);
+
+  // Barre d'action mobile : apparaît après le héros, disparaît quand le
+  // RSVP entre dans l'écran (le bouton y mène déjà). Jamais dans le mini.
+  const [showBar, setShowBar] = useState(false);
+  const isPast = target ? target.getTime() < Date.now() : false;
+  const copyLink = async () => { try { await navigator.clipboard.writeText(window.location.href); } catch { /* presse-papiers indisponible */ } };
+  useEffect(() => {
+    if (mini) return undefined;
+    const onScroll = () => setShowBar(window.scrollY > window.innerHeight * 0.7);
+    const rsvp = document.getElementById('inviteme-rsvp');
+    let observer;
+    if (rsvp && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(([e]) => { if (e.isIntersecting) setShowBar(false); }, { threshold: 0.1 });
+      observer.observe(rsvp);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); observer?.disconnect(); };
+  }, [mini]);
 
   const monogram = (sizeCls, fontSizeCls) => (
     <div className={`${sizeCls} flex items-center justify-center rounded-full shadow-lg ${fontSizeCls}`}
@@ -246,6 +339,22 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
   }
 
   const alignCls = layout === 'editorial' ? 'text-left' : layout === 'decale' ? 'text-left sm:ml-auto sm:w-[72%]' : 'text-center';
+
+  const layoutInfo = layoutOf(theme);
+  const infoCardStyle = layoutInfo.cards === 'flat'
+    ? { borderTop: `2px solid ${p.accent}` }
+    : layoutInfo.cards === 'framed'
+      ? { background: p.card, border: `1px solid ${p.accent}55`, boxShadow: `0 0 0 4px ${withAlpha(p.accent, '14')}` }
+      : { background: p.card, border: `1px solid ${p.accent}44` };
+  const InfoCard = ({ icon, title, offset = false, children }) => (
+    <motion.div {...(reduceMotion ? inViewStatic : inView)}
+      className={`rounded-3xl p-[clamp(0.975rem,2.34vw,1.5rem)] shadow-md ${layoutInfo.cards === 'playful' ? 'transition hover:-rotate-1 hover:shadow-xl' : ''} ${offset ? 'sm:translate-y-[clamp(1rem,3vw,1.5rem)]' : ''}`}
+      style={infoCardStyle}>
+      <div className="text-[clamp(1.2188rem,2.93vw,1.875rem)]">{icon}</div>
+      <h3 className="mt-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold" style={{ fontFamily: theme.fonts.display }}>{title}</h3>
+      <div className="mt-[clamp(0.1625rem,0.39vw,0.25rem)]">{children}</div>
+    </motion.div>
+  );
 
   return (
     <article style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}>
@@ -298,66 +407,81 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
       </header>
 
       {/* ── 2 · Infos pratiques ── */}
-      <section id="inviteme-infos" className="scroll-mt-[clamp(0.975rem,2.34vw,1.5rem)] px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(2.275rem,5.47vw,3.5rem)] sm:py-[clamp(2.6rem,6.25vw,4rem)]">
-        <div className="mx-auto max-w-[clamp(18rem,92vw,56rem)]">
-          <p className="text-center text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Tout ce qu'il faut savoir</p>
-          <h2 className="mt-[clamp(0.325rem,0.78vw,0.5rem)] text-center text-[clamp(1.6rem,6vw,2.3rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>Infos pratiques</h2>
-          <div className="mt-[clamp(1.3rem,3.12vw,2rem)] grid gap-[clamp(0.65rem,1.56vw,1rem)] sm:grid-cols-3">
-            {data.eventDate && (
-              <motion.div {...(reduceMotion ? inViewStatic : inView)} className="rounded-3xl p-[clamp(0.975rem,2.34vw,1.5rem)] shadow-md" style={{ background: p.card, border: `1px solid ${p.accent}44` }}>
-                <div className="text-[clamp(1.2188rem,2.93vw,1.875rem)]">🗓️</div>
-                <h3 className="mt-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold" style={{ fontFamily: theme.fonts.display }}>Date</h3>
-                <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] capitalize">{new Date(data.eventDate + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
-              </motion.div>
-            )}
-            <motion.div {...(reduceMotion ? inViewStatic : inView)} className="rounded-3xl p-[clamp(0.975rem,2.34vw,1.5rem)] shadow-md" style={{ background: p.card, border: `1px solid ${p.accent}44` }}>
-              <div className="text-[clamp(1.2188rem,2.93vw,1.875rem)]">🕐</div>
-              <h3 className="mt-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold" style={{ fontFamily: theme.fonts.display }}>Heure</h3>
-              <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)]">{data.eventTime || 'Heure à confirmer'}</p>
-            </motion.div>
-            {data.place && (
-              <motion.div {...(reduceMotion ? inViewStatic : inView)} className="rounded-3xl p-[clamp(0.975rem,2.34vw,1.5rem)] shadow-md" style={{ background: p.card, border: `1px solid ${p.accent}44` }}>
-                <div className="text-[clamp(1.2188rem,2.93vw,1.875rem)]">📍</div>
-                <h3 className="mt-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold" style={{ fontFamily: theme.fonts.display }}>Lieu</h3>
-                <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)]">{data.place}</p>
-                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.place)}`} target="_blank" rel="noreferrer"
-                  className="mt-[clamp(0.75rem,2.5vw,0.8125rem)] inline-block font-bold underline underline-offset-4 transition hover:brightness-110" style={{ color: p.accent }}>
-                  Ouvrir dans Maps →
-                </a>
-              </motion.div>
-            )}
-          </div>
+      <SectionShell theme={theme} band={layoutInfo.band === 'soft'} maxW="56rem" id="inviteme-infos"
+        className="scroll-mt-[clamp(0.975rem,2.34vw,1.5rem)]">
+        <p className={`text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold uppercase tracking-[0.35em] ${layoutInfo.align}`} style={{ color: p.accent }}>Tout ce qu'il faut savoir</p>
+        <h2 className={`mt-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(1.6rem,6vw,2.3rem)] ${layoutInfo.align}`} style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>Infos pratiques</h2>
+        <div className={`mt-[clamp(1.3rem,3.12vw,2rem)] grid gap-[clamp(0.65rem,1.56vw,1rem)] sm:grid-cols-3 ${layoutInfo.align}`}>
+          {data.eventDate && (
+            <InfoCard icon="🗓️" title="Date">
+              <p className="capitalize">{new Date(data.eventDate + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
+            </InfoCard>
+          )}
+          <InfoCard icon="🕐" title="Heure" offset={layoutInfo.cards === 'offset'}>
+            <p>{data.eventTime || 'Heure à confirmer'}</p>
+          </InfoCard>
+          {data.place && (
+            <InfoCard icon="📍" title="Lieu">
+              <p>{data.place}</p>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.place)}`} target="_blank" rel="noreferrer"
+                className="mt-[clamp(0.75rem,2.5vw,0.8125rem)] inline-block font-bold underline underline-offset-4 transition hover:brightness-110" style={{ color: p.accent }}>
+                Ouvrir dans Maps →
+              </a>
+            </InfoCard>
+          )}
         </div>
-      </section>
+      </SectionShell>
 
       {/* ── 3 · Compte à rebours ── */}
-      {target && <Countdown target={target} theme={theme} />}
+      {isPast ? <PastEventBanner data={data} theme={theme} /> : target && <Countdown target={target} theme={theme} />}
 
       {/* ── 4 · Message de l'organisateur ── */}
       {data.message && (
-        <section className="px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(2.275rem,5.47vw,3.5rem)] sm:py-[clamp(2.6rem,6.25vw,4rem)]">
-          <div className="mx-auto max-w-[clamp(18rem,92vw,42rem)] text-center">
-            <p className="text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold uppercase tracking-[0.35em]" style={{ color: p.accent }}>Un mot de l'organisateur</p>
-            <motion.blockquote {...(reduceMotion ? inViewStatic : inView)} className="mt-[clamp(0.8125rem,1.95vw,1.25rem)] text-[clamp(0.75rem,2.75vw,1.125rem)] leading-relaxed sm:text-[clamp(0.8125rem,1.95vw,1.25rem)]" style={{ fontFamily: theme.fonts.display, fontStyle: 'italic' }}>
-              «&nbsp;{data.message}&nbsp;»
+        <SectionShell theme={theme} band={layoutInfo.band === 'soft'} maxW={layoutInfo.align === 'text-left' ? '56rem' : '42rem'}>
+          <div className={layoutInfo.align === 'text-left' && layout === 'decale' ? 'sm:ml-auto sm:w-[72%]' : ''}>
+            <p className={`text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold uppercase tracking-[0.35em] ${layoutInfo.align}`} style={{ color: p.accent }}>Un mot de l'organisateur</p>
+            {layoutInfo.cards === 'framed' && <p className={`mt-[clamp(0.65rem,1.56vw,1rem)] text-[clamp(1.2188rem,2.93vw,1.875rem)] ${layoutInfo.align}`} style={{ color: p.accent }} aria-hidden="true">✦</p>}
+            <motion.blockquote {...(reduceMotion ? inViewStatic : inView)}
+              className={`mt-[clamp(0.8125rem,1.95vw,1.25rem)] text-[clamp(1rem,3.5vw,1.25rem)] leading-relaxed ${layoutInfo.align} ${layoutInfo.cards === 'playful' ? 'rounded-3xl p-[clamp(1rem,3vw,1.5rem)] shadow-md' : ''}`}
+              style={{ fontFamily: theme.fonts.display, fontStyle: 'italic', ...(layoutInfo.cards === 'playful' ? { background: p.card, border: `1px solid ${p.accent}44` } : {}) }}>
+              {layoutInfo.align === 'text-left' ? (
+                <>{'« '}{data.message}{' »'}</>
+              ) : (
+                <>«&nbsp;{data.message}&nbsp;»</>
+              )}
             </motion.blockquote>
+            {layoutInfo.cards === 'framed' && <p className={`mt-[clamp(0.65rem,1.56vw,1rem)] text-[clamp(1.2188rem,2.93vw,1.875rem)] ${layoutInfo.align}`} style={{ color: p.accent }} aria-hidden="true">✦</p>}
           </div>
-        </section>
+        </SectionShell>
       )}
 
       {/* ── 5 · Galerie (tarif Complet uniquement : la donnée n'existe pas sinon) ── */}
       {galerie.length > 0 && <GallerySection galerie={galerie} theme={theme} />}
 
       {/* ── 6 · Partage ── */}
-      <section className="px-[clamp(0.8125rem,1.95vw,1.25rem)] pb-[clamp(2.6rem,6.25vw,4rem)] pt-[clamp(0.325rem,0.78vw,0.5rem)] sm:pb-[clamp(3.25rem,7.81vw,5rem)]">
-        <div className="mx-auto max-w-[clamp(18rem,92vw,48rem)] text-center">
+      <SectionShell theme={theme} band={layoutInfo.band === 'soft'} maxW="48rem"
+        className="pb-[clamp(2.6rem,6.25vw,4rem)] pt-[clamp(0.325rem,0.78vw,0.5rem)] sm:pb-[clamp(3.25rem,7.81vw,5rem)]">
+        <div className="text-center">
           <h2 className="text-[clamp(1.4rem,5vw,1.9rem)]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>Partagez l'invitation</h2>
           <p className="mt-[clamp(0.325rem,0.78vw,0.5rem)] opacity-80">Transmettez ce lien à vos proches en un clic.</p>
           <div className="mt-[clamp(1.1375rem,2.73vw,1.75rem)]">
             <ShareRow data={data} theme={theme} />
           </div>
         </div>
-      </section>
+      </SectionShell>
+
+      {/* ── Barre d'action mobile (héros dépassé, RSVP hors écran) ── */}
+      {!mini && showBar && (
+        <div className="fixed inset-x-[clamp(0.8125rem,1.95vw,1.25rem)] bottom-[clamp(0.8125rem,1.95vw,1.25rem)] z-40 flex items-center gap-[clamp(0.5rem,1.5vw,0.75rem)] rounded-2xl border p-[clamp(0.5rem,1.5vw,0.75rem)] shadow-2xl backdrop-blur-md md:hidden"
+          style={{ backgroundColor: withAlpha(p.card, 'ee'), borderColor: `${p.accent}44`, paddingBottom: 'max(clamp(0.5rem,1.5vw,0.75rem), env(safe-area-inset-bottom))' }}>
+          <a href="#inviteme-rsvp" className="flex flex-1 items-center justify-center rounded-xl px-[clamp(1rem,3vw,1.375rem)] py-[clamp(0.625rem,2vw,0.75rem)] font-bold text-white shadow-lg transition hover:brightness-110" style={{ backgroundColor: p.accent }}>
+            Confirmer ma présence
+          </a>
+          <button type="button" onClick={copyLink} aria-label="Copier le lien de l'invitation"
+            className="inline-flex min-h-[clamp(2.75rem,6vw,3rem)] items-center justify-center rounded-xl px-[clamp(0.75rem,2.5vw,0.875rem)] font-bold shadow-lg transition hover:brightness-110"
+            style={{ backgroundColor: p.accent, color: '#fff' }}>🔗</button>
+        </div>
+      )}
     </article>
   );
 }
