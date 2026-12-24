@@ -131,6 +131,61 @@ function SectionLabel({ index, title, dark = false }) {
   );
 }
 
+
+// Carte tarif : UN SEUL modèle pour les trois plans. La carte mise en
+// avant ne diffère que par son cadre doré, son fond encre et son bouton
+// clair — plus de branche « highlight » dupliquée qui pouvait diverger.
+// Hauteur : chaîne explicite h-full + min-h commun + liste flex-1 +
+// bouton mt-auto : les trois cartes mesurent toujours la même hauteur,
+// quel que soit le contenu.
+function PlanCard({ plan, prices, goCreate }) {
+  const dark = plan.highlight;
+  const content = (
+    <>
+      <h3 className="font-display text-[clamp(0.8125rem,1.95vw,1.25rem)] font-bold sm:text-[1.4rem]">{plan.name}</h3>
+      <p className={`mt-[clamp(0.1625rem,0.39vw,0.25rem)] font-display italic ${dark ? 'text-papier/60' : 'text-encre-soft'}`}>{plan.tagline}</p>
+      <p className="mt-[clamp(0.975rem,2.34vw,1.5rem)] flex flex-wrap items-baseline gap-x-2 sm:mt-[clamp(1.1375rem,2.73vw,1.75rem)]">
+        <span className={`font-display text-[clamp(2.3rem,9vw,3rem)] font-black leading-none tracking-tight ${dark ? 'text-papier' : 'text-encre'}`}>{formatFCFA(priceOf(plan, prices))}</span>
+        <span className={`text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold ${dark ? 'text-or' : 'text-encre-soft'}`}>/ invitation</span>
+      </p>
+      <div className={`my-[clamp(0.975rem,2.34vw,1.5rem)] h-px sm:my-[clamp(1.1375rem,2.73vw,1.75rem)] ${dark ? 'bg-gradient-to-r from-transparent via-or/70 to-transparent' : 'bg-encre/10'}`} aria-hidden="true" />
+      <ul className={`flex-1 space-y-[clamp(0.75rem,2.5vw,0.875rem)] pb-[clamp(1.25rem,3.5vw,1.75rem)] text-[clamp(0.875rem,2.75vw,0.9375rem)] ${dark ? 'text-papier' : 'text-encre/85'}`}>
+        {plan.included.map((f) => (
+          <li key={f} className="flex gap-[clamp(0.75rem,2.5vw,0.875rem)]">
+            <span className={`grid h-[clamp(1.125rem,3.5vw,1.25rem)] w-[clamp(1.125rem,3.5vw,1.25rem)] shrink-0 translate-y-[clamp(0.125rem,0.5vw,0.25rem)] place-items-center rounded-full text-[clamp(0.625rem,2vw,0.6875rem)] font-black ${dark ? 'bg-or text-encre' : 'bg-sarcelle/15 text-sarcelle'}`} aria-hidden="true">✓</span>
+            <span>{f}</span>
+          </li>
+        ))}
+        {plan.excluded.map((f) => (
+          <li key={f} className={`flex gap-[clamp(0.75rem,2.5vw,0.875rem)] ${dark ? 'text-papier/45' : 'text-encre-soft/70'}`}>
+            <span className="translate-y-[clamp(0.125rem,0.5vw,0.25rem)] px-[clamp(0.25rem,1vw,0.25rem)]" aria-hidden="true">—</span>
+            <span>{f}</span>
+          </li>
+        ))}
+      </ul>
+      <button onClick={goCreate} className={`mt-auto inline-flex min-h-[clamp(3rem,7vw,3.25rem)] w-full items-center justify-center rounded-full px-[clamp(1.25rem,4vw,1.5rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold transition ${dark ? 'bg-papier text-encre hover:bg-or hover:text-encre' : 'border border-encre/70 text-encre hover:bg-encre hover:text-papier'}`}>
+        Choisir {plan.name}{dark ? ' →' : ''}
+      </button>
+    </>
+  );
+
+  if (dark) {
+    return (
+      <article className="relative flex h-full min-h-[clamp(32rem,62vh,36rem)] w-full flex-col rounded-[24px] bg-gradient-to-b from-or via-[#e8cf8a] to-or p-[1.5px] shadow-[0_36px_70px_rgba(35,32,28,0.30)] sm:rounded-[28px]">
+        <span className="absolute -top-3.5 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-corail px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.4469rem,1.07vw,0.6875rem)] font-black uppercase tracking-[0.18em] text-white shadow-lg">Le plus choisi</span>
+        <div className="flex min-h-0 flex-1 flex-col rounded-[23px] bg-encre p-[clamp(0.975rem,2.34vw,1.5rem)] text-papier sm:rounded-[27px] sm:p-[clamp(1.3rem,3.12vw,2rem)]">
+          {content}
+        </div>
+      </article>
+    );
+  }
+  return (
+    <article className="flex h-full min-h-[clamp(32rem,62vh,36rem)] w-full flex-col rounded-[24px] border border-encre/12 bg-creme p-[clamp(0.975rem,2.34vw,1.5rem)] transition hover:border-or/60 hover:shadow-[0_24px_50px_rgba(35,32,28,0.10)] sm:rounded-[28px] sm:p-[clamp(1.3rem,3.12vw,2rem)]">
+      {content}
+    </article>
+  );
+}
+
 export function SiteHeader({ onLogin, onCreate, loggedIn, onDashboard }) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -395,53 +450,8 @@ export default function Landing({ go, loggedIn }) {
             bouton, en mt-auto, reste collé au bas de chaque carte. */}
         <div className="-mx-[clamp(1rem,4vw,2rem)] mt-[clamp(3rem,8vw,4rem)] flex items-stretch snap-x snap-mandatory gap-[clamp(1.25rem,3vw,1.25rem)] overflow-x-auto px-[clamp(1rem,4vw,2rem)] pb-[clamp(1rem,3vw,1.25rem)] pt-[clamp(1.25rem,3vw,1.25rem)] sans-scrollbar sm:mx-0 sm:mt-[clamp(3.5rem,8vw,4rem)] sm:px-0 lg:grid lg:auto-rows-fr lg:grid-cols-3 lg:items-stretch lg:gap-[clamp(1.25rem,3vw,1.25rem)] lg:overflow-visible lg:pb-0 lg:pt-0">
           {PLANS.map((plan, i) => (
-            <Reveal key={plan.id} delay={i * 0.12} className="flex h-full w-[78%] shrink-0 snap-center self-stretch sm:w-[60%] lg:w-auto">
-              {plan.highlight ? (
-                <article className="relative h-full min-h-[clamp(32rem,62vh,36rem)] rounded-[24px] bg-gradient-to-b from-or via-[#e8cf8a] to-or p-[1.5px] shadow-[0_36px_70px_rgba(35,32,28,0.30)] sm:rounded-[28px]">
-                  <div className="flex h-full flex-col rounded-[23px] bg-encre p-[clamp(0.975rem,2.34vw,1.5rem)] text-papier sm:rounded-[27px] sm:p-[clamp(1.3rem,3.12vw,2rem)]">
-                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-corail px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.4469rem,1.07vw,0.6875rem)] font-black uppercase tracking-[0.18em] text-white shadow-lg">Le plus choisi</span>
-                    <h3 className="font-display text-[clamp(0.8125rem,1.95vw,1.25rem)] font-bold sm:text-[1.4rem]">{plan.name}</h3>
-                    <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] font-display italic text-papier/60">{plan.tagline}</p>
-                    <p className="mt-[clamp(0.975rem,2.34vw,1.5rem)] flex flex-wrap items-baseline gap-x-2 sm:mt-[clamp(1.1375rem,2.73vw,1.75rem)]">
-                      <span className="font-display text-[clamp(2.3rem,9vw,3rem)] font-black leading-none tracking-tight">{formatFCFA(priceOf(plan, prices))}</span>
-                      <span className="text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-or">/ invitation</span>
-                    </p>
-                    <div className="my-[clamp(0.975rem,2.34vw,1.5rem)] h-px bg-gradient-to-r from-transparent via-or/70 to-transparent sm:my-[clamp(1.1375rem,2.73vw,1.75rem)]" aria-hidden="true" />
-                    <ul className="flex-1 space-y-[clamp(0.75rem,2.5vw,0.875rem)] pb-[clamp(1.25rem,3.5vw,1.75rem)] text-[clamp(0.875rem,2.75vw,0.9375rem)]">
-                      {plan.included.map((f) => (
-                        <li key={f} className="flex gap-[clamp(0.75rem,2.5vw,0.875rem)]"><span className="grid h-[clamp(1.125rem,3.5vw,1.25rem)] w-[clamp(1.125rem,3.5vw,1.25rem)] shrink-0 translate-y-[clamp(0.125rem,0.5vw,0.25rem)] place-items-center rounded-full bg-or text-[clamp(0.625rem,2vw,0.6875rem)] font-black text-encre" aria-hidden="true">✓</span><span>{f}</span></li>
-                      ))}
-                      {plan.excluded.map((f) => (
-                        <li key={f} className="flex gap-[clamp(0.75rem,2.5vw,0.875rem)] text-papier/45"><span className="translate-y-[clamp(0.125rem,0.5vw,0.25rem)] px-[clamp(0.25rem,1vw,0.25rem)]" aria-hidden="true">—</span><span>{f}</span></li>
-                      ))}
-                    </ul>
-                    <button onClick={() => goCreate()} className="mt-auto inline-flex min-h-[clamp(3rem,7vw,3.25rem)] w-full items-center justify-center rounded-full bg-papier px-[clamp(1.25rem,4vw,1.5rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold text-encre transition hover:bg-or hover:text-encre">
-                      Choisir {plan.name} →
-                    </button>
-                  </div>
-                </article>
-              ) : (
-                <article className="flex h-full min-h-[clamp(32rem,62vh,36rem)] flex-col rounded-[24px] border border-encre/12 bg-creme p-[clamp(0.975rem,2.34vw,1.5rem)] transition hover:border-or/60 hover:shadow-[0_24px_50px_rgba(35,32,28,0.10)] sm:rounded-[28px] sm:p-[clamp(1.3rem,3.12vw,2rem)]">
-                  <h3 className="font-display text-[clamp(0.8125rem,1.95vw,1.25rem)] font-bold sm:text-[1.4rem]">{plan.name}</h3>
-                  <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] font-display italic text-encre-soft">{plan.tagline}</p>
-                  <p className="mt-[clamp(0.975rem,2.34vw,1.5rem)] flex flex-wrap items-baseline gap-x-2 sm:mt-[clamp(1.1375rem,2.73vw,1.75rem)]">
-                    <span className="font-display text-[clamp(2.3rem,9vw,3rem)] font-black leading-none tracking-tight text-encre">{formatFCFA(priceOf(plan, prices))}</span>
-                    <span className="text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-encre-soft">/ invitation</span>
-                  </p>
-                  <div className="my-[clamp(0.975rem,2.34vw,1.5rem)] h-px bg-encre/10 sm:my-[clamp(1.1375rem,2.73vw,1.75rem)]" aria-hidden="true" />
-                  <ul className="flex-1 space-y-[clamp(0.75rem,2.5vw,0.875rem)] pb-[clamp(1.25rem,3.5vw,1.75rem)] text-[clamp(0.875rem,2.75vw,0.9375rem)] text-encre/85">
-                    {plan.included.map((f) => (
-                      <li key={f} className="flex gap-[clamp(0.75rem,2.5vw,0.875rem)]"><span className="grid h-[clamp(1.125rem,3.5vw,1.25rem)] w-[clamp(1.125rem,3.5vw,1.25rem)] shrink-0 translate-y-[clamp(0.125rem,0.5vw,0.25rem)] place-items-center rounded-full bg-sarcelle/15 text-[clamp(0.625rem,2vw,0.6875rem)] font-black text-sarcelle" aria-hidden="true">✓</span><span>{f}</span></li>
-                    ))}
-                    {plan.excluded.map((f) => (
-                      <li key={f} className="flex gap-[clamp(0.75rem,2.5vw,0.875rem)] text-encre-soft/70"><span className="translate-y-[clamp(0.125rem,0.5vw,0.25rem)] px-[clamp(0.25rem,1vw,0.25rem)]" aria-hidden="true">—</span><span>{f}</span></li>
-                    ))}
-                  </ul>
-                  <button onClick={() => goCreate()} className="mt-auto inline-flex min-h-[clamp(3rem,7vw,3.25rem)] w-full items-center justify-center rounded-full border border-encre/70 px-[clamp(1.25rem,4vw,1.5rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold transition hover:bg-encre hover:text-papier">
-                    Choisir {plan.name}
-                  </button>
-                </article>
-              )}
+            <Reveal key={plan.id} delay={i * 0.12} className="h-full min-h-0 w-[78%] shrink-0 snap-center self-stretch sm:w-[60%] lg:w-auto">
+              <PlanCard plan={plan} prices={prices} goCreate={goCreate} />
             </Reveal>
           ))}
         </div>
