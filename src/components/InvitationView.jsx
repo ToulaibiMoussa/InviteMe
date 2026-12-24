@@ -8,7 +8,7 @@
 // peuvent rien modifier sur la page — seuls les champs du formulaire de
 // création (titre, nom, message, date, heure, lieu, photos) sont affichés.
 // ─────────────────────────────────────────────────────────────────────────────
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { themeById } from '../config/catalog.js';
 
@@ -75,6 +75,46 @@ const bandBg = (p) => withAlpha(p.soft, 'cc');
 // paddings fluides et largeur max. Les sections suivantes s'empilent sur
 // elle — c'est le point d'extension : une nouvelle section = un composant
 // rendu dans InvitationHero, sans toucher aux autres.
+// ── Tilt 3D : inclinaison suivant le pointeur (perspective + reflet) ─────
+// Transform uniquement, mis à jour via refs + rAF (aucun re-rendu React).
+// Pointeur fin uniquement (souris/trackpad) et jamais si l'utilisateur
+// demande « réduire les animations ». Sur tactile, tout reste statique.
+function Tilt({ max = 10, disabled = false, shape = 'circle', className = '', children }) {
+  const wrapRef = useRef(null);
+  const innerRef = useRef(null);
+  const glareRef = useRef(null);
+  const rafRef = useRef(0);
+  const onMove = (e) => {
+    if (disabled || !window.matchMedia('(pointer: fine)').matches) return;
+    const el = wrapRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      if (innerRef.current) innerRef.current.style.transform = `rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg)`;
+      if (glareRef.current) {
+        glareRef.current.style.opacity = '0.18';
+        glareRef.current.style.background = `radial-gradient(circle at ${(x * 100 + 50)}% ${(y * 100 + 50)}%, rgba(255,255,255,0.9), transparent 55%)`;
+      }
+    });
+  };
+  const onLeave = () => {
+    cancelAnimationFrame(rafRef.current);
+    if (innerRef.current) innerRef.current.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    if (glareRef.current) glareRef.current.style.opacity = '0';
+  };
+  return (
+    <div ref={wrapRef} onPointerMove={onMove} onPointerLeave={onLeave} className={className} style={{ perspective: '900px' }}>
+      <div ref={innerRef} className="relative h-full transition-transform duration-200 ease-out will-change-transform" style={{ transformStyle: 'preserve-3d' }}>
+        {children}
+        <div ref={glareRef} aria-hidden="true" className={`pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 ${shape === 'card' ? 'rounded-3xl' : 'rounded-full'}`} />
+      </div>
+    </div>
+  );
+}
+
 function SectionShell({ theme, band = false, maxW = '56rem', id, className = '', children }) {
   const p = theme.palette;
   return (
@@ -291,6 +331,26 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
 
   // Barre d'action mobile : apparaît après le héros, disparaît quand le
   // RSVP entre dans l'écran (le bouton y mène déjà). Jamais dans le mini.
+  // Parallaxe 3D : le fond descend plus lentement que le contenu (profondeur).
+  // transform seul, rAF, désactivé si mini ou « réduire les animations ».
+  const heroBgRef = useRef(null);
+  useEffect(() => {
+    if (mini || reduceMotion) return undefined;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = heroBgRef.current;
+        if (!el) return;
+        const y = Math.min(window.scrollY * 0.25, 60);
+        el.style.transform = `translate3d(0, ${y}px, 0) scale(1.15)`;
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+  }, [mini, reduceMotion]);
+
   const [showBar, setShowBar] = useState(false);
   const isPast = target ? target.getTime() < Date.now() : false;
   const copyLink = async () => { try { await navigator.clipboard.writeText(window.location.href); } catch { /* presse-papiers indisponible */ } };
@@ -347,12 +407,14 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
       ? { background: p.card, border: `1px solid ${p.accent}55`, boxShadow: `0 0 0 4px ${withAlpha(p.accent, '14')}` }
       : { background: p.card, border: `1px solid ${p.accent}44` };
   const InfoCard = ({ icon, title, offset = false, children }) => (
-    <motion.div {...(reduceMotion ? inViewStatic : inView)}
-      className={`rounded-3xl p-[clamp(0.975rem,2.34vw,1.5rem)] shadow-md ${layoutInfo.cards === 'playful' ? 'transition hover:-rotate-1 hover:shadow-xl' : ''} ${offset ? 'sm:translate-y-[clamp(1rem,3vw,1.5rem)]' : ''}`}
-      style={infoCardStyle}>
-      <div className="text-[clamp(1.2188rem,2.93vw,1.875rem)]">{icon}</div>
-      <h3 className="mt-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold" style={{ fontFamily: theme.fonts.display }}>{title}</h3>
-      <div className="mt-[clamp(0.1625rem,0.39vw,0.25rem)]">{children}</div>
+    <motion.div {...(reduceMotion ? inViewStatic : inView)}>
+      <Tilt disabled={reduceMotion} max={7} shape="card" className={`h-full ${offset ? 'sm:translate-y-[clamp(1rem,3vw,1.5rem)]' : ''}`}>
+        <div className="h-full rounded-3xl p-[clamp(0.975rem,2.34vw,1.5rem)] shadow-md transition-shadow hover:shadow-xl" style={infoCardStyle}>
+          <div className="text-[clamp(1.2188rem,2.93vw,1.875rem)]">{icon}</div>
+          <h3 className="mt-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold" style={{ fontFamily: theme.fonts.display }}>{title}</h3>
+          <div className="mt-[clamp(0.1625rem,0.39vw,0.25rem)]">{children}</div>
+        </div>
+      </Tilt>
     </motion.div>
   );
 
@@ -360,7 +422,7 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
     <article style={{ backgroundColor: p.bg, color: p.ink, fontFamily: theme.fonts.body }}>
       {/* ── 1 · Bannière ── */}
       <header className="relative flex min-h-[clamp(32rem,88vh,54rem)] items-center overflow-hidden px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(3.25rem,7.81vw,5rem)] sm:py-[clamp(3.9rem,9.38vw,6rem)]">
-        <img src={theme.image} alt={theme.imageAlt} width="1280" height="720" loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <img ref={heroBgRef} src={theme.image} alt={theme.imageAlt} width="1280" height="720" loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ transform: 'scale(1.15)', willChange: 'transform' }} />
         <div className="absolute inset-0" style={{ background: isDark ? `linear-gradient(180deg, ${p.bg}55, ${p.bg}cc 55%, ${p.bg}f2)` : `linear-gradient(180deg, ${p.bg}33, ${p.bg}b8 60%, ${p.bg}f5)` }} />
         <ErrorBoundary fallback={null}>
           <Suspense fallback={null}>
@@ -372,13 +434,17 @@ export function InvitationHero({ data, renforcé = false, mini = false }) {
             Vous êtes invité·e — {theme.name}
           </motion.p>
           {photoUrl ? (
-            <motion.img {...(reduceMotion ? inViewStatic : inView)} src={photoUrl} alt={`Photo de ${data.honoreeName || 'la personne fêtée'}`}
-              className={`${layout === 'editorial' || layout === 'decale' ? 'mt-[clamp(0.975rem,2.34vw,1.5rem)]' : 'mx-auto mt-[clamp(0.975rem,2.34vw,1.5rem)]'} h-[clamp(5.85rem,14.06vw,9rem)] w-[clamp(5.85rem,14.06vw,9rem)] rounded-full object-cover shadow-2xl sm:h-[clamp(7.15rem,17.19vw,11rem)] sm:w-[clamp(7.15rem,17.19vw,11rem)]`}
-              style={{ border: `4px solid ${p.accent}` }} />
+            <Tilt disabled={reduceMotion} max={10} className={`${layout === 'editorial' || layout === 'decale' ? 'mt-[clamp(0.975rem,2.34vw,1.5rem)] inline-block' : 'mx-auto mt-[clamp(0.975rem,2.34vw,1.5rem)]'}`}>
+              <motion.img {...(reduceMotion ? inViewStatic : inView)} src={photoUrl} alt={`Photo de ${data.honoreeName || 'la personne fêtée'}`}
+                className="h-[clamp(5.85rem,14.06vw,9rem)] w-[clamp(5.85rem,14.06vw,9rem)] rounded-full object-cover shadow-2xl sm:h-[clamp(7.15rem,17.19vw,11rem)] sm:w-[clamp(7.15rem,17.19vw,11rem)]"
+                style={{ border: `4px solid ${p.accent}` }} />
+            </Tilt>
           ) : (
-            <motion.div {...(reduceMotion ? inViewStatic : inView)} className={layout === 'editorial' || layout === 'decale' ? 'mt-[clamp(0.975rem,2.34vw,1.5rem)]' : 'mx-auto mt-[clamp(0.975rem,2.34vw,1.5rem)]'}>
-              {monogram('h-[clamp(5.85rem,14.06vw,9rem)] w-[clamp(5.85rem,14.06vw,9rem)] sm:h-[clamp(7.15rem,17.19vw,11rem)] sm:w-[clamp(7.15rem,17.19vw,11rem)]', 'text-[clamp(1.95rem,4.69vw,3rem)]')}
-            </motion.div>
+            <Tilt disabled={reduceMotion} max={10} className={layout === 'editorial' || layout === 'decale' ? 'mt-[clamp(0.975rem,2.34vw,1.5rem)] inline-block' : 'mx-auto mt-[clamp(0.975rem,2.34vw,1.5rem)]'}>
+              <motion.div {...(reduceMotion ? inViewStatic : inView)}>
+                {monogram('h-[clamp(5.85rem,14.06vw,9rem)] w-[clamp(5.85rem,14.06vw,9rem)] sm:h-[clamp(7.15rem,17.19vw,11rem)] sm:w-[clamp(7.15rem,17.19vw,11rem)]', 'text-[clamp(1.95rem,4.69vw,3rem)]')}
+              </motion.div>
+            </Tilt>
           )}
           <motion.h1 {...(reduceMotion ? inViewStatic : inView)} className="mt-[clamp(0.975rem,2.34vw,1.5rem)] text-[clamp(2.2rem,8.5vw,4rem)] leading-[1.05]" style={{ fontFamily: theme.fonts.display, fontWeight: 700 }}>
             {data.eventTitle || data.honoreeName}
