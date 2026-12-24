@@ -132,7 +132,8 @@
         interactive (mêmes textes). Les robots et les assistants IA qui ne
         s’exécutent pas le JS lisent donc le contenu complet ci-dessous.
         ═══════════════════════════════════════════════════════════════════════
-        <noscript> fallback lumineux — le HTML reste lisible sans JS.
+        <!-- Sans JS : seul ce bloc statique s'affiche ; avec JS, React le remplace. -->
+        <noscript>
       -->
       <main style="font-family: Georgia, serif; max-width: 880px; margin: 0 auto; padding: 32px 20px; color: #23201c; background: #fbf3e4">
         <p><strong>InviteMe</strong> — inviteme.cc</p>
@@ -203,6 +204,7 @@
         <p>Textes complets : <a href="/confidentialite">Politique de confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/conditions">Conditions d’utilisation</a></p>
         <p><a href="#creer">Créer mon invitation</a></p>
       </main>
+        </noscript>
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

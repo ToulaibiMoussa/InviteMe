@@ -30,7 +30,7 @@
 // Fiabilité (recette réelle) : tout composant JSX est importé en tête, les
 // prix passent par formatFCFA (catalog.js) qui formate AVANT de nettoyer.
 // ─────────────────────────────────────────────────────────────────────────────
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { CATEGORIES, THEMES, PLANS, priceOf, formatFCFA, themeById } from '../config/catalog.js';
 import { api } from '../lib/api.js';
@@ -64,7 +64,7 @@ function HeroInvitationCard() {
         className="relative aspect-[4/5] w-full"
       >
         <div className="absolute inset-0 overflow-hidden rounded-[26px] shadow-[0_40px_90px_rgba(35,32,28,0.38)]">
-          <img src="/themes/anniversaire-solaire.jpg" alt="" className="h-full w-full object-cover" />
+          <img src="/themes/anniversaire-solaire.jpg" alt="" width="1280" height="720" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10" aria-hidden="true" />
         </div>
         <div className="pointer-events-none absolute inset-3 rounded-[20px] border border-or/80 sm:inset-4" style={{ transform: 'translateZ(28px)' }} aria-hidden="true" />
@@ -97,6 +97,12 @@ const SAMPLES = {
 const MARQUEE_ITEMS = ['Sans abonnement', 'Aperçu gratuit', 'Paiement unique', 'Confirmations en temps réel', 'Suppression automatique après la fête'];
 
 function Reveal({ children, delay = 0, className = '' }) {
+  const reduceMotion = useReducedMotion();
+  // « Réduire les animations » : pas de translation — le contenu apparaît
+  // immédiatement (le CSS global ne suffit pas pour Framer Motion).
+  if (reduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
   return (
     <motion.div
       className={className}
@@ -117,7 +123,7 @@ function SectionLabel({ index, title, dark = false }) {
     <Reveal>
       <div className={`flex items-center justify-center gap-[clamp(0.75rem,2.5vw,1rem)] ${dark ? 'text-papier' : 'text-encre'}`}>
         <span className={rule} aria-hidden="true" />
-        <span className={`font-display text-[clamp(0.875rem,2.75vw,0.9375rem)] font-black italic ${dark ? 'text-or' : 'text-corail'}`}>{index}</span>
+        <span className={`font-display text-[clamp(0.875rem,2.75vw,0.9375rem)] font-black italic ${dark ? 'text-or' : 'text-corail-dark'}`}>{index}</span>
         <span className="whitespace-nowrap text-[clamp(0.625rem,2.5vw,0.6875rem)] font-black uppercase tracking-[0.24em]">{title}</span>
         <span className={rule} aria-hidden="true" />
       </div>
@@ -192,6 +198,22 @@ export default function Landing({ go, loggedIn }) {
     go('/creer');
   };
 
+  // Modale d'aperçu : Échap pour fermer, focus initial sur « Fermer »,
+  // restitution du focus au déclencheur à la fermeture (WCAG 2.1.2 / 2.4.3).
+  const closeRef = useRef(null);
+  const lastTriggerRef = useRef(null);
+  useEffect(() => {
+    if (!previewTheme) return;
+    lastTriggerRef.current = document.activeElement;
+    closeRef.current?.focus();
+    const onKey = (e) => { if (e.key === 'Escape') setPreviewTheme(null); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      lastTriggerRef.current?.focus?.();
+    };
+  }, [previewTheme]);
+
   return (
     <div className="overflow-x-clip bg-papier text-encre antialiased">
       <SiteHeader
@@ -229,10 +251,10 @@ export default function Landing({ go, loggedIn }) {
               chaque bouton grandit de façon fluide (base clamp(10rem, 42vw, 20rem)),
               le retour à la ligne n'a lieu qu'en dessous d'environ 300 px. */}
           <motion.div initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.28, ease: [0.22, 1, 0.36, 1] }} className="mx-auto mt-[clamp(2rem,6vw,2.25rem)] flex flex-row flex-wrap items-stretch justify-center gap-[clamp(0.75rem,2.5vw,1rem)]">
-            <button onClick={() => goCreate()} className="group inline-flex min-h-[clamp(3rem,7vw,3.375rem)] flex-[1_1_clamp(10rem,42vw,20rem)] items-center justify-center rounded-full bg-encre px-[clamp(1.5rem,4vw,2rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold text-papier shadow-[0_16px_36px_rgba(35,32,28,0.28)] transition hover:bg-corail">
+            <button onClick={() => goCreate()} className="group inline-flex min-h-[clamp(3rem,7vw,3.375rem)] [flex:1_1_clamp(10rem,42vw,20rem)] items-center justify-center rounded-full bg-encre px-[clamp(1.5rem,4vw,2rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold text-papier shadow-[0_16px_36px_rgba(35,32,28,0.28)] transition hover:bg-corail">
               Créer mon invitation <span className="ml-[clamp(0.1625rem,0.39vw,0.25rem)] inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
             </button>
-            <a href="#themes" className="inline-flex min-h-[clamp(3rem,7vw,3.375rem)] flex-[1_1_clamp(10rem,42vw,20rem)] items-center justify-center rounded-full border border-encre/25 bg-creme/70 px-[clamp(1.5rem,4vw,2rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold backdrop-blur transition hover:border-encre hover:bg-encre hover:text-papier">
+            <a href="#themes" className="inline-flex min-h-[clamp(3rem,7vw,3.375rem)] [flex:1_1_clamp(10rem,42vw,20rem)] items-center justify-center rounded-full border border-encre/25 bg-creme/70 px-[clamp(1.5rem,4vw,2rem)] text-[clamp(0.9375rem,3vw,1rem)] font-bold backdrop-blur transition hover:border-encre hover:bg-encre hover:text-papier">
               Découvrir les thèmes
             </a>
           </motion.div>
@@ -287,7 +309,7 @@ export default function Landing({ go, loggedIn }) {
           ].map((s, i) => (
             <Reveal key={s.n} delay={i * 0.12} className="h-full">
               <article className="group h-full px-[clamp(0.25rem,2vw,0.5rem)] py-[clamp(1rem,3vw,1.5rem)] text-center lg:px-[clamp(1.5rem,3.5vw,2rem)] lg:py-[clamp(0.5rem,2vw,1rem)] lg:text-left lg:first:pl-0 lg:last:pr-0">
-                <p className="font-display text-[clamp(2.25rem,7vw,3rem)] font-light italic leading-none text-or transition-colors group-hover:text-corail" aria-hidden="true">{s.n}</p>
+                <p className="font-display text-[clamp(2.25rem,7vw,3rem)] font-light italic leading-none text-[#8a6d1d] transition-colors group-hover:text-corail" aria-hidden="true">{s.n}</p>
                 <h3 className="mt-[clamp(0.75rem,2.5vw,1rem)] font-display text-[clamp(1.25rem,3.5vw,1.55rem)] font-bold leading-snug">{s.title}</h3>
                 <p className="mx-auto mt-[clamp(0.625rem,2vw,0.75rem)] w-[clamp(70%,85%,90%)] text-[clamp(0.9375rem,2.75vw,1rem)] leading-relaxed text-encre-soft lg:mx-0 lg:w-auto lg:max-w-[clamp(18rem,30vw,28rem)]">{s.text}</p>
               </article>
@@ -331,13 +353,13 @@ export default function Landing({ go, loggedIn }) {
                       className="group relative block aspect-[3/4] w-full overflow-hidden rounded-[20px] text-left shadow-[0_24px_50px_rgba(0,0,0,0.45)] ring-1 ring-white/15 transition focus:outline-none focus:ring-2 focus:ring-or sm:aspect-[3/4] sm:rounded-[24px] lg:aspect-[4/5]"
                       aria-label={`Voir l’aperçu du thème ${t.name}`}
                     >
-                      <img src={t.image} alt={t.imageAlt} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.06]" />
+                      <img src={t.image} alt={t.imageAlt} width="1280" height="720" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.06]" />
                       <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" aria-hidden="true" />
                       <span className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                         <span className="block font-display text-xl font-bold leading-tight text-white sm:text-[1.65rem]" style={{ fontFamily: t.fonts.display }}>{t.name}</span>
                         <span className="mt-1 block max-w-[92%] text-[13px] leading-snug text-white/75 sm:text-sm">{t.tagline}</span>
                         {/* Visible au tactile ; révélée au survol seulement en pointeur fin (lg) */}
-                        <span className="mt-3 inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-black text-encre shadow-lg transition duration-300 lg:translate-y-1 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">
+                        <span className="mt-3 inline-flex min-h-[clamp(2.75rem,6vw,2.5rem)] items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-[clamp(0.75rem,2.5vw,0.8125rem)] font-black text-encre shadow-lg transition duration-300 lg:translate-y-1 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">
                           Voir l’aperçu <span aria-hidden="true">→</span>
                         </span>
                       </span>
@@ -520,9 +542,9 @@ export default function Landing({ go, loggedIn }) {
                 automatiquement.
               </p>
               <nav className="mt-[clamp(1.25rem,4vw,1.75rem)] flex flex-col items-start gap-[clamp(0.625rem,2vw,0.75rem)]" aria-label="Pages légales">
-                <button onClick={() => go('/confidentialite')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold text-or underline decoration-or/40 underline-offset-4 transition hover:text-corail">Politique de confidentialité</button>
-                <button onClick={() => go('/mentions-legales')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold text-or underline decoration-or/40 underline-offset-4 transition hover:text-corail">Mentions légales</button>
-                <button onClick={() => go('/conditions')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold text-or underline decoration-or/40 underline-offset-4 transition hover:text-corail">Conditions d’utilisation</button>
+                <button onClick={() => go('/confidentialite')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold text-[#8a6d1d] underline decoration-[#8a6d1d]/40 underline-offset-4 transition hover:text-encre">Politique de confidentialité</button>
+                <button onClick={() => go('/mentions-legales')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold text-[#8a6d1d] underline decoration-[#8a6d1d]/40 underline-offset-4 transition hover:text-encre">Mentions légales</button>
+                <button onClick={() => go('/conditions')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold text-[#8a6d1d] underline decoration-[#8a6d1d]/40 underline-offset-4 transition hover:text-encre">Conditions d’utilisation</button>
               </nav>
               <p className="mt-[clamp(1.25rem,4vw,1.75rem)] max-w-[clamp(16rem,80vw,22rem)] text-[clamp(0.75rem,2.5vw,0.8125rem)] leading-relaxed text-encre-soft/80">
                 Textes complets en langage simple, conformes à la loi sénégalaise
@@ -562,7 +584,7 @@ export default function Landing({ go, loggedIn }) {
                   {themeById(previewTheme).name}
                   <span className="mt-0.5 block font-display text-sm font-normal italic text-papier/70 sm:ml-3 sm:mt-0 sm:inline">aperçu avec un exemple — le vôtre aura vos infos</span>
                 </p>
-                <button onClick={() => setPreviewTheme(null)} className="inline-flex min-h-[44px] shrink-0 items-center rounded-full bg-white px-4 text-sm font-bold text-encre hover:bg-papier" aria-label="Fermer l’aperçu">Fermer ✕</button>
+                <button ref={closeRef} onClick={() => setPreviewTheme(null)} className="inline-flex min-h-[44px] shrink-0 items-center rounded-full bg-white px-4 text-sm font-bold text-encre hover:bg-papier" aria-label="Fermer l’aperçu">Fermer ✕</button>
               </div>
               <div className="overflow-hidden rounded-[20px] shadow-2xl sm:rounded-[24px]">
                 <InvitationHero data={{ themeId: previewTheme, ...(SAMPLES[previewTheme] || {}), photos: {} }} mini={false} />

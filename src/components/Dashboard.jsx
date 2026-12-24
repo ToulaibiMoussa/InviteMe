@@ -110,7 +110,7 @@ export default function Dashboard({ go, user, onLogout }) {
                 className="overflow-hidden rounded-[24px] border-2 border-ligne bg-creme shadow-[0_12px_32px_rgba(35,32,28,0.07)]"
               >
                 <div className="flex flex-wrap gap-4 p-5 sm:p-6">
-                  <img src={theme.image} alt="" className="h-24 w-32 shrink-0 rounded-2xl object-cover sm:h-28 sm:w-44" />
+                  <img src={theme.image} alt="" width="1280" height="720" loading="lazy" decoding="async" className="h-24 w-32 shrink-0 rounded-2xl object-cover sm:h-28 sm:w-44" />
                   <div className="min-w-[220px] flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="font-display text-2xl font-bold leading-tight">{inv.eventTitle || inv.honoreeName}</h2>
@@ -144,27 +144,27 @@ export default function Dashboard({ go, user, onLogout }) {
                 <div className="flex flex-wrap gap-2 border-t border-ligne bg-papier/60 px-5 py-3.5 sm:px-6">
                   {inv.paymentStatus === 'paid' && (
                     <>
-                      <button onClick={() => copyLink(slug)} className="rounded-full bg-encre px-4 py-2 text-sm font-bold text-papier transition hover:bg-corail">
+                      <button onClick={() => copyLink(slug)} className="rounded-full bg-encre inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-4 py-2 text-sm font-bold text-papier transition hover:bg-corail">
                         {copied === slug ? 'Lien copié ✓' : 'Copier le lien'}
                       </button>
-                      <a href={`/i/${slug}`} target="_blank" rel="noreferrer" className="rounded-full border-2 border-encre px-4 py-2 text-sm font-bold transition hover:bg-encre hover:text-papier">Voir la page</a>
+                      <a href={`/i/${slug}`} target="_blank" rel="noreferrer" className="rounded-full border-2 border-encre inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-4 py-2 text-sm font-bold transition hover:bg-encre hover:text-papier">Voir la page</a>
                     </>
                   )}
-                  <button onClick={() => toggleRsvps(inv)} className="rounded-full border-2 border-or bg-creme px-4 py-2 text-sm font-bold transition hover:bg-or">
+                  <button onClick={() => toggleRsvps(inv)} className="rounded-full border-2 border-or bg-creme inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-4 py-2 text-sm font-bold transition hover:bg-or">
                     Invités confirmés ({inv.rsvpCount ?? 0})
                   </button>
-                  <button onClick={() => setEditId(editId === inv.id ? null : inv.id)} className="rounded-full border-2 border-ligne bg-creme px-4 py-2 text-sm font-bold transition hover:border-encre">
+                  <button onClick={() => setEditId(editId === inv.id ? null : inv.id)} className="rounded-full border-2 border-ligne bg-creme inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-4 py-2 text-sm font-bold transition hover:border-encre">
                     Modifier
                   </button>
                   <span className="flex-1" />
                   {confirmDeleteId === inv.id ? (
                     <span className="flex flex-wrap items-center gap-2 text-sm font-bold">
                       Supprimer définitivement ?
-                      <button onClick={() => del(inv.id)} className="rounded-full bg-red-700 px-4 py-2 text-white">Oui, supprimer</button>
-                      <button onClick={() => setConfirmDeleteId(null)} className="rounded-full border-2 border-ligne px-4 py-2">Non</button>
+                      <button onClick={() => del(inv.id)} className="rounded-full bg-red-700 inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-4 py-2 text-white">Oui, supprimer</button>
+                      <button onClick={() => setConfirmDeleteId(null)} className="rounded-full border-2 border-ligne inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-4 py-2">Non</button>
                     </span>
                   ) : (
-                    <button onClick={() => setConfirmDeleteId(inv.id)} className="rounded-full px-4 py-2 text-sm font-bold text-red-700 transition hover:bg-red-50">Supprimer</button>
+                    <button onClick={() => setConfirmDeleteId(inv.id)} className="rounded-full inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center px-4 py-2 text-sm font-bold text-red-700 transition hover:bg-red-50">Supprimer</button>
                   )}
                 </div>
 

@@ -40,6 +40,7 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -75,6 +76,22 @@ body {
   color: var(--color-encre);
 }
 
+/* Focus clavier toujours visible (WCAG 2.4.7 / 1.4.11) : contour encre +
+   halo doré — lisible sur fond clair ET sombre. Le :focus-visible évite
+   l'anneau au clic souris. */
+:focus-visible {
+  outline: 2px solid var(--color-encre);
+  outline-offset: 2px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px var(--color-or);
+}
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+    box-shadow: none;
+  }
+}
+
 /* Carrousels scroll-snap mobiles : défilement propre, sans barre visible */
 .sans-scrollbar {
   scrollbar-width: none;
@@ -105,9 +122,15 @@ body {
 
 /* Champs de formulaire */
 .champ {
-  @apply w-full rounded-xl border-2 border-ligne bg-creme px-4 py-3 text-encre placeholder:text-encre-soft/60 focus:border-or focus:outline-none;
+  @apply w-full rounded-xl border-2 border-ligne bg-creme px-4 py-3 text-encre placeholder:text-encre-soft/60 focus:border-or;
   /* Corps de saisie fluide : 1 rem max, jamais en dessous de 0,9375 rem. */
   font-size: clamp(0.9375rem, 3vw, 1rem);
+}
+/* Anneau de focus explicite (la seule bordure dorée ne passe pas le 3:1). */
+.champ:focus-visible {
+  outline: 2px solid var(--color-corail-dark);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--color-or);
 }
 .champ:disabled {
   @apply cursor-not-allowed bg-papier opacity-60;
@@ -118,5 +141,6 @@ body {
   font-size: clamp(0.875rem, 2.75vw, 0.9375rem);
 }
 .note-verrou {
-  @apply mt-1.5 flex items-start gap-1.5 text-[13px] leading-snug text-encre-soft;
+  @apply mt-1.5 flex items-start gap-1.5 leading-snug text-encre-soft;
+  font-size: clamp(0.75rem, 2.5vw, 0.8125rem);
 }

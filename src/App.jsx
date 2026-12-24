@@ -45,6 +45,14 @@ export default function App() {
     api.getConfig().then(setConfig).catch(() => {});
   }, [path]);
 
+  // Redirection si déjà connecté : dans un effet (jamais pendant le rendu,
+  // où pushState + setState provoqueraient des avertissements React).
+  useEffect(() => {
+    if (path === '/connexion' && user) go(user.role === 'owner' ? '/admin' : '/app');
+    if (path === '/admin/connexion' && user?.role === 'owner') go('/admin');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [path, user]);
+
   // Pages privées : jamais indexées.
   useEffect(() => {
     const isPrivate = /^\/(i|app|admin|connexion|creer)/.test(path);
@@ -103,12 +111,12 @@ export default function App() {
   }
 
   if (path === '/connexion') {
-    if (user) { go(user.role === 'owner' ? '/admin' : '/app'); return null; }
+    if (user) return null; // redirection gérée par l'effet ci-dessus
     return <LoginPage go={go} onLoggedIn={onLoggedIn} />;
   }
 
   if (path === '/admin/connexion') {
-    if (user?.role === 'owner') { go('/admin'); return null; }
+    if (user?.role === 'owner') return null; // redirection gérée par l'effet ci-dessus
     return <LoginPage go={go} ownerOnly onLoggedIn={onLoggedIn} />;
   }
 
@@ -135,18 +143,18 @@ export default function App() {
 function SimpleHeader({ go, user }) {
   return (
     <header className="flex items-center justify-between bg-encre px-4 py-3 text-papier sm:px-6">
-      <button onClick={() => go('/')} className="font-display text-lg font-black">
+      <button onClick={() => go('/')} className="font-display text-[clamp(1.125rem,3.5vw,1.25rem)] font-black">
         Invite<span className="text-corail">Me</span>
       </button>
-      <nav className="flex items-center gap-2 text-sm font-bold">
+      <nav className="flex items-center gap-2 text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold">
         {user ? (
-          <button onClick={() => go(user.role === 'owner' ? '/admin' : '/app')} className="rounded-full bg-papier px-4 py-1.5 text-encre hover:bg-or">
+          <button onClick={() => go(user.role === 'owner' ? '/admin' : '/app')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-full bg-papier px-4 py-1.5 text-encre hover:bg-or">
             Mon espace
           </button>
         ) : (
           <>
-            <button onClick={() => go('/connexion')} className="rounded-full border-2 border-papier/40 px-4 py-1.5 hover:border-papier">Se connecter</button>
-            <button onClick={() => go('/creer')} className="rounded-full bg-corail px-4 py-1.5 text-white hover:bg-corail-dark">Créer mon invitation</button>
+            <button onClick={() => go('/connexion')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-full border-2 border-papier/40 px-4 py-1.5 hover:border-papier">Se connecter</button>
+            <button onClick={() => go('/creer')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-full bg-corail px-4 py-1.5 text-white hover:bg-corail-dark">Créer mon invitation</button>
           </>
         )}
       </nav>

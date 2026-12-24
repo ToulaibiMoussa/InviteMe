@@ -172,11 +172,11 @@ export default function Admin({ onLogout }) {
                       <td className="py-2.5">
                         <div className="flex flex-wrap gap-1.5">
                           {inv.suspended ? (
-                            <button onClick={() => act(inv.id, 'unsuspend')} className="rounded-full border-2 border-sarcelle px-3 py-1 text-xs font-bold text-sarcelle hover:bg-sarcelle hover:text-white">Réactiver</button>
+                            <button onClick={() => act(inv.id, 'unsuspend')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-full border-2 border-sarcelle px-4 py-2 text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold text-sarcelle hover:bg-sarcelle hover:text-white">Réactiver</button>
                           ) : (
-                            <button onClick={() => act(inv.id, 'suspend')} className="rounded-full border-2 border-or px-3 py-1 text-xs font-bold hover:bg-or">Suspendre</button>
+                            <button onClick={() => act(inv.id, 'suspend')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-full border-2 border-or px-4 py-2 text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold hover:bg-or">Suspendre</button>
                           )}
-                          <button onClick={() => act(inv.id, 'delete')} className="rounded-full border-2 border-red-700 px-3 py-1 text-xs font-bold text-red-700 hover:bg-red-700 hover:text-white">Supprimer</button>
+                          <button onClick={() => act(inv.id, 'delete')} className="inline-flex min-h-[clamp(2.75rem,6vw,2.75rem)] items-center rounded-full border-2 border-red-700 px-4 py-2 text-[clamp(0.75rem,2.5vw,0.8125rem)] font-bold text-red-700 hover:bg-red-700 hover:text-white">Supprimer</button>
                         </div>
                       </td>
                     </tr>
@@ -215,7 +215,7 @@ export default function Admin({ onLogout }) {
                 {THEMES.map((t) => (
                   <li key={t.id} className="flex items-center justify-between gap-3">
                     <span className="flex items-center gap-2.5">
-                      <img src={t.image} alt="" className="h-9 w-14 rounded-lg object-cover ring-1 ring-ligne" />
+                      <img src={t.image} alt="" width="1280" height="720" loading="lazy" decoding="async" className="h-9 w-14 rounded-lg object-cover ring-1 ring-ligne" />
                       <span className="text-sm font-bold">{t.name}</span>
                     </span>
                     <button
