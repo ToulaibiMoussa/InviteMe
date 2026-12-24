@@ -112,13 +112,13 @@ function Reveal({ children, delay = 0, className = '' }) {
 
 // Petit label éditorial numéroté, centré (mobile) entre deux filets courts.
 function SectionLabel({ index, title, dark = false }) {
-  const rule = `h-px w-8 shrink-0 sm:w-14 ${dark ? 'bg-or/60' : 'bg-encre/20'}`;
+  const rule = `h-px w-[clamp(1.5rem,5vw,3.5rem)] shrink-0 ${dark ? 'bg-or/60' : 'bg-encre/20'}`;
   return (
     <Reveal>
-      <div className={`flex items-center justify-center gap-3 sm:gap-4 ${dark ? 'text-papier' : 'text-encre'}`}>
+      <div className={`flex items-center justify-center gap-[clamp(0.75rem,2.5vw,1rem)] ${dark ? 'text-papier' : 'text-encre'}`}>
         <span className={rule} aria-hidden="true" />
-        <span className={`font-display text-sm font-black italic ${dark ? 'text-or' : 'text-corail'}`}>{index}</span>
-        <span className="whitespace-nowrap text-[11px] font-black uppercase tracking-[0.24em]">{title}</span>
+        <span className={`font-display text-[clamp(0.875rem,2.75vw,0.9375rem)] font-black italic ${dark ? 'text-or' : 'text-corail'}`}>{index}</span>
+        <span className="whitespace-nowrap text-[clamp(0.625rem,2.5vw,0.6875rem)] font-black uppercase tracking-[0.24em]">{title}</span>
         <span className={rule} aria-hidden="true" />
       </div>
     </Reveal>
@@ -270,24 +270,26 @@ export default function Landing({ go, loggedIn }) {
       </section>
 
       {/* ── Comment ça marche : titre centré, séparateurs fins sur mobile ── */}
-      <section id="comment-ca-marche" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:scroll-mt-24 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <section id="comment-ca-marche" className="mx-auto w-[clamp(70%,92vw,72rem)] scroll-mt-[clamp(5rem,10vw,6rem)] px-[clamp(1rem,4vw,2rem)] py-[clamp(4rem,10vw,6rem)]">
         <SectionLabel index="01" title="Comment ça marche" />
         <Reveal delay={0.05}>
-          <h2 className="mx-auto mt-5 max-w-2xl text-center font-display text-[clamp(2rem,7.5vw,3.4rem)] font-black leading-[1.08] sm:mt-6">
+          <h2 className="mx-auto mt-[clamp(1.25rem,4vw,1.5rem)] w-[clamp(70%,85%,90%)] text-center font-display text-[clamp(2rem,7.5vw,3.4rem)] font-black leading-[1.08]">
             Trois gestes, <em className="font-light italic text-corail">une belle fête</em> annoncée.
           </h2>
         </Reveal>
-        <div className="mt-12 grid divide-y divide-encre/12 border-y border-encre/12 sm:mt-14 md:grid-cols-3 md:divide-x md:divide-y-0">
+        {/* Empilées sous lg (les 3 colonnes écrasaient le texte en dessous),
+            grille de 3 à partir de lg avec vraies gouttières clamp(). */}
+        <div className="mt-[clamp(2.5rem,7vw,3.5rem)] grid gap-[clamp(1.75rem,5vw,2.5rem)] border-y border-encre/12 py-[clamp(1.75rem,5vw,2.5rem)] lg:grid-cols-3 lg:gap-[clamp(1.5rem,4vw,2.5rem)] lg:border-y-0 lg:py-0">
           {[
             { n: 'I', title: 'Choisissez votre fête et votre thème', text: 'Anniversaire, mariage ou Noël — puis l’un des trois univers de la catégorie. Touchez un thème pour voir un aperçu animé, exactement comme le verront vos invités.' },
             { n: 'II', title: 'Remplissez vos informations', text: 'Le nom de la personne fêtée, votre message, la date, l’heure, le lieu — et sa photo selon votre tarif. L’aperçu gratuit montre votre vraie invitation, sans créer de compte.' },
             { n: 'III', title: 'Payez et partagez', text: 'Mobile Money ou carte, via SasPay. Dès la confirmation, votre lien devient actif : envoyez-le à vos invités et suivez les présences en direct, dans votre tableau de bord.' },
           ].map((s, i) => (
             <Reveal key={s.n} delay={i * 0.12} className="h-full">
-              <article className="group h-full px-1 py-8 text-center sm:py-10 md:px-7 md:text-left md:first:pl-0 md:last:pr-0">
-                <p className="font-display text-4xl font-light italic text-or transition-colors group-hover:text-corail sm:text-5xl" aria-hidden="true">{s.n}</p>
-                <h3 className="mt-4 font-display text-[1.35rem] font-bold leading-snug sm:text-[1.55rem]">{s.title}</h3>
-                <p className="mx-auto mt-3 max-w-md leading-relaxed text-encre-soft md:mx-0">{s.text}</p>
+              <article className="group h-full px-[clamp(0.25rem,2vw,0.5rem)] py-[clamp(1rem,3vw,1.5rem)] text-center lg:px-[clamp(1.5rem,3.5vw,2rem)] lg:py-[clamp(0.5rem,2vw,1rem)] lg:text-left lg:first:pl-0 lg:last:pr-0">
+                <p className="font-display text-[clamp(2.25rem,7vw,3rem)] font-light italic leading-none text-or transition-colors group-hover:text-corail" aria-hidden="true">{s.n}</p>
+                <h3 className="mt-[clamp(0.75rem,2.5vw,1rem)] font-display text-[clamp(1.25rem,3.5vw,1.55rem)] font-bold leading-snug">{s.title}</h3>
+                <p className="mx-auto mt-[clamp(0.625rem,2vw,0.75rem)] w-[clamp(70%,85%,90%)] text-[clamp(0.9375rem,2.75vw,1rem)] leading-relaxed text-encre-soft lg:mx-0 lg:w-auto lg:max-w-[clamp(18rem,30vw,28rem)]">{s.text}</p>
               </article>
             </Reveal>
           ))}
@@ -304,7 +306,7 @@ export default function Landing({ go, loggedIn }) {
               <h2 className="mx-auto max-w-2xl font-display text-[clamp(2rem,7.5vw,3.4rem)] font-black leading-[1.08]">
                 Neuf univers, <em className="font-light italic text-or">zéro copier-coller</em>.
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-papier/65">
+              <p className="mx-auto mt-[clamp(1rem,3vw,1.25rem)] w-[clamp(70%,85%,90%)] text-[clamp(0.9375rem,2.75vw,1rem)] leading-relaxed text-papier/65">
                 Chaque thème a son image de fond créée pour InviteMe, sa police, sa palette et son mouvement.
                 Touchez un thème pour voir l’aperçu animé.
               </p>
@@ -316,7 +318,7 @@ export default function Landing({ go, loggedIn }) {
               <Reveal>
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-white/12 pb-3.5">
                   <span className="font-display text-sm font-bold italic text-or">{String(catIdx + 1).padStart(2, '0')}</span>
-                  <h3 className="font-display text-[1.45rem] font-bold leading-tight sm:text-3xl">{cat.name}</h3>
+                  <h3 className="font-display text-[clamp(1.35rem,4vw,1.8rem)] font-bold leading-tight">{cat.name}</h3>
                   <span className="hidden font-display text-base italic text-papier/50 md:inline">{cat.tagline}</span>
                   <span className="ml-auto shrink-0 text-or" aria-hidden="true">{cat.glyph}</span>
                 </div>

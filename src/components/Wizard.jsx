@@ -32,18 +32,18 @@ function PhotoPicker({ label, hint, lockedNote, blob, previewUrl, onFile, disabl
     e.target.value = '';
   }
   return (
-    <fieldset className="rounded-2xl border-2 border-ligne bg-creme p-4" disabled={disabled}>
-      <legend className="px-2 text-sm font-bold">{label}</legend>
-      {hint && <p className="mb-3 text-[13px] text-encre-soft">{hint}</p>}
-      <div className="flex flex-wrap items-start gap-4">
-        <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-papier ring-1 ring-ligne">
+    <fieldset className="rounded-2xl border-2 border-ligne bg-creme p-[clamp(0.65rem,1.56vw,1rem)]" disabled={disabled}>
+      <legend className="px-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold">{label}</legend>
+      {hint && <p className="mb-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.75rem,2.75vw,0.8125rem)] text-encre-soft">{hint}</p>}
+      <div className="flex flex-wrap items-start gap-[clamp(0.65rem,1.56vw,1rem)]">
+        <div className="h-[clamp(3.9rem,9.38vw,6rem)] w-[clamp(3.9rem,9.38vw,6rem)] shrink-0 overflow-hidden rounded-2xl bg-papier ring-1 ring-ligne">
           {previewUrl ? (
             <img src={previewUrl} alt="Aperçu de la photo choisie" className="h-full w-full object-cover" />
           ) : (
-            <div className="grid h-full place-items-center px-2 text-center text-xs font-bold text-encre-soft">Aucune photo</div>
+            <div className="grid h-full place-items-center px-[clamp(0.325rem,0.78vw,0.5rem)] text-center text-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold text-encre-soft">Aucune photo</div>
           )}
         </div>
-        <div className="min-w-[220px] flex-1">
+        <div className="min-w-[clamp(15rem,55vw,22rem)] flex-1">
           <input
             type="file" accept="image/jpeg,image/png,image/webp,image/avif"
             disabled={disabled}
@@ -51,9 +51,9 @@ function PhotoPicker({ label, hint, lockedNote, blob, previewUrl, onFile, disabl
             className="block w-full text-sm file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-or file:px-4 file:py-2 file:font-bold file:text-encre hover:file:bg-sarcelle hover:file:text-white disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={label}
           />
-          <p className="mt-1.5 text-xs text-encre-soft">1 Mo maximum — le site compresse l’image pour garder la page légère sur téléphone.</p>
-          {error && <p role="alert" className="mt-1.5 text-sm font-bold text-corail-dark">{error}</p>}
-          {blob && <p className="mt-1.5 text-sm font-bold text-sarcelle">Photo prête ({Math.round(blob.size / 1024)} Ko après compression)</p>}
+          <p className="mt-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.4875rem,1.17vw,0.75rem)] text-encre-soft">1 Mo maximum — le site compresse l’image pour garder la page légère sur téléphone.</p>
+          {error && <p role="alert" className="mt-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-corail-dark">{error}</p>}
+          {blob && <p className="mt-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-sarcelle">Photo prête ({Math.round(blob.size / 1024)} Ko après compression)</p>}
         </div>
       </div>
       {disabled && lockedNote && (
@@ -234,47 +234,50 @@ export default function Wizard({ go, presetTheme }) {
   }
 
   const header = (
-    <div className="mx-auto max-w-4xl px-4 pt-24 sm:px-6">
-      <button onClick={() => go('/')} className="text-sm font-bold text-encre-soft hover:text-corail">← Retour à l’accueil</button>
-      <h1 className="mt-3 font-display text-[clamp(2rem,7vw,3rem)] font-black leading-tight">Créer mon invitation</h1>
-      <ol className="mt-7 flex flex-wrap gap-2" aria-label="Étapes de création">
+    /* En-tête du créateur : le pt-[clamp(3.9rem,9.38vw,6rem)] d'origine laissait un vide d'une
+       pleine main au-dessus du « Retour » — ramené à clamp(2rem, 6vw, 3.5rem)
+       (la page n'a pas d'en-tête fixe, donc ce retrait suffit). */
+    <div className="mx-auto w-[clamp(70%,92vw,56rem)] px-[clamp(1rem,4vw,1.5rem)] pt-[clamp(2rem,6vw,3.5rem)]">
+      <button onClick={() => go('/')} className="text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold text-encre-soft hover:text-corail">← Retour à l’accueil</button>
+      <h1 className="mt-[clamp(0.75rem,2.5vw,1rem)] font-display text-[clamp(2rem,7vw,3rem)] font-black leading-tight">Créer mon invitation</h1>
+      <ol className="mt-[clamp(1.25rem,4vw,1.75rem)] flex flex-wrap gap-[clamp(0.5rem,1.5vw,0.5rem)]" aria-label="Étapes de création">
         {STEPS.map((label, i) => {
           const n = i + 1;
           const state = n < step ? 'done' : n === step ? 'current' : 'todo';
           return (
-            <li key={label} className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-bold ${state === 'current' ? 'bg-encre text-papier shadow' : state === 'done' ? 'bg-sarcelle text-white' : 'border-2 border-ligne bg-creme text-encre-soft'}`}>
+            <li key={label} className={`flex items-center gap-[clamp(0.375rem,1.5vw,0.5rem)] rounded-full px-[clamp(0.75rem,2.5vw,0.875rem)] py-[clamp(0.5rem,1.5vw,0.5rem)] text-[clamp(0.875rem,2.75vw,0.9375rem)] font-bold ${state === 'current' ? 'bg-encre text-papier shadow' : state === 'done' ? 'bg-sarcelle text-white' : 'border-2 border-ligne bg-creme text-encre-soft'}`}>
               <span aria-hidden="true">{state === 'done' ? '✓' : n}</span> {label}
             </li>
           );
         })}
       </ol>
-      {demoMode && <p className="mt-4 inline-block rounded-full bg-or px-3 py-1 text-xs font-black">Mode démo : le paiement est simulé localement, aucun argent ne circule.</p>}
+      {demoMode && <p className="mt-[clamp(0.75rem,2.5vw,1rem)] inline-block rounded-full bg-or px-[clamp(0.75rem,2.5vw,0.75rem)] py-[clamp(0.375rem,1.5vw,0.5rem)] text-[clamp(0.6875rem,2.25vw,0.75rem)] font-black">Mode démo : le paiement est simulé localement, aucun argent ne circule.</p>}
     </div>
   );
 
   if (paidSlug) {
     return (
-      <main className="texture-papier min-h-screen bg-papier pb-24">
+      <main className="texture-papier min-h-screen bg-papier pb-[clamp(3.9rem,9.38vw,6rem)]">
         {header}
-        <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mx-auto mt-10 max-w-xl rounded-[26px] border-2 border-ligne bg-creme p-8 text-center shadow-xl">
-          <p className="text-5xl" aria-hidden="true">🎉</p>
-          <h2 className="mt-4 font-display text-[clamp(1.6rem,6vw,2.1rem)] font-black">Votre invitation est en ligne !</h2>
-          <p className="mt-3 text-encre-soft">
+        <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mx-auto mt-[clamp(1.625rem,3.91vw,2.5rem)] max-w-[clamp(18rem,92vw,36rem)] rounded-[26px] border-2 border-ligne bg-creme p-[clamp(1.3rem,3.12vw,2rem)] text-center shadow-xl">
+          <p className="text-[clamp(1.95rem,4.69vw,3rem)]" aria-hidden="true">🎉</p>
+          <h2 className="mt-[clamp(0.65rem,1.56vw,1rem)] font-display text-[clamp(1.6rem,6vw,2.1rem)] font-black">Votre invitation est en ligne !</h2>
+          <p className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] text-encre-soft">
             Le paiement est confirmé. Voici le lien à partager avec vos invités — gardez aussi un œil sur
             votre tableau de bord pour voir leurs confirmations arriver.
           </p>
-          <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-            <input readOnly value={`${window.location.origin}/i/${paidSlug}`} className="champ flex-1 text-sm" aria-label="Lien de votre invitation" />
+          <div className="mt-[clamp(0.975rem,2.34vw,1.5rem)] flex flex-col gap-[clamp(0.325rem,0.78vw,0.5rem)] sm:flex-row">
+            <input readOnly value={`${window.location.origin}/i/${paidSlug}`} className="champ flex-1 text-[clamp(0.5687rem,1.37vw,0.875rem)]" aria-label="Lien de votre invitation" />
             <button
-              className="rounded-xl bg-sarcelle px-5 py-3 font-bold text-white hover:brightness-110"
+              className="rounded-xl bg-sarcelle px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold text-white hover:brightness-110"
               onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/i/${paidSlug}`); }}
             >
               Copier le lien
             </button>
           </div>
-          <div className="mt-5 flex flex-wrap justify-center gap-3">
-            <a href={`/i/${paidSlug}`} className="rounded-full border-2 border-encre px-6 py-3 font-bold hover:bg-encre hover:text-papier">Voir la page invitée</a>
-            <button onClick={() => go('/app')} className="rounded-full bg-corail px-6 py-3 font-bold text-white hover:bg-corail-dark">Aller au tableau de bord</button>
+          <div className="mt-[clamp(0.8125rem,1.95vw,1.25rem)] flex flex-wrap justify-center gap-[clamp(0.4875rem,1.17vw,0.75rem)]">
+            <a href={`/i/${paidSlug}`} className="rounded-full border-2 border-encre px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold hover:bg-encre hover:text-papier">Voir la page invitée</a>
+            <button onClick={() => go('/app')} className="rounded-full bg-corail px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold text-white hover:bg-corail-dark">Aller au tableau de bord</button>
           </div>
         </motion.section>
       </main>
@@ -282,32 +285,32 @@ export default function Wizard({ go, presetTheme }) {
   }
 
   return (
-    <main className="texture-papier min-h-screen bg-papier pb-24">
+    <main className="texture-papier min-h-screen bg-papier pb-[clamp(3.9rem,9.38vw,6rem)]">
       {header}
 
-      <div className="mx-auto mt-8 max-w-4xl px-4 sm:px-6">
+      <div className="mx-auto mt-[clamp(1.5rem,4vw,2rem)] w-[clamp(70%,92vw,56rem)] px-[clamp(1rem,4vw,1.5rem)]">
         <AnimatePresence mode="wait">
           {/* ── Étape 1 : tarif ── */}
           {step === 1 && (
             <motion.section key="s1" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.3 }}>
               <h2 className="font-display text-[clamp(1.55rem,5.5vw,2rem)] font-bold">Étape 1 — Choisissez votre tarif</h2>
-              <p className="mt-2 text-encre-soft">Paiement unique par invitation, sans abonnement. Vous pourrez changer de tarif à l’étape suivante si besoin — pour l’instant, choisissez ce que vous voulez débloquer.</p>
-              <div className="mt-6 grid gap-4 md:grid-cols-3">
+              <p className="mt-[clamp(0.325rem,0.78vw,0.5rem)] text-encre-soft">Paiement unique par invitation, sans abonnement. Vous pourrez changer de tarif à l’étape suivante si besoin — pour l’instant, choisissez ce que vous voulez débloquer.</p>
+              <div className="mt-[clamp(0.975rem,2.34vw,1.5rem)] grid gap-[clamp(0.65rem,1.56vw,1rem)] md:grid-cols-3">
                 {PLANS.map((p) => (
                   <button
                     key={p.id}
                     onClick={() => setPlanId(p.id)}
                     aria-pressed={planId === p.id}
-                    className={`rounded-[22px] p-6 text-left transition ${planId === p.id ? 'bg-encre text-papier shadow-xl ring-4 ring-or' : 'border-2 border-ligne bg-creme hover:border-or'}`}
+                    className={`rounded-[22px] p-[clamp(0.975rem,2.34vw,1.5rem)] text-left transition ${planId === p.id ? 'bg-encre text-papier shadow-xl ring-4 ring-or' : 'border-2 border-ligne bg-creme hover:border-or'}`}
                   >
                     <span className="flex items-center justify-between">
-                      <span className="font-display text-xl font-bold">{p.name}</span>
-                      <span aria-hidden="true" className={`grid h-6 w-6 place-items-center rounded-full border-2 ${planId === p.id ? 'border-or bg-or text-encre' : 'border-ligne text-transparent'}`}>✓</span>
+                      <span className="font-display text-[clamp(0.8125rem,1.95vw,1.25rem)] font-bold">{p.name}</span>
+                      <span aria-hidden="true" className={`grid h-[clamp(0.975rem,2.34vw,1.5rem)] w-[clamp(0.975rem,2.34vw,1.5rem)] place-items-center rounded-full border-2 ${planId === p.id ? 'border-or bg-or text-encre' : 'border-ligne text-transparent'}`}>✓</span>
                     </span>
-                    <span className="mt-1 block text-sm opacity-75">{p.tagline}</span>
-                    <span className="mt-4 block font-display text-[clamp(1.6rem,6vw,2.1rem)] font-black">{formatFCFA(priceOf(p, prices))}</span>
-                    <span className="mt-4 block space-y-1.5 text-sm">
-                      {p.included.map((f) => <span key={f} className="flex gap-2"><span className="text-sarcelle">✓</span>{f}</span>)}
+                    <span className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] block text-[clamp(0.5687rem,1.37vw,0.875rem)] opacity-75">{p.tagline}</span>
+                    <span className="mt-[clamp(0.65rem,1.56vw,1rem)] block font-display text-[clamp(1.6rem,6vw,2.1rem)] font-black">{formatFCFA(priceOf(p, prices))}</span>
+                    <span className="mt-[clamp(0.65rem,1.56vw,1rem)] block space-y-[clamp(0.2438rem,0.59vw,0.375rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)]">
+                      {p.included.map((f) => <span key={f} className="flex gap-[clamp(0.325rem,0.78vw,0.5rem)]"><span className="text-sarcelle">✓</span>{f}</span>)}
                     </span>
                   </button>
                 ))}
@@ -320,21 +323,21 @@ export default function Wizard({ go, presetTheme }) {
           {step === 2 && (
             <motion.section key="s2" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.3 }}>
               <h2 className="font-display text-[clamp(1.55rem,5.5vw,2rem)] font-bold">Étape 2 — Votre fête, votre univers</h2>
-              <p className="mt-2 text-encre-soft">Trois thèmes par catégorie au lancement. Survolez ou touchez un thème pour le prévisualiser en douceur.</p>
+              <p className="mt-[clamp(0.325rem,0.78vw,0.5rem)] text-encre-soft">Trois thèmes par catégorie au lancement. Survolez ou touchez un thème pour le prévisualiser en douceur.</p>
 
-              <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Catégories de fête">
+              <div className="mt-[clamp(0.975rem,2.34vw,1.5rem)] flex flex-wrap gap-[clamp(0.325rem,0.78vw,0.5rem)]" role="tablist" aria-label="Catégories de fête">
                 {CATEGORIES.map((c) => (
                   <button
                     key={c.id} role="tab" aria-selected={categoryId === c.id}
                     onClick={() => { setCategoryId(c.id); const first = themesOfCategory(c.id)[0]; if (first) setThemeId(first.id); }}
-                    className={`rounded-full px-5 py-2.5 font-bold transition ${categoryId === c.id ? 'bg-corail text-white shadow' : 'border-2 border-ligne bg-creme hover:border-or'}`}
+                    className={`rounded-full px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(0.4062rem,0.98vw,0.625rem)] font-bold transition ${categoryId === c.id ? 'bg-corail text-white shadow' : 'border-2 border-ligne bg-creme hover:border-or'}`}
                   >
-                    <span aria-hidden="true" className="mr-1.5">{c.glyph}</span>{c.name}
+                    <span aria-hidden="true" className="mr-[clamp(0.2438rem,0.59vw,0.375rem)]">{c.glyph}</span>{c.name}
                   </button>
                 ))}
               </div>
 
-              <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              <div className="mt-[clamp(0.8125rem,1.95vw,1.25rem)] grid gap-[clamp(0.65rem,1.56vw,1rem)] sm:grid-cols-3">
                 {themesOfCategory(categoryId).map((t) => (
                   <button
                     key={t.id}
@@ -344,18 +347,18 @@ export default function Wizard({ go, presetTheme }) {
                   >
                     <span className="relative block aspect-[16/10]">
                       <img src={t.image} alt={t.imageAlt} loading="lazy" className="h-full w-full object-cover" />
-                      {themeId === t.id && <span className="absolute right-3 top-3 rounded-full bg-or px-3 py-1 text-xs font-black text-encre">Choisie ✓</span>}
+                      {themeId === t.id && <span className="absolute right-[clamp(0.4875rem,1.17vw,0.75rem)] top-[clamp(0.4875rem,1.17vw,0.75rem)] rounded-full bg-or px-[clamp(0.4875rem,1.17vw,0.75rem)] py-[clamp(0.1625rem,0.39vw,0.25rem)] text-[clamp(0.4875rem,1.17vw,0.75rem)] font-black text-encre">Choisie ✓</span>}
                     </span>
-                    <span className="block bg-creme p-4">
-                      <span className="block font-display text-lg font-bold" style={{ fontFamily: t.fonts.display }}>{t.name}</span>
-                      <span className="mt-0.5 block text-sm text-encre-soft">{t.tagline}</span>
+                    <span className="block bg-creme p-[clamp(0.65rem,1.56vw,1rem)]">
+                      <span className="block font-display text-[clamp(0.7313rem,1.76vw,1.125rem)] font-bold" style={{ fontFamily: t.fonts.display }}>{t.name}</span>
+                      <span className="mt-[clamp(0.0813rem,0.2vw,0.125rem)] block text-[clamp(0.5687rem,1.37vw,0.875rem)] text-encre-soft">{t.tagline}</span>
                     </span>
                   </button>
                 ))}
               </div>
 
-              <div className="mt-6 overflow-hidden rounded-[22px] shadow-xl ring-1 ring-ligne">
-                <p className="bg-encre px-4 py-2 text-sm font-bold text-papier">Aperçu animé — <span style={{ fontFamily: theme.fonts.display }}>{theme.name}</span> (avec un exemple de texte)</p>
+              <div className="mt-[clamp(0.975rem,2.34vw,1.5rem)] overflow-hidden rounded-[22px] shadow-xl ring-1 ring-ligne">
+                <p className="bg-encre px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-papier">Aperçu animé — <span style={{ fontFamily: theme.fonts.display }}>{theme.name}</span> (avec un exemple de texte)</p>
                 <InvitationHero
                   mini
                   data={{ themeId, honoreeName: 'Awa Diop', eventTitle: 'Awa a 30 ans !', message: form.message || 'Un exemple de message… le vôtre apparaîtra à l’étape 4.', eventDate: form.eventDate || '2026-12-26', eventTime: form.eventTime || '20h00', place: form.place || 'Dakar', photos: { main: features.photo >= 1 ? mainPreview : null, galerie: [] } }}
@@ -369,15 +372,15 @@ export default function Wizard({ go, presetTheme }) {
           {step === 3 && (
             <motion.section key="s3" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.3 }}>
               <h2 className="font-display text-[clamp(1.55rem,5.5vw,2rem)] font-bold">Étape 3 — Vos informations</h2>
-              <p className="mt-2 text-encre-soft">
+              <p className="mt-[clamp(0.325rem,0.78vw,0.5rem)] text-encre-soft">
                 Tarif choisi : <strong className="text-encre">{plan.name} ({formatFCFA(priceOf(plan, prices))})</strong>.
                 Les champs verrouillés correspondent aux options des tarifs supérieurs — vous pouvez changer de tarif à tout moment en revenant à l’étape 1.
               </p>
 
-              {error && <p role="alert" className="mt-4 rounded-xl bg-corail px-4 py-3 font-bold text-white">{error}</p>}
+              {error && <p role="alert" className="mt-[clamp(0.65rem,1.56vw,1rem)] rounded-xl bg-corail px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold text-white">{error}</p>}
 
-              <form className="mt-6 space-y-5" onSubmit={(e) => { e.preventDefault(); toPreview(); }}>
-                <div className="grid gap-5 sm:grid-cols-2">
+              <form className="mt-[clamp(0.975rem,2.34vw,1.5rem)] space-y-[clamp(0.8125rem,1.95vw,1.25rem)]" onSubmit={(e) => { e.preventDefault(); toPreview(); }}>
+                <div className="grid gap-[clamp(0.8125rem,1.95vw,1.25rem)] sm:grid-cols-2">
                   <div>
                     <label className="etiquette" htmlFor="f-title">Titre de l’événement (facultatif)</label>
                     <input id="f-title" className="champ" value={form.eventTitle} onChange={set('eventTitle')} placeholder="Ex. Les 30 ans d’Awa, Notre mariage…" />
@@ -391,10 +394,10 @@ export default function Wizard({ go, presetTheme }) {
                 <div>
                   <label className="etiquette" htmlFor="f-msg">Votre message personnalisé</label>
                   <textarea id="f-msg" rows={4} maxLength={600} className="champ" value={form.message} onChange={set('message')} placeholder="Écrivez comme vous parleriez à vos invités : quelques lignes chaleureuses valent mieux qu’un long discours." />
-                  <p className="mt-1 text-right text-xs text-encre-soft">{form.message.length}/600</p>
+                  <p className="mt-[clamp(0.1625rem,0.39vw,0.25rem)] text-right text-[clamp(0.4875rem,1.17vw,0.75rem)] text-encre-soft">{form.message.length}/600</p>
                 </div>
 
-                <div className="grid gap-5 sm:grid-cols-3">
+                <div className="grid gap-[clamp(0.8125rem,1.95vw,1.25rem)] sm:grid-cols-3">
                   <div>
                     <label className="etiquette" htmlFor="f-date">Date de la fête *</label>
                     <input id="f-date" type="date" className="champ" value={form.eventDate} onChange={set('eventDate')} required />
@@ -430,9 +433,9 @@ export default function Wizard({ go, presetTheme }) {
                   onFile={(b, url) => { setMainBlob(b); setMainPreview(url); }}
                 />
 
-                <fieldset className="rounded-2xl border-2 border-ligne bg-creme p-4" disabled={features.galerie < 1}>
-                  <legend className="px-2 text-sm font-bold">Galerie de photos supplémentaires (tarif Complet)</legend>
-                  <div className="grid gap-4 sm:grid-cols-3">
+                <fieldset className="rounded-2xl border-2 border-ligne bg-creme p-[clamp(0.65rem,1.56vw,1rem)]" disabled={features.galerie < 1}>
+                  <legend className="px-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold">Galerie de photos supplémentaires (tarif Complet)</legend>
+                  <div className="grid gap-[clamp(0.65rem,1.56vw,1rem)] sm:grid-cols-3">
                     {[0, 1, 2].map((i) => (
                       <PhotoPicker
                         key={i}
@@ -450,16 +453,16 @@ export default function Wizard({ go, presetTheme }) {
                   </div>
                 </fieldset>
 
-                <fieldset className="rounded-2xl border-2 border-dashed border-ligne bg-papier p-4" disabled>
-                  <legend className="px-2 text-sm font-bold">Musique de fond</legend>
-                  <p className="text-sm text-encre-soft">
+                <fieldset className="rounded-2xl border-2 border-dashed border-ligne bg-papier p-[clamp(0.65rem,1.56vw,1rem)]" disabled>
+                  <legend className="px-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold">Musique de fond</legend>
+                  <p className="text-[clamp(0.5687rem,1.37vw,0.875rem)] text-encre-soft">
                     Pas encore disponible : nous réglons les droits d’auteur. L’option est déjà prévue dans le tarif Complet —
                     elle s’activera toute seule le moment venu.
                   </p>
                   <p className="note-verrou"><span aria-hidden="true">🔒</span><span>{LOCK_NOTES.musique()}</span></p>
                 </fieldset>
 
-                <p className="text-xs text-encre-soft">
+                <p className="text-[clamp(0.4875rem,1.17vw,0.75rem)] text-encre-soft">
                   Limites techniques appliquées partout : 1 Mo par image, compressées automatiquement (max {MAX_DIMENSION} px, WebP) — soit {Math.round(MAX_IMAGE_BYTES / 1024)} Ko maximum par photo stockée.
                 </p>
 
@@ -472,7 +475,7 @@ export default function Wizard({ go, presetTheme }) {
           {step === 4 && (
             <motion.section key="s4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
               <h2 className="font-display text-[clamp(1.55rem,5.5vw,2rem)] font-bold">Étape 4 — Votre vraie invitation</h2>
-              <div className="mt-4 rounded-2xl bg-encre px-5 py-4 text-papier">
+              <div className="mt-[clamp(0.65rem,1.56vw,1rem)] rounded-2xl bg-encre px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(0.65rem,1.56vw,1rem)] text-papier">
                 {previewSeconds > 0 ? (
                   <p>
                     <strong>Aperçu gratuit.</strong> À titre indicatif, cette invitation disparaîtra dans{' '}
@@ -486,8 +489,8 @@ export default function Wizard({ go, presetTheme }) {
                   </p>
                 )}
               </div>
-              {error && <p role="alert" className="mt-4 rounded-xl bg-corail px-4 py-3 font-bold text-white">{error}</p>}
-              <div className={`relative mt-5 overflow-hidden rounded-[24px] shadow-2xl ring-1 ring-ligne transition ${previewSeconds === 0 ? 'blur-[2px] saturate-[0.85]' : ''}`}>
+              {error && <p role="alert" className="mt-[clamp(0.65rem,1.56vw,1rem)] rounded-xl bg-corail px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold text-white">{error}</p>}
+              <div className={`relative mt-[clamp(0.8125rem,1.95vw,1.25rem)] overflow-hidden rounded-[24px] shadow-2xl ring-1 ring-ligne transition ${previewSeconds === 0 ? 'blur-[2px] saturate-[0.85]' : ''}`}>
                 <InvitationHero data={previewData} renforcé={plan.id === 'complet'} />
               </div>
               <NavButtons
@@ -496,7 +499,7 @@ export default function Wizard({ go, presetTheme }) {
                 nextLabel={`Payer ${formatFCFA(priceOf(plan, prices))} et publier`}
                 busy={busy}
               />
-              <p className="mt-3 text-center text-sm text-encre-soft">Besoin d’un ajustement ? Revenez à l’étape précédente — vos informations et vos photos sont conservées.</p>
+              <p className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] text-center text-[clamp(0.5687rem,1.37vw,0.875rem)] text-encre-soft">Besoin d’un ajustement ? Revenez à l’étape précédente — vos informations et vos photos sont conservées.</p>
             </motion.section>
           )}
 
@@ -505,22 +508,22 @@ export default function Wizard({ go, presetTheme }) {
             <motion.section key="s5" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
               <h2 className="font-display text-[clamp(1.55rem,5.5vw,2rem)] font-bold">Étape 5 — Paiement</h2>
               {payPolling && (
-                <p className="mt-4 rounded-2xl bg-sarcelle px-5 py-4 font-bold text-white">
+                <p className="mt-[clamp(0.65rem,1.56vw,1rem)] rounded-2xl bg-sarcelle px-[clamp(0.8125rem,1.95vw,1.25rem)] py-[clamp(0.65rem,1.56vw,1rem)] font-bold text-white">
                   Nous vérifions votre paiement auprès de SasPay… Ne fermez pas cette page.
                 </p>
               )}
-              <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_1fr]">
-                <div className="rounded-[22px] border-2 border-ligne bg-creme p-6">
-                  <h3 className="font-display text-xl font-bold">
+              <div className="mt-[clamp(0.975rem,2.34vw,1.5rem)] grid gap-[clamp(0.975rem,2.34vw,1.5rem)] lg:grid-cols-[1.15fr_1fr]">
+                <div className="rounded-[22px] border-2 border-ligne bg-creme p-[clamp(0.975rem,2.34vw,1.5rem)]">
+                  <h3 className="font-display text-[clamp(0.8125rem,1.95vw,1.25rem)] font-bold">
                     {me ? 'Votre compte' : 'Votre compte est créé maintenant'}
                   </h3>
                   {me ? (
-                    <p className="mt-3 text-encre-soft">
+                    <p className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] text-encre-soft">
                       Vous êtes connecté·e en tant que <strong className="text-encre">{me.email}</strong>.
                       Le paiement sera rattaché à ce compte.
                     </p>
                   ) : (
-                    <form className="mt-4 space-y-4" onSubmit={(e) => { e.preventDefault(); pay(); }}>
+                    <form className="mt-[clamp(0.65rem,1.56vw,1rem)] space-y-[clamp(0.65rem,1.56vw,1rem)]" onSubmit={(e) => { e.preventDefault(); pay(); }}>
                       <div>
                         <label className="etiquette" htmlFor="pay-name">Votre nom (organisateur)</label>
                         <input id="pay-name" className="champ" value={payName} onChange={(e) => setPayName(e.target.value)} placeholder="Ex. Awa Diop" autoComplete="name" />
@@ -534,41 +537,41 @@ export default function Wizard({ go, presetTheme }) {
                         <input id="pay-pass" type="password" className="champ" value={payPassword} onChange={(e) => setPayPassword(e.target.value)} autoComplete="new-password" required />
                         <p className="note-verrou"><span aria-hidden="true">ℹ</span><span>Votre mot de passe est stocké chiffré (PBKDF2), jamais en clair.</span></p>
                       </div>
-                      {error && <p role="alert" className="rounded-xl bg-corail px-4 py-3 text-sm font-bold text-white">{error}</p>}
-                      <button type="submit" disabled={busy || payPolling} className="w-full rounded-full bg-corail px-6 py-3.5 font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
+                      {error && <p role="alert" className="rounded-xl bg-corail px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white">{error}</p>}
+                      <button type="submit" disabled={busy || payPolling} className="w-full rounded-full bg-corail px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
                         {busy ? 'Ouverture du paiement sécurisé…' : `Payer ${formatFCFA(priceOf(plan, prices))} via SasPay`}
                       </button>
                     </form>
                   )}
                   {me && (
                     <>
-                      {error && <p role="alert" className="mt-4 rounded-xl bg-corail px-4 py-3 text-sm font-bold text-white">{error}</p>}
-                      <button onClick={pay} disabled={busy || payPolling} className="mt-5 w-full rounded-full bg-corail px-6 py-3.5 font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
+                      {error && <p role="alert" className="mt-[clamp(0.65rem,1.56vw,1rem)] rounded-xl bg-corail px-[clamp(0.65rem,1.56vw,1rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white">{error}</p>}
+                      <button onClick={pay} disabled={busy || payPolling} className="mt-[clamp(0.8125rem,1.95vw,1.25rem)] w-full rounded-full bg-corail px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
                         {busy ? 'Ouverture du paiement sécurisé…' : `Payer ${formatFCFA(priceOf(plan, prices))} via SasPay`}
                       </button>
                     </>
                   )}
-                  <p className="mt-4 text-center text-xs leading-relaxed text-encre-soft">
+                  <p className="mt-[clamp(0.65rem,1.56vw,1rem)] text-center text-[clamp(0.4875rem,1.17vw,0.75rem)] leading-relaxed text-encre-soft">
                     Paiement par Mobile Money ou carte bancaire sur la page sécurisée SasPay.
                     Votre invitation n’est publiée qu’après confirmation du paiement par SasPay —
                     jamais sur la seule foi du retour du navigateur.
                   </p>
                 </div>
 
-                <aside className="space-y-4">
-                  <div className="rounded-[22px] border-2 border-ligne bg-creme p-6">
-                    <h3 className="font-display text-lg font-bold">Récapitulatif</h3>
-                    <dl className="mt-3 space-y-2 text-sm">
+                <aside className="space-y-[clamp(0.65rem,1.56vw,1rem)]">
+                  <div className="rounded-[22px] border-2 border-ligne bg-creme p-[clamp(0.975rem,2.34vw,1.5rem)]">
+                    <h3 className="font-display text-[clamp(0.7313rem,1.76vw,1.125rem)] font-bold">Récapitulatif</h3>
+                    <dl className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] space-y-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)]">
                       <div className="flex justify-between"><dt className="text-encre-soft">Tarif</dt><dd className="font-bold">{plan.name}</dd></div>
                       <div className="flex justify-between"><dt className="text-encre-soft">Thème</dt><dd className="font-bold">{theme.name}</dd></div>
                       <div className="flex justify-between"><dt className="text-encre-soft">Fête</dt><dd className="font-bold">{form.eventTitle || form.honoreeName}</dd></div>
                       <div className="flex justify-between"><dt className="text-encre-soft">Date</dt><dd className="font-bold">{form.eventDate} {form.eventTime}</dd></div>
-                      <div className="flex justify-between border-t border-ligne pt-2 text-base"><dt className="font-bold">Total (paiement unique)</dt><dd className="font-black">{formatFCFA(priceOf(plan, prices))}</dd></div>
+                      <div className="flex justify-between border-t border-ligne pt-[clamp(0.325rem,0.78vw,0.5rem)] text-[clamp(0.65rem,1.56vw,1rem)]"><dt className="font-bold">Total (paiement unique)</dt><dd className="font-black">{formatFCFA(priceOf(plan, prices))}</dd></div>
                     </dl>
                   </div>
-                  <div className="rounded-[22px] bg-encre p-6 text-papier">
-                    <h3 className="font-display text-lg font-bold">Après le paiement</h3>
-                    <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-papier/80">
+                  <div className="rounded-[22px] bg-encre p-[clamp(0.975rem,2.34vw,1.5rem)] text-papier">
+                    <h3 className="font-display text-[clamp(0.7313rem,1.76vw,1.125rem)] font-bold">Après le paiement</h3>
+                    <ul className="mt-[clamp(0.4875rem,1.17vw,0.75rem)] list-disc space-y-[clamp(0.2438rem,0.59vw,0.375rem)] pl-[clamp(0.8125rem,1.95vw,1.25rem)] text-[clamp(0.5687rem,1.37vw,0.875rem)] text-papier/80">
                       <li>Votre lien d’invitation devient immédiatement actif.</li>
                       <li>Partagez-le à vos invités (WhatsApp, SMS, réseaux…).</li>
                       <li>Suivez les confirmations dans votre tableau de bord.</li>
@@ -588,12 +591,12 @@ export default function Wizard({ go, presetTheme }) {
 
 function NavButtons({ onBack, onNext, nextLabel, busy = false, hideNext = false }) {
   return (
-    <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+    <div className="mt-[clamp(1.3rem,3.12vw,2rem)] flex flex-wrap items-center justify-between gap-[clamp(0.4875rem,1.17vw,0.75rem)]">
       {onBack ? (
-        <button onClick={onBack} className="rounded-full border-2 border-encre px-6 py-3 font-bold transition hover:bg-encre hover:text-papier">← Retour</button>
+        <button onClick={onBack} className="rounded-full border-2 border-encre px-[clamp(0.975rem,2.34vw,1.5rem)] py-[clamp(0.4875rem,1.17vw,0.75rem)] font-bold transition hover:bg-encre hover:text-papier">← Retour</button>
       ) : <span />}
       {!hideNext && (
-        <button onClick={onNext} disabled={busy} className="rounded-full bg-corail px-7 py-3.5 font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
+        <button onClick={onNext} disabled={busy} className="rounded-full bg-corail px-[clamp(1.1375rem,2.73vw,1.75rem)] py-[clamp(0.5687rem,1.37vw,0.875rem)] font-bold text-white shadow-lg transition hover:bg-corail-dark disabled:opacity-60">
           {busy ? 'Un instant…' : nextLabel}
         </button>
       )}
